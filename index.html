@@ -326,6 +326,12 @@
     #tab-calm > .card.calm-retired { display: none !important; } /* tools retired after the usage report (kept in the code, hidden) */
     .cal-header span[id$="month-title"] { cursor: pointer; }
     .cal-header span.away { text-decoration: underline dotted; text-underline-offset: 3px; }
+    .month-picker { margin: -4px 0 12px; padding: 10px; border-radius: 14px; background: var(--bg-input); border: 1px solid var(--border-color); text-align: center; }
+    .mp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; color: var(--theme-primary); }
+    .mp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+    .mp-grid button { padding: 10px 0; border-radius: 10px; border: 1px solid var(--border-color); background: none; color: var(--text-main); font: inherit; font-size: 0.85rem; }
+    .mp-grid button.now { border-color: var(--theme-primary); }
+    .mp-grid button.sel { background: var(--theme-primary); color: var(--bg-dark); font-weight: 700; }
     .cal-month-sum { text-align: center; font-size: 0.74rem; color: var(--text-muted); margin-top: 8px; }
     .lay-off { display: none !important; }
     .cc-row, .cc-axis { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
@@ -1730,6 +1736,13 @@
     .ds-row input { width: 100%; min-width: 0; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-input);
                     color: var(--text-main); font: inherit; font-size: 0.84rem; margin: 0; }
     #tour { position: fixed; inset: 0; z-index: 1600; }
+    #mb-overlay { position: fixed; inset: 0; z-index: 1700; background: var(--bg-dark); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; padding: 24px 16px calc(24px + env(safe-area-inset-bottom)); text-align: center; color: var(--text-main); }
+    #mb-overlay .btn-action { width: 100%; margin: 0; }
+    .mb-circle { width: 200px; height: 200px; border-radius: 50%; border: 2px solid var(--theme-primary); box-shadow: inset 0 0 50px var(--theme-primary), 0 0 30px rgba(0, 0, 0, 0.4);
+      opacity: 0.8; transform: scale(0.55); transition: transform 2s ease-in-out; }
+    .mb-phase { font-size: 1.3rem; font-weight: 700; color: var(--theme-primary); }
+    .mb-sub { font-size: 0.85rem; color: var(--text-muted); max-width: 280px; line-height: 1.5; min-height: 2.6em; }
     .tour-hole { position: fixed; border-radius: 16px; box-shadow: 0 0 0 9999px rgba(2, 5, 14, 0.72), 0 0 0 2px var(--theme-primary);
                  transition: all 0.3s ease; pointer-events: none; }
     .tour-tip { position: fixed; padding: 14px 16px 12px; border-radius: 16px; background: linear-gradient(180deg, rgba(22, 32, 60, 0.98), rgba(12, 20, 40, 0.98));
@@ -2131,11 +2144,11 @@
         <h2 class="card-label">Calendar</h2>
         <div id="calendar-container">
           <div class="cal-legend" id="cal-legend"></div>
-          <div class="today-sub cal-hint">Tap a day to change it. Swipe to change month; tap the month to come back.</div>
+          <div class="today-sub cal-hint">Tap a day to change it. Swipe to change month, or tap the month name to jump to any month.</div>
 
           <div class="cal-header">
             <button class="cal-nav-btn" onclick="changeCalMonth(-1)">‹</button>
-            <span id="cal-month-title" onclick="calBackToNow()">Month Year</span>
+            <span id="cal-month-title" onclick="openMonthPicker(this)">Month Year</span>
             <button class="cal-nav-btn" onclick="changeCalMonth(1)">›</button>
           </div>
           <div class="cal-days-header">
@@ -2167,7 +2180,7 @@
           </div>
           <div class="cal-header">
             <button class="cal-nav-btn" onclick="changeMoodMonth(-1)">‹</button>
-            <span id="mood-month-title" onclick="calBackToNow()">Month Year</span>
+            <span id="mood-month-title" onclick="openMonthPicker(this)">Month Year</span>
             <button class="cal-nav-btn" onclick="changeMoodMonth(1)">›</button>
           </div>
           <div class="cal-days-header">
@@ -2185,7 +2198,7 @@
         <div class="today-sub cal-hint">Tap a day: workout, rest, then empty again.</div>
         <div class="cal-header">
           <button class="cal-nav-btn" onclick="changeWorkoutMonth(-1)">‹</button>
-          <span id="wk-month-title" onclick="calBackToNow()">Month Year</span>
+          <span id="wk-month-title" onclick="openMonthPicker(this)">Month Year</span>
           <button class="cal-nav-btn" onclick="changeWorkoutMonth(1)">›</button>
         </div>
         <div class="cal-days-header">
@@ -2386,6 +2399,7 @@
         <div class="hamster-canvas-container today-spirit-scene lcd" style="margin:4px 0 10px;"><canvas id="breath-buddy" width="448" height="244" style="width:100%; height:100%;"></canvas></div>
         <div style="font-size:0.8rem; color:var(--text-muted);" id="breath-rounds">Rounds: 0</div>
         <button class="btn-action" id="breath-btn" onclick="toggleBreathing()">Start Breathing</button>
+        <button class="btn-action btn-secondary" onclick="startMinuteBreath()">1 minute, eyes closed</button>
       </div>
 
       <div class="card" style="text-align: center;">
@@ -2431,13 +2445,14 @@
         <div id="jade-body"></div>
       </div>
 
-      <div class="card" id="repair-card">
-        <h2>After a Conflict</h2>
-        <div class="repair-dots" id="repair-dots"></div>
-        <div id="repair-body"></div>
+      <div class="card" id="unbrace-card">
+        <h2>Unbrace</h2>
+        <div class="repair-dots" id="ub-dots"></div>
+        <div id="ub-check"></div>
+        <div id="ub-body"></div>
         <div class="repair-nav">
-          <button class="btn-action btn-secondary" id="repair-back" onclick="repairGo(-1)">Back</button>
-          <button class="btn-action" id="repair-next" onclick="repairGo(1)">Next</button>
+          <button class="btn-action btn-secondary" id="ub-back" onclick="ubGo(-1)">Back</button>
+          <button class="btn-action" id="ub-next" onclick="ubGo(1)">Next</button>
         </div>
       </div>
 
@@ -4118,9 +4133,33 @@
       if(typeof renderMoodCalendar === 'function') renderMoodCalendar();
       if(typeof renderWorkoutCal === 'function') renderWorkoutCal();
       const away = y !== new Date().getFullYear() || m !== new Date().getMonth();
-      ['cal-month-title', 'mood-month-title', 'wk-month-title'].forEach(id => { const el = document.getElementById(id); if(el) { el.classList.toggle('away', away); el.title = away ? 'Back to this month' : ''; } });
+      ['cal-month-title', 'mood-month-title', 'wk-month-title'].forEach(id => { const el = document.getElementById(id); if(el) { el.classList.toggle('away', away); el.title = 'Jump to a month'; } });
     }
     const calBackToNow = () => syncCalMonths(new Date().getFullYear(), new Date().getMonth());
+    // Tap a month name: a year of months to jump to, instead of paging one at a time
+    let mpYear = new Date().getFullYear();
+    const MP_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    function openMonthPicker(anchor) {
+      let pop = document.getElementById('month-picker');
+      if(pop && pop.dataset.for === anchor.id) { closeMonthPicker(); return; }
+      if(!pop) { pop = document.createElement('div'); pop.id = 'month-picker'; pop.className = 'month-picker'; }
+      pop.dataset.for = anchor.id;
+      anchor.closest('.cal-header').after(pop);
+      mpYear = calViewYear;
+      renderMonthPicker();
+    }
+    function renderMonthPicker() {
+      const pop = document.getElementById('month-picker');
+      if(!pop) return;
+      const now = new Date();
+      pop.innerHTML = `<div class="mp-head"><button type="button" class="cal-nav-btn" onclick="mpShift(-1)" aria-label="Previous year">‹</button><b>${mpYear}</b>` +
+        `<button type="button" class="cal-nav-btn" onclick="mpShift(1)" aria-label="Next year">›</button></div><div class="mp-grid">` +
+        MP_NAMES.map((n, i) => `<button type="button" class="${i === calViewMonth && mpYear === calViewYear ? 'sel' : ''}${i === now.getMonth() && mpYear === now.getFullYear() ? ' now' : ''}" onclick="pickCalMonth(${i})">${n}</button>`).join('') +
+        `</div><button type="button" class="link-btn" onclick="calBackToNow(); closeMonthPicker()">Back to this month</button>`;
+    }
+    function mpShift(d) { mpYear += d; renderMonthPicker(); }
+    function pickCalMonth(m) { syncCalMonths(mpYear, m); closeMonthPicker(); }
+    function closeMonthPicker() { const p = document.getElementById('month-picker'); if(p) p.remove(); }
     // Swipe left or right on any calendar grid to change month
     function setupCalSwipe() {
       ['cal-grid', 'mood-grid', 'wk-grid'].forEach(id => {
@@ -12394,7 +12433,7 @@
     const CALM_TILE = [['Vagus', pxIcon('eye'), '60 seconds'], ['Quiet Reset', pxIcon('leaf'), '2 minutes, anywhere'], ['Statements', pxIcon('quote'), 'Words to hold onto'],
                        ['Breathing', pxIcon('circle'), 'Paced rounds'], ['Chaos', pxIcon('burst'), 'Shake it out'], ['Leaves', pxIcon('leaf'), 'Let thoughts pass'],
                        ['Pond', pxIcon('waves'), 'Ripples settle'], ['Lanterns', pxIcon('lantern'), 'Release worries'], ['Fog', pxIcon('cloud'), 'Wipe the window clear'],
-                       ['Conflict', pxIcon('heart'), 'Making up, step by step'], ['Practice', pxIcon('star'), 'Rehearse safe boundaries'],
+                       ['Unbrace', pxIcon('lift'), 'When you keep bracing for a fight'], ['Practice', pxIcon('star'), 'Rehearse safe boundaries'],
                        ['JADE', pxIcon('quote'), '50 a day · calm replies to insults']];
     // ---------- LAYOUT: what shows, and the order of Today's cards ----------
     let layoutCfg = { hide: [], order: [], tabs: [], calm: {} };
@@ -12483,8 +12522,8 @@
       const tiles = document.createElement('div');
       tiles.id = 'calm-tiles';
       tiles.className = 'calm-tiles';
-      const USE_ORDER = ['JADE', 'Practice', 'Breathing', 'Conflict', 'Lanterns', 'Vagus', 'Quiet Reset']; // by how often you use them (usage report, 18 Nov 2026)
-      const MAIN = 4; // Don't JADE, Crisis Practice, Breathing and After a Conflict up front; the rest wait under "More tools"
+      const USE_ORDER = ['Unbrace', 'JADE', 'Practice', 'Breathing', 'Lanterns', 'Vagus', 'Quiet Reset']; // Unbrace first (new, 26 Nov 2026), then by use (usage report, 18 Nov 2026)
+      const MAIN = 4; // Unbrace, Don't JADE, Crisis Practice and Breathing up front; the rest wait under "More tools"
       const rank = t => { const r = USE_ORDER.findIndex(k => t.includes(k)); return r < 0 ? USE_ORDER.length : r; };
       const order = titles.map((t, i) => i).filter(i => !calmHidden(titles[i])).sort((a, b) => rank(titles[a]) - rank(titles[b]) || a - b);
       calmTitles = titles;
@@ -13035,88 +13074,139 @@
       if(c) c.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
 
-    // ---------- AFTER A CONFLICT: settle and ask, what to say, listen and note how it went ----------
-    const REPAIR_OWN = ['raised my voice', 'stopped listening', 'said something hurtful', 'got defensive', 'brought up old things',
-                        'walked away without saying I\'d come back', 'went quiet on you'];
-    const REPAIR_FELT = ['hurt', 'overwhelmed', 'scared', 'unheard', 'tired', 'alone'];
-    const REPAIR_NEED = ['to slow down when it gets loud', 'a pause word we both respect', 'to hear what hurt you', 'to start again', 'a hug'];
-    const repair = { step: 0, own: new Set(), ownText: '', felt: new Set(), need: new Set(), done: false };
-    const REPAIR_STEPS = 3;
-    const joinAnd = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-    function repairSentence() {
-      const own = [...repair.own, ...(repair.ownText.trim() ? [repair.ownText.trim().replace(/^i\s+/i, '')] : [])];
-      const parts = [];
-      parts.push(own.length ? `I'm sorry I ${joinAnd(own)}.` : `I'm sorry for my part in earlier.`);
-      if(repair.felt.size) parts.push(`I felt ${joinAnd([...repair.felt])}, and I handled it badly.`);
-      if(repair.need.size) parts.push(`What I'd like is ${joinAnd([...repair.need])}.`);
-      parts.push('Can we talk when you feel ready?');
-      return parts.join(' ');
+    // ---------- UNBRACE: for when your body keeps bracing for a fight ----------
+    // 1. Name it (affect labeling: putting the feeling into words turns down the alarm; Lieberman et al. 2007)
+    // 2. Let go (progressive muscle relaxation: tense hard, then release; bracing is literally held muscle)
+    // 3. Sigh it out (cyclic sighing: double inhale, long exhale; Balban et al. 2023, Cell Reports Medicine)
+    // 4. Check the prediction (worry outcome monitoring: most braced-for things don't happen; LaFreniere & Newman 2020)
+    try { localStorage.removeItem('aq_repair_draft'); } catch(e) {} // After a Conflict was removed (26 Nov 2026)
+    const UB_AREAS = [['jaw', 'Jaw', 'Clench your teeth'], ['shoulders', 'Shoulders', 'Pull your shoulders up to your ears'], ['hands', 'Hands', 'Make tight fists'],
+                      ['stomach', 'Stomach', 'Tighten your belly'], ['chest', 'Chest', 'Breathe in deep and hold it'], ['face', 'Forehead', 'Scrunch up your face']];
+    const UB_FEARS = ['Shouting', 'Criticism', 'Blame', 'Cold silence', 'Something else'];
+    const UB_ODDS = [10, 30, 50, 70, 90];
+    const UB_STEPS = 4;
+    const ub = { step: 0, areas: new Set(), fear: null, odds: null, saved: false, pmrDone: false };
+    let ubPmr = null, ubPmrTimer = null;
+    let braceLog = [];
+    try { braceLog = JSON.parse(localStorage.getItem('aq_brace_log') || '[]'); } catch(e) {}
+    const saveBraceLog = () => localStorage.setItem('aq_brace_log', JSON.stringify(braceLog));
+    const ubAreaList = () => UB_AREAS.filter(([k]) => ub.areas.has(k)).length ? UB_AREAS.filter(([k]) => ub.areas.has(k)) : UB_AREAS.filter(([k]) => ['jaw', 'shoulders', 'hands'].includes(k));
+    function ubChip(on, label, call) { return `<button type="button" class="tag-chip ${on ? 'selected' : ''}" onclick="${call}">${escapeHtml(label)}</button>`; }
+    // Earlier predictions waiting for "what actually happened" (after 2 hours, for up to 3 days)
+    function ubOpenChecks() { const now = Date.now(); return braceLog.filter(e => !e.outcome && now - e.ts > 2 * 3600000 && now - e.ts < 3 * DAY); }
+    function renderUbCheck() {
+      const el = document.getElementById('ub-check');
+      if(!el) return;
+      const open = ubOpenChecks(), e = open[open.length - 1];
+      const done = braceLog.filter(x => x.outcome), hit = done.filter(x => x.outcome === 'yes').length, part = done.filter(x => x.outcome === 'partly').length;
+      let html = '';
+      if(e) {
+        const when = new Date(e.ts), day = dayKey(when) === dayKey(new Date()) ? '' : when.toLocaleDateString('en-GB', { weekday: 'long' }) + ' ';
+        html += `<div class="repair-note"><b>Check back.</b> ${day ? day + 'at' : 'At'} ${when.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} you braced for ${escapeHtml((e.fear || 'something').toLowerCase())}${e.odds ? ` (${e.odds}% sure)` : ''}. What happened?
+          <div class="repair-chips" style="margin-top:8px;">${ubChip(false, 'It happened', `ubOutcome(${e.ts}, 'yes')`)}${ubChip(false, 'Partly', `ubOutcome(${e.ts}, 'partly')`)}${ubChip(false, "It didn't", `ubOutcome(${e.ts}, 'no')`)}</div></div>`;
+      }
+      if(done.length >= 3) {
+        const avg = Math.round(done.filter(x => x.odds).reduce((a, x) => a + x.odds, 0) / Math.max(1, done.filter(x => x.odds).length));
+        html += `<div class="today-sub" style="margin:0 0 10px;">So far: ${hit} of ${done.length} things you braced for happened${part ? `, ${part} partly` : ''}. You expected about ${avg}%.</div>`;
+      }
+      el.innerHTML = html;
     }
-    function repairChips(list, set, key) {
-      return '<div class="repair-chips">' + list.map((t, i) =>
-        `<button type="button" class="tag-chip ${set.has(t) ? 'selected' : ''}" onclick="repairToggle('${key}', ${i})">${escapeHtml(t)}</button>`).join('') + '</div>';
+    function ubOutcome(ts, v) {
+      const e = braceLog.find(x => x.ts === ts);
+      if(!e) return;
+      e.outcome = v; e.checked = Date.now();
+      saveBraceLog();
+      renderUbCheck();
+      showToast(v === 'no' ? 'Noted. The alarm was louder than the danger.' : 'Noted. You got through it.');
     }
-    function repairToggle(key, i) {
-      const list = { own: REPAIR_OWN, felt: REPAIR_FELT, need: REPAIR_NEED }[key], set = repair[key], t = list[i];
-      set.has(t) ? set.delete(t) : set.add(t);
-      renderRepair();
+    function ubToggle(i) { const k = UB_AREAS[i][0]; ub.areas.has(k) ? ub.areas.delete(k) : ub.areas.add(k); renderUnbrace(); }
+    function ubFear(i) { ub.fear = ub.fear === UB_FEARS[i] ? null : UB_FEARS[i]; renderUnbrace(); }
+    function ubOdds(n) { ub.odds = ub.odds === n ? null : n; renderUnbrace(); }
+    function ubPmrStop() { if(ubPmrTimer) clearInterval(ubPmrTimer); ubPmrTimer = null; ubPmr = null; }
+    function ubPmrStart() {
+      ubPmrStop();
+      const areas = ubAreaList();
+      ubPmr = { i: 0, phase: 'tense', left: 5 };
+      hapticTick();
+      ubPmrTimer = setInterval(() => {
+        if(--ubPmr.left > 0) { renderUnbrace(); return; }
+        if(ubPmr.phase === 'tense') { Object.assign(ubPmr, { phase: 'release', left: 10 }); hapticTick(); hapticTick(); }
+        else if(++ubPmr.i >= areas.length) { ubPmrStop(); ub.pmrDone = true; }
+        else { Object.assign(ubPmr, { phase: 'tense', left: 5 }); hapticTick(); }
+        renderUnbrace();
+      }, 1000);
+      renderUnbrace();
     }
-    function renderRepair() {
-      const body = document.getElementById('repair-body');
+    function ubSigh() { mbAfter = () => { if(ub.step === 2) ubGo(1); }; startMinuteBreath('sigh'); }
+    function renderUnbrace() {
+      const body = document.getElementById('ub-body');
       if(!body) return;
-      const st = repair.step, name = P.them;
-      document.getElementById('repair-dots').innerHTML = Array.from({ length: REPAIR_STEPS }, (_, i) => `<i class="${i <= st ? 'on' : ''}"></i>`).join('');
+      const st = ub.step;
+      document.getElementById('ub-dots').innerHTML = Array.from({ length: UB_STEPS }, (_, i) => `<i class="${i <= st ? 'on' : ''}"></i>`).join('');
+      renderUbCheck();
       let html = '';
       if(st === 0) {
-        let cyc = '';
-        try { const ds = computeDarkStretch(); if(ds && ds.inWindow) {
-          const left = DARK_DAYS + 1 - ds.dayIdx;
-          cyc = `<div class="repair-note">${P.Theyre} in the harder days of ${P.their} cycle${left > 0 ? `, about ${left} ${pl(left, 'day')} left` : ''}. Keep today short and warm. The bigger talk can wait until after.</div>`;
-        } else if(ds && ds.headsUp) {
-          cyc = `<div class="repair-note">The harder days of ${P.their} cycle start in about ${ds.headsUp} ${pl(ds.headsUp, 'day')}. If this needs a real talk, now is better than next week.</div>`;
-        } } catch(e) {}
-        html = `<h3>1. Settle, then ask</h3>
-          <p>Give your body about 20 minutes to come down first. Then, somewhere private, ask:</p>
-          <div class="repair-say">"Can we talk about earlier? Now or later is fine."</div>${cyc}
-          <button class="btn-action btn-secondary" onclick="goTool('breathe')">Breathe for a few rounds</button>`;
+        html = `<h3>1. Name it</h3>
+          <p>Bracing is your body getting ready for a fight that isn't happening right now. Naming it turns the alarm down.</p>
+          <div class="today-q">Where do you feel it?</div>
+          <div class="repair-chips">${UB_AREAS.map(([k, label], i) => ubChip(ub.areas.has(k), label, `ubToggle(${i})`)).join('')}</div>
+          <div class="today-q">Say it slowly, in your head</div>
+          <div class="repair-say">"I'm bracing. My body thinks a fight is coming. Right now, in this moment, nothing is happening."</div>`;
       } else if(st === 1) {
-        html = `<h3>2. What to say</h3>
-          <div class="today-q">My part</div>${repairChips(REPAIR_OWN, repair.own, 'own')}
-          <div class="today-q">I felt…</div>${repairChips(REPAIR_FELT, repair.felt, 'felt')}
-          <div class="today-q">What I'd like…</div>${repairChips(REPAIR_NEED, repair.need, 'need')}
-          <div class="today-q">Something like</div><div class="repair-say" id="repair-say">${escapeHtml(repairSentence())}</div>`;
+        const areas = ubAreaList();
+        if(ubPmr) {
+          const [, label, how] = areas[ubPmr.i];
+          html = `<h3>2. Let go · ${escapeHtml(label)}</h3>
+            <div class="mb-phase" style="text-align:center; margin:18px 0 6px;">${ubPmr.phase === 'tense' ? escapeHtml(how) : 'Let it all go'}</div>
+            <div class="breath-count" style="text-align:center; font-size:2rem;">${ubPmr.left}</div>
+            <p style="text-align:center;">${ubPmr.phase === 'tense' ? 'Hard, but not painful.' : 'Notice the difference between tight and loose.'}</p>`;
+        } else {
+          html = `<h3>2. Let go</h3>
+            <p>Bracing is held muscle. Tense each spot hard for 5 seconds, then let it go for 10. The release is what teaches your body it can stand down.</p>
+            <div class="today-sub" style="margin-bottom:10px;">${areas.map(a => a[1]).join(' · ')} · about ${areas.length * 15} seconds</div>
+            ${ub.pmrDone ? `<div class="repair-note">Done. Keep your ${escapeHtml(areas.map(a => a[1].toLowerCase()).join(', '))} soft as you go on.</div>` : ''}
+            <button class="btn-action ${ub.pmrDone ? 'btn-secondary' : ''}" onclick="ubPmrStart()">${ub.pmrDone ? 'Once more' : 'Start'}</button>`;
+        }
+      } else if(st === 2) {
+        html = `<h3>3. Sigh it out</h3>
+          <p>Two breaths in through the nose (the second one short, to top up), then one long, slow sigh out through the mouth. The long exhale is the brake pedal for your heart rate.</p>
+          <div class="today-sub" style="margin-bottom:10px;">In a 2023 Stanford study, 5 minutes of this a day lowered anxiety more than mindfulness meditation did. One minute already helps.</div>
+          <button class="btn-action" onclick="ubSigh()">1 minute, eyes closed</button>`;
       } else {
-        html = repair.done ? `<h3>Saved</h3><p>${repair.done === 'not' ? 'That\'s okay. Making up is many small tries, not one big one. Try again tomorrow.' : 'Well done for going back to it. That takes more than staying angry.'}</p>`
-          : `<h3>3. Listen, then note how it went</h3>
-          <p>Let ${name} go first. Say back what you heard ("So what hurt was…") before you explain anything. Avoid "you always", "calm down" and going over who started it.</p>
-          <div class="repair-chips" style="gap:8px;">
-            <button class="btn-action" onclick="repairFinish('made')">We made up</button>
-            <button class="btn-action btn-secondary" onclick="repairFinish('better')">Better, not fully</button>
-            <button class="btn-action btn-secondary" onclick="repairFinish('not')">Not yet</button>
-          </div>`;
+        html = ub.saved ? `<h3>Saved</h3><p>Come back here later and mark what actually happened. Over time, this shows your body how often the alarm is wrong, and it gets quieter.</p>`
+          : `<h3>4. Check the prediction</h3>
+          <p>Anxiety is a forecast. Write it down, then check it later. Most of what we brace for never comes.</p>
+          <div class="today-q">What is your body expecting?</div>
+          <div class="repair-chips">${UB_FEARS.map((f, i) => ubChip(ub.fear === f, f, `ubFear(${i})`)).join('')}</div>
+          <div class="today-q">How likely is it, honestly?</div>
+          <div class="repair-chips">${UB_ODDS.map(n => ubChip(ub.odds === n, n + '%', `ubOdds(${n})`)).join('')}</div>
+          <button class="btn-action" style="margin-top:14px;" onclick="ubSave()" ${ub.fear && ub.odds ? '' : 'disabled'}>Save and check later</button>`;
       }
       body.innerHTML = `<div class="repair-step">${html}</div>`;
-      document.getElementById('repair-back').style.visibility = st === 0 ? 'hidden' : '';
-      const next = document.getElementById('repair-next');
-      next.style.display = st === REPAIR_STEPS - 1 && !repair.done ? 'none' : '';
-      next.innerText = st === REPAIR_STEPS - 1 ? 'Start over' : 'Next';
+      document.getElementById('ub-back').style.visibility = st === 0 || ubPmr ? 'hidden' : '';
+      const next = document.getElementById('ub-next');
+      next.style.display = (st === UB_STEPS - 1 && !ub.saved) || ubPmr ? 'none' : '';
+      next.innerText = st === UB_STEPS - 1 ? 'Start over' : st === 1 && !ub.pmrDone ? 'Skip' : st === 2 ? 'Skip' : 'Next';
     }
-    function repairGo(d) {
-      if(repair.step === REPAIR_STEPS - 1 && d > 0) { Object.assign(repair, { step: 0, own: new Set(), ownText: '', felt: new Set(), need: new Set(), done: false }); }
-      else repair.step = Math.max(0, Math.min(REPAIR_STEPS - 1, repair.step + d));
-      renderRepair();
-      const card = document.getElementById('repair-card');
+    function ubGo(d) {
+      ubPmrStop();
+      if(ub.step === 0 && d > 0) usageEvent('ubStart');
+      if(ub.step === UB_STEPS - 1 && d > 0) Object.assign(ub, { step: 0, areas: new Set(), fear: null, odds: null, saved: false, pmrDone: false });
+      else ub.step = Math.max(0, Math.min(UB_STEPS - 1, ub.step + d));
+      renderUnbrace();
+      const card = document.getElementById('unbrace-card');
       if(card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
     }
-    function repairFinish(how) {
-      const label = { made: 'We made up', better: 'Better, not fully', not: 'Not made up yet' }[how];
-      notes.unshift({ id: Date.now(), text: `After a conflict: ${label}.\nWhat I said: ${repairSentence()}`, date: new Date().toLocaleString(), tags: ['repair'] });
-      localStorage.setItem('aq_notes', JSON.stringify(notes));
-      if(typeof renderNotes === 'function') renderNotes();
-      logPractice('tools', 1, 'repair');
-      repair.done = how;
-      renderRepair();
+    function ubSave() {
+      if(!ub.fear || !ub.odds) return;
+      braceLog.push({ ts: Date.now(), areas: [...ub.areas], fear: ub.fear, odds: ub.odds, outcome: null });
+      if(braceLog.length > 500) braceLog = braceLog.slice(-500);
+      saveBraceLog();
+      logPractice('tools', 1, 'unbrace');
+      ub.saved = true;
+      renderUnbrace();
     }
+    document.addEventListener('visibilitychange', () => { if(document.hidden && ubPmr) { ubPmrStop(); renderUnbrace(); } });
 
     // ---------- INSIGHTS AS CARDS: titles only, tap to open ----------
     function setupInsightCards() {
@@ -13502,6 +13592,7 @@
       unsent:   { label: 'Unsaid Words',      tab: 'journey', el: () => document.getElementById('unsent-wrap') },
       exhale:   { label: 'Long-exhale breathing', tab: 'calm', el: () => document.getElementById('breath-circle'),
                   before: () => { stopBreathing(); document.getElementById('breath-pattern').value = 'calm'; } },
+      minute:   { label: '1 minute, eyes closed', action: () => { usageEvent('startMinuteBreath'); startMinuteBreath(); } },
       breathe:  { label: 'Breathing pacer',  tab: 'calm', el: () => document.getElementById('breath-circle') },
       pond:     { label: 'Still Pond',          tab: 'calm', el: () => document.getElementById('pond-canvas') },
       fog:      { label: 'Clear the Fog',       tab: 'calm', el: () => document.getElementById('fog-canvas') },
@@ -13512,7 +13603,7 @@
       green:    { label: 'Mark today green',    action: markTodayGreen },
       vagus:    { label: 'Vagus reset',         tab: 'calm', el: () => document.getElementById('eye-pos') },
       puzzle:   { label: 'Disrupt',              tab: 'puzzle', el: () => document.getElementById('puzzle-canvas') },
-      repair:   { label: 'After a conflict',     tab: 'calm', el: () => document.getElementById('repair-card'), before: () => { repair.step = 0; renderRepair(); } }
+      unbrace:  { label: 'Unbrace',              tab: 'calm', el: () => document.getElementById('unbrace-card'), before: () => renderUnbrace() }
     };
 
     const ONI_TAILOR = {
@@ -13533,7 +13624,7 @@
       anxious: {
         title: 'Feeling anxious?',
         sub: 'Slow your breath first. A long exhale tells your body it is safe.',
-        tools: ['exhale', 'pond'],
+        tools: ['minute', 'unbrace'],
         prompt: 'What are you bracing for?',
         words: [
           'You are safe in this exact moment.',
@@ -13788,21 +13879,21 @@
       hqPick: 'Tonight\'s questions: answer', hqSave: 'Tonight\'s questions: save', sunsetTap: 'Sunset banner', darkBannerTap: 'Hard-stretch banner',
       simOpen: 'Crisis Practice: open', simPick: 'Crisis Practice: choose', simStep: 'Crisis Practice: next step', simDone: 'Crisis Practice: finish', simGuided: 'Crisis Practice: guided',
       openDrill: 'Daily drill', jadeOpen: "Don't JADE: open", jadePick: "Don't JADE: answer", jadeNext: "Don't JADE: next",
-      repairGo: 'After a Conflict: start', repairToggle: 'After a Conflict: steps', repairFinish: 'After a Conflict: finish',
+      repairGo: 'After a Conflict: next / back', repairStart: 'After a Conflict: start', ubStart: 'Unbrace: start', ubGo: 'Unbrace: next / back', ubToggle: 'Unbrace: where', ubPmrStart: 'Unbrace: let go', ubSigh: 'Unbrace: sigh', ubFear: 'Unbrace: prediction', ubOdds: 'Unbrace: how likely', ubSave: 'Unbrace: save', ubOutcome: 'Unbrace: check what happened', repairToggle: 'After a Conflict: steps', repairFinish: 'After a Conflict: finish',
       startCrisis: 'Crisis: start', saveCrisis: 'Crisis: save', finishCrisis: 'Crisis: finish', deleteCrisis: 'Crisis: delete', crisisTab: 'Crisis: switch tab', closeCrisisSummary: 'Crisis: close summary',
       spiritWalk: 'Spirit: walk', toggleBurrow: 'Spirit: burrow', spiritCareTap: 'Spirit: care', setSpiritStyle: 'Spirit: settings', toggleDecor: 'Spirit: decorations', moonViewTap: 'Moon view: tap',
       togglePuzzlePause: 'Disrupt: pause', togglePuzzleWhy: 'Disrupt: why it helps', setPuzzleMode: 'Disrupt: switch game', resetBoard: 'Disrupt: new board', startPuzzleWindow: 'Disrupt: start a session',
       addPastPeriod: 'Period: add', removePastPeriod: 'Period: remove', changeWorkoutMonth: 'Movement: change month', cycleWorkoutDay: 'Movement: mark a day', logWorkout: 'Movement: log workout',
       toggleNoteTag: 'Journal: tag an entry', addNoteCustomTag: 'Journal: custom tag', nextMemory: 'Memories: next', careSave: 'After yesterday: save', weeklySave: 'Your week: save',
       tourNext: 'Tour: next', startTour: 'Tour: start', endTour: 'Tour: end', exportUsage: 'Usage: export', openCyclePhases: 'Today: cycle phase line', quickBackup: 'Backup: header button', sendFeedback: 'Feedback',
-      periodStartedToday: 'Period: started today', periodEndedToday: 'Period: ended today', copyJournalForAI: 'Journal: copy for AI', shareUsage: 'Usage: share', goalBump: 'Goals: progress', goalSave: 'Goals: add', goalRemove: 'Goals: remove', eveningSave: 'Your evening: save', morningUp: "Morning: partner's up", morningUpFromHeader: 'Morning: sun button', morningNextCue: 'Morning: next cue', morningDone: "Morning: done", morningHow: 'Morning: how it went'
+      periodStartedToday: 'Period: started today', pickOni: 'Start screen: mood pick', openMonthPicker: 'Calendar: month picker', pickCalMonth: 'Calendar: jump to month', mpShift: 'Calendar: month picker year', startMinuteBreath: '1-minute breath: start', minuteBreathDone: '1-minute breath: finish', stopMinuteBreath: '1-minute breath: stop', periodEndedToday: 'Period: ended today', copyJournalForAI: 'Journal: copy for AI', shareUsage: 'Usage: share', goalBump: 'Goals: progress', goalSave: 'Goals: add', goalRemove: 'Goals: remove', eveningSave: 'Your evening: save', morningUp: "Morning: partner's up", morningUpFromHeader: 'Morning: sun button', morningNextCue: 'Morning: next cue', morningDone: "Morning: done", morningHow: 'Morning: how it went'
     };
     // The main features, so the card can point out the ones you haven't used lately
-    const KEY_FEATURES = ['saveNote', 'calendarDay', 'todayPick', 'simOpen', 'jadePick', 'repairGo', 'toggleBreathing', 'releaseUnsent',
+    const KEY_FEATURES = ['saveNote', 'calendarDay', 'todayPick', 'simOpen', 'jadePick', 'ubStart', 'toggleBreathing', 'releaseUnsent',
       'nextQuote', 'canvas:lantern-canvas', 'canvas:pond-canvas', 'feedHamster', 'spiritDoTrick', 'canvas:hamster-canvas', 'spiritWalk',
       'toggleBurrow', 'openMoonView', 'goTool', 'editNoteTags', 'logWorkout'];
     const GROUP = { movePuzzle: 'puzzlePlay', rotatePuzzle: 'puzzlePlay', dropPuzzle: 'puzzlePlay' };
-    const IGNORE = new Set(['switchTab', 'enterApp', 'pickOni', 'closeSettings', 'saveSettings', 'previewTheme', 'closeIncidentForm',
+    const IGNORE = new Set(['switchTab', 'enterApp', 'closeSettings', 'saveSettings', 'previewTheme', 'closeIncidentForm',
       'selectSeverity', 'selectMoodDay', 'closeMoonView', 'closeHardDayPrompt', 'if', 'document', 'event',
       'stopPropagation', 'bump', 'renderTodayCare', 'renderSpiritPanels', 'renderSim', 'renderJade', 'renderWorkoutCard']);
 
@@ -13836,7 +13927,7 @@
 
     // Sessions: a new one starts when the app opens or comes back after 30+ minutes away
     let curTab = 'journey', tabSince = Date.now(), hiddenAt = null;
-    function startSession() { usage.sessions.push([Date.now(), Date.now()]); if(typeof usageSeen !== 'undefined') usageSeen = new Set(); saveUsage(); }
+    function startSession() { usage.sessions.push([Date.now(), Date.now()]); if(typeof usageSeen !== 'undefined') { usageSeen = new Set(); usageTapped = new Set(); } saveUsage(); }
     function touchSession() {
       const s = usage.sessions[usage.sessions.length - 1];
       if(s) s[1] = Date.now();
@@ -13896,7 +13987,7 @@
     }, true);
 
     // Today's cards: which ones you actually see (scrolled into view) and which you tap, per visit
-    let usageSeen = new Set();
+    let usageSeen = new Set(), usageTapped = new Set(); // each card counts once per visit, seen and tapped alike
     const TODAY_CARDS = { 'today-checkin-card': 'Check-in', 'today-spirit': 'Spirit close-up', 'today-now': 'Right now', 'today-night': "It's late",
       'today-pins': 'Pinned tools', 'today-care': 'Care cards', 'today-cycle-card': 'Cycle', 'today-memory': 'Memory', 'her-quiz': "Tonight's questions",
       'today-coming-card': 'Coming up', 'today-backup-card': 'Backup reminder', 'for-you': 'For you' };
@@ -13911,7 +14002,7 @@
       }), { threshold: 0.5 });
       Object.keys(TODAY_CARDS).forEach(id => { const el = id === 'today-spirit' ? document.querySelector('#tab-today .today-spirit-card') : document.getElementById(id); if(el) io.observe(el); });
     }
-    document.addEventListener('click', e => { const id = todayCardId(e.target); if(id) { usage.events.push([Date.now(), 'tapcard:' + id]); saveUsage(); } }, true);
+    document.addEventListener('click', e => { const id = todayCardId(e.target); if(id && !usageTapped.has(id)) { usageTapped.add(id); usage.events.push([Date.now(), 'tapcard:' + id]); saveUsage(); } }, true);
 
     // Context for each tap: your last mood pick that day, and the day's colour (for "tools by mood")
     function usageMoodAt(ts) {
@@ -13921,9 +14012,9 @@
     }
     const USAGE_COLOUR = { 'status-green': 'green', 'status-yellow': 'yellow', 'status-red': 'red', 'status-black': 'black' };
     // Started and finished, to see where people drop off
-    const USAGE_FUNNELS = [['Crisis Practice', 'simOpen', 'simDone'], ["Don't JADE", ['jadeOpen', 'jadeNext'], 'jadePick'], ['After a Conflict', 'repairGo', 'repairFinish'],
+    const USAGE_FUNNELS = [['Crisis Practice', 'simOpen', 'simDone'], ["Don't JADE", ['jadeOpen', 'jadeNext'], 'jadePick'], ['Unbrace', 'ubStart', 'ubSave'], ['1-minute breath', 'startMinuteBreath', 'minuteBreathDone'],
                            ['Tour', 'startTour', 'endTour'], ['Breathing pacer', 'toggleBreathing', 'toggleBreathing']];
-    const isTool = id => !/^(tab|open|seen|tapcard):/.test(String(id)) && !['openSettings', 'todayPick', 'todaySetDay', 'todaySetSleep', 'showJourneySeg', 'cycleCalendar', 'changeCalMonth', 'calendarDay'].includes(id);
+    const isTool = id => !/^(tab|open|seen|tapcard):/.test(String(id)) && !['openSettings', 'pickOni', 'todayPick', 'todaySetDay', 'todaySetSleep', 'showJourneySeg', 'cycleCalendar', 'changeCalMonth', 'calendarDay'].includes(id);
     function usageStats(days) {
       const from = Date.now() - days * DAY;
       const sessions = usage.sessions.filter(s => s[0] >= from);
@@ -14050,7 +14141,7 @@
         'Started vs finished:',
         ...s.funnels.map(([name, a, b]) => b == null ? `  ${name}: ${a} taps` : `  ${name}: started ${a}, finished ${b} (${Math.round(b / a * 100)}%)`),
         '',
-        'Today cards (seen in a visit / tapped):',
+        'Today cards (visits it was seen / visits it was tapped; before 26 Nov every tap counted):',
         ...Object.entries(s.cards).sort((a, b) => b[1].seen - a[1].seen).map(([id, c]) => `  ${TODAY_CARDS[id] || id}: seen ${c.seen}, tapped ${c.tap}${c.seen >= 10 && !c.tap ? '  (seen a lot, never tapped)' : ''}`),
         '',
         'Sections opened (Settings and folded parts):',
@@ -14208,6 +14299,87 @@
       g.restore();
       drawTamaScreen(src, out, 160, false, true);
     }
+
+    // ---------- ONE-MINUTE BREATH: taps you can feel with your eyes closed, for anxious moments ----------
+    // Taps while you breathe in (4 s), stillness while you breathe out (6 s), six rounds.
+    // iPhone Safari has no vibration API: toggling a hidden iOS 18 switch gives a light haptic tick. Android uses navigator.vibrate.
+    let hapticEl = null;
+    function hapticTick() {
+      try { if(navigator.vibrate && navigator.vibrate(35)) return; } catch(e) {}
+      if(!hapticEl) {
+        hapticEl = document.createElement('label');
+        hapticEl.setAttribute('aria-hidden', 'true');
+        hapticEl.style.cssText = 'position:fixed; left:-9999px; top:0; opacity:0; pointer-events:none;';
+        hapticEl.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+        document.body.appendChild(hapticEl);
+      }
+      hapticEl.click();
+    }
+    // Each step: [label, seconds, circle size, taps during it]
+    const MB_KINDS = {
+      calm: { rounds: 6, sub: 'Close your eyes if you like. Taps: breathe in. Still: breathe out.',
+              steps: [['Breathe in', 4, 1, true], ['Breathe out', 6, 0.55, false]] },
+      sigh: { rounds: 7, sub: 'Close your eyes if you like. Taps: two breaths in through the nose. Still: one long sigh out.',
+              steps: [['In through the nose', 2, 0.85, true], ['A little more', 1, 1, true], ['Long sigh out', 6, 0.55, false]] }
+    };
+    let mbTimers = [], mbLock = null, mbAfter = null, mbKind = 'calm';
+    function startMinuteBreath(kind) {
+      if(typeof kind !== 'string') mbAfter = null; // opened on its own, not from Unbrace
+      mbKind = MB_KINDS[kind] ? kind : 'calm';
+      const K = MB_KINDS[mbKind];
+      stopMinuteBreath(true);
+      if(breathTimer) stopBreathing();
+      let ov = document.getElementById('mb-overlay');
+      if(!ov) { ov = document.createElement('div'); ov.id = 'mb-overlay'; document.body.appendChild(ov); }
+      ov.innerHTML = `<div class="mb-circle" id="mb-circle"></div><div class="mb-phase" id="mb-phase">Get comfy</div>
+        <div class="mb-sub" id="mb-sub">${K.sub}</div>
+        <button class="btn-action btn-secondary" style="max-width:220px;" onclick="stopMinuteBreath()">Stop</button>`;
+      document.body.classList.add('mb-open');
+      try { if(navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { mbLock = l; }).catch(() => {}); } catch(e) {}
+      hapticTick(); // straight away, inside the tap, so iOS allows the ticks that follow
+      const t0 = 2000, round = K.steps.reduce((n, st) => n + st[1], 0) * 1000;
+      for(let r = 0; r < K.rounds; r++) {
+        let a = t0 + r * round;
+        K.steps.forEach(([label, secs, scale, taps]) => {
+          mbTimers.push(setTimeout(() => mbPhase(label, secs, scale, K.rounds - r), a));
+          if(taps) for(let k = 0; k < secs; k++) mbTimers.push(setTimeout(hapticTick, a + k * 1000));
+          a += secs * 1000;
+        });
+      }
+      mbTimers.push(setTimeout(minuteBreathDone, t0 + K.rounds * round));
+    }
+    function mbPhase(label, secs, scale, left) {
+      const c = document.getElementById('mb-circle'), p = document.getElementById('mb-phase'), sub = document.getElementById('mb-sub');
+      if(!c) return;
+      c.style.transitionDuration = `${secs}s`;
+      c.style.transform = `scale(${scale})`;
+      p.innerText = label;
+      sub.innerText = `${left} ${pl(left, 'breath')} left`;
+    }
+    function minuteBreathDone() {
+      usageEvent('minuteBreathDone');
+      const K = MB_KINDS[mbKind];
+      logPractice('breathRounds', K.rounds);
+      logPractice('breathSec', K.rounds * K.steps.reduce((n, st) => n + st[1], 0));
+      logPractice('tools', 1, 'breathing');
+      stopMinuteBreath(true);
+      const ov = document.getElementById('mb-overlay');
+      if(!ov) return;
+      ov.innerHTML = `<div class="mb-phase">One minute done</div><div class="mb-sub">Notice your shoulders and your jaw. Let them drop a little.</div>
+        <button class="btn-action" style="max-width:220px;" onclick="startMinuteBreath('${mbKind}')">Another minute</button>
+        <button class="btn-action btn-secondary" style="max-width:220px;" onclick="stopMinuteBreath()">Close</button>`;
+      hapticTick(); hapticTick();
+    }
+    function stopMinuteBreath(keepOpen) {
+      mbTimers.forEach(clearTimeout); mbTimers = [];
+      if(mbLock) { try { mbLock.release(); } catch(e) {} mbLock = null; }
+      if(keepOpen === true) return;
+      const ov = document.getElementById('mb-overlay'); if(ov) ov.remove();
+      document.body.classList.remove('mb-open');
+      const after = mbAfter; mbAfter = null;
+      if(after) after();
+    }
+    document.addEventListener('visibilitychange', () => { if(document.hidden && mbTimers.length) stopMinuteBreath(); });
 
     function toggleBreathing() {
       if(breathTimer) stopBreathing();
@@ -15451,7 +15623,7 @@
     boot(() => { enhanceDates(); });
     boot(() => { applyDayStates(); });
     boot(() => { renderToday(); });
-    boot(() => { renderRepair(); });
+    boot(() => { renderUnbrace(); });
     boot(() => { renderSim(); });
     boot(() => { renderJade(); });
     boot(() => { document.getElementById('unsponge-text').innerText = `"${UNSPONGE[0]}"`; });
