@@ -1051,6 +1051,12 @@
     }
     .summary-bar span { display: block; height: 100%; }
 
+    .write-bg-wrap { position: relative; background: var(--bg-input); border-radius: 10px; }
+    .write-bg-wrap #note-input { height: 150px; background: transparent; position: relative; z-index: 1; display: block; }
+    .write-bg-wrap #note-input::placeholder { color: transparent; }
+    .write-bg { position: absolute; inset: 0; margin: 0; padding: 11px 12px 11px 28px; pointer-events: none;
+      color: var(--text-muted); opacity: 0.55; font-size: 0.85rem; line-height: 1.45; display: flex; flex-direction: column; gap: 6px; }
+    #note-input:not(:placeholder-shown) + .write-bg { display: none; }
     input, textarea { user-select: text; -webkit-user-select: text; }
 
     .oni-numb {
@@ -2098,7 +2104,15 @@
       <div data-seg="write">
       <div class="card">
         <h2>New Entry</h2>
-        <textarea id="note-input" placeholder="Type thoughts or event details..."></textarea>
+        <div class="write-bg-wrap">
+          <textarea id="note-input" placeholder="Type thoughts or event details..."></textarea>
+          <ul class="write-bg" aria-hidden="true">
+            <li>What are three things I appreciate about myself today?</li>
+            <li>What small win can I celebrate right now?</li>
+            <li>How would I speak to a friend who’s feeling the way I do?</li>
+            <li>What is one truth I know about myself, even on my hardest days?</li>
+          </ul>
+        </div>
         <div class="tag-picker" id="journal-tags"></div>
         <button class="btn-action" onclick="saveNote()">Add Entry</button>
       </div>
@@ -2674,6 +2688,12 @@
             <button class="btn-action btn-secondary" style="margin-top:0;" onclick="document.getElementById('backup-file').click()">Import Backup</button>
           </div>
           <input type="file" id="backup-file" accept="application/json,.json" style="display:none;" onchange="importBackup(this)">
+          <label style="margin-top:12px;">Google Drive:</label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button class="btn-action btn-secondary" style="margin-top:0;" onclick="saveBackupToDrive()">Save to Drive</button>
+            <button class="btn-action btn-secondary" style="margin-top:0;" onclick="document.getElementById('backup-file').click()">Restore from Drive</button>
+          </div>
+          <div class="insight-note" style="margin-top:6px;">Save opens the share sheet: pick Drive and a folder. Restore opens your files: tap Browse, then Drive, and pick the backup.</div>
         </div>
         <div class="form-group private" style="margin-bottom:0;">
           <label>App usage (private, only on this device):</label>
@@ -14173,21 +14193,45 @@
       exportBackup();
       showToast('Backup saved');
     }
-    function exportBackup() {
+    function backupPayloadText() {
       const data = {};
       for(let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
         if(k.startsWith('aq_')) data[k] = localStorage.getItem(k);
       }
       // app stays 'anchor' so backups also open in older copies of the app
-      const payload = { app: 'anchor', name: 'AirNomad', version: 1, exported: new Date().toISOString(), data };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
+      return JSON.stringify({ app: 'anchor', name: 'AirNomad', version: 1, exported: new Date().toISOString(), data }, null, 2);
+    }
+    function backupFileName() {
       const t = new Date();
-      a.href = URL.createObjectURL(blob);
+      return `airnomad-backup-${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}.json`;
+    }
+    function markBackedUp() {
       localStorage.setItem('aq_last_backup', String(Date.now()));
       setTimeout(() => { if(typeof renderToday === 'function') renderToday(); renderBackupStatus(); });
-      a.download = `airnomad-backup-${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}.json`;
+    }
+    // Google Drive through the share sheet: the phone hands the file to the Drive app, no sign-in in AirNomad
+    function saveBackupToDrive() {
+      const text = backupPayloadText(), name = backupFileName();
+      // Some phones only share known file types: try JSON first, then the same file as plain text (restore reads the contents, not the type)
+      const file = ['application/json', 'text/plain'].map(type => new File([text], name, { type }))
+        .find(f => navigator.canShare && navigator.canShare({ files: [f] }));
+      if(!file || !navigator.share) {
+        showToast('This phone can\'t share files. Downloading the backup instead.');
+        exportBackup();
+        return;
+      }
+      navigator.share({ files: [file], title: 'AirNomad backup' }).then(() => {
+        markBackedUp();
+        showToast('Backup sent. Check it landed in Drive.');
+      }, e => { if(e && e.name !== 'AbortError') showToast('Sharing didn\'t work. Try Export Backup instead.'); });
+    }
+    function exportBackup() {
+      const blob = new Blob([backupPayloadText()], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      markBackedUp();
+      a.download = backupFileName();
       document.body.appendChild(a);
       a.click();
       a.remove();
