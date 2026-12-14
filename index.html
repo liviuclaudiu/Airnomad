@@ -1953,9 +1953,10 @@
   <nav>
     <button class="tab-btn active" data-tab="today" onclick="switchTab('today')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</button>
     <button class="tab-btn" data-tab="journey" onclick="switchTab('journey')"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Look back</button>
+    <button class="tab-btn" data-tab="practice" onclick="switchTab('practice')"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>Practice</button>
     <button class="tab-btn" data-tab="puzzle" onclick="switchTab('puzzle')"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v10l-7 4-7-4V7z"/><path d="M12 12l7-5M12 12v9M12 12L5 7"/></svg>Disrupt</button>
     <button class="tab-btn" data-tab="spirit" onclick="switchTab('spirit')" id="hamster-tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><circle cx="7" cy="6" r="2.5"/><circle cx="17" cy="6" r="2.5"/></svg>Spirit</button>
-    <button class="tab-btn" data-tab="calm" onclick="switchTab('calm')"><svg viewBox="0 0 24 24"><path d="M3 12c3-4 6-4 9 0s6 4 9 0"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0"/><path d="M3 7c3-4 6-4 9 0s6 4 9 0"/></svg>Steady</button>
+    <button class="tab-btn" data-tab="calm" onclick="switchTab('calm')"><svg viewBox="0 0 24 24"><path d="M3 12c3-4 6-4 9 0s6 4 9 0"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0"/><path d="M3 7c3-4 6-4 9 0s6 4 9 0"/></svg>More</button>
   </nav>
 
   <div id="puzzle-window-banner" class="window-banner" style="display:none;">
@@ -2074,6 +2075,10 @@
       <div class="card" id="today-cycle-card">
         <h2 class="card-label" id="today-cycle-title">Cycle context</h2>
         <div id="today-cycle"></div>
+      </div>
+      <div class="card" id="today-jade" style="display:none;">
+        <h2 class="card-label">Don't JADE</h2>
+        <div id="today-jade-body"></div>
       </div>
       <div class="card" id="today-memory" style="display:none;">
         <h2 class="card-label">A good memory</h2>
@@ -2478,6 +2483,9 @@
         <button class="btn-action btn-secondary" onclick="resetFog()" style="margin-top:10px;">Let the Fog Return</button>
       </div>
     </div>
+
+    <!-- PRACTICE: Don't JADE, moved here from Steady at start-up (placeJadeCard) -->
+    <div class="tab-content" id="tab-practice"></div>
 
     <!-- RECORD (crisis mode) -->
     <div class="tab-content" id="tab-record">
@@ -3624,9 +3632,10 @@
     // First-load tour: a spotlight on the main parts of the app, one short line each
     const TOUR = [
       [() => { const c = document.getElementById('today-checkin-card'); return c && c.style.display !== 'none' ? c : null; }, 'Check in', 'How you slept in the morning, how the day went late in the evening. A few seconds.'],
-      [() => document.querySelector('.today-spirit-card'), () => `Meet ${hamsterName}`, () => `${hamsterName} does better on good days and when you look after yourself. Tap to visit.`],
+      [() => { const c = document.querySelector('.today-spirit-card'); return c && c.offsetParent ? c : null; }, () => `Meet ${hamsterName}`, () => `${hamsterName} does better on good days and when you look after yourself. Tap to visit.`],
       [() => document.querySelector('.greet-actions .header-crisis'), 'Hard moment?', 'Tap ! any time. It opens calm steps straight away and keeps a record for later.'],
-      [() => document.querySelector('.tab-btn[data-tab="calm"]'), 'Steady', 'Breathing, lanterns, and a guide for making up after a conflict.'],
+      [() => { const b = document.querySelector('.tab-btn[data-tab="practice"]'); return b && b.offsetParent ? b : null; }, 'Practice', "Don't JADE: calm replies to practise while it's quiet."],
+      [() => document.querySelector('.tab-btn[data-tab="calm"]'), 'More', () => `Calm tools like breathing, a guide for making up after a conflict, and a visit to ${hamsterName}.`],
       [() => document.querySelector('.tab-btn[data-tab="puzzle"]'), 'Disrupt', 'A short block game. Ten minutes of it helps your mind let go of a hard moment.'],
       [() => document.querySelector('.tab-btn[data-tab="journey"]'), 'Look back', 'Calendar: every day in its colour. Insights: your patterns, after a couple of weeks of check-ins.'],
       [() => document.querySelector('.header-gear'), 'Settings', 'Names, day colours, backups and feedback. You can replay this tour there too.']
@@ -3787,6 +3796,7 @@
       if(name === 'today') { renderToday(); applySpiritBackdrop(); }
       if(name === 'journey') showJourneySeg(localStorage.getItem('aq_journey_seg') || journeySeg, true);
       if(name === 'calm') { initChaosGame(); closeCalmGroup(); }
+      if(name === 'practice') renderJade();
       else if(typeof stopBreathing === 'function' && breathTimer) stopBreathing();
     }
 
@@ -12248,6 +12258,7 @@
       document.getElementById('today-spirit-lv').innerText = `Lv ${spiritLevelInfo().level}`;
       el.innerHTML = buildTodayCycle();
       enhanceDates(el);
+      renderTodayJade();
       // Skipped the optional cycle: the card stays away until dates are added in Settings
       const cycCard = document.getElementById('today-cycle-card');
       if(cycCard) cycCard.style.display = !cycleInfo().starts.length && localStorage.getItem('aq_cycle_skip') ? 'none' : '';
@@ -12461,10 +12472,35 @@
     const saveLayout = () => localStorage.setItem('aq_layout', JSON.stringify(layoutCfg));
     // Seen but never tapped in the usage report (18 Nov 2026): off once by default, switchable back on in Settings
     if(!layoutCfg.quiet1) { layoutCfg.hide = [...new Set([...layoutCfg.hide, 'today-now', 'today-night', 'today-pins'])]; layoutCfg.quiet1 = true; saveLayout(); }
+    // Slim layout (14 Dec 2026, from the usage report): Write, check-in, cycle and Don't JADE up front; the rest hidden once, switchable back in Settings
+    if(!layoutCfg.slim1) {
+      layoutCfg.hide = [...new Set([...layoutCfg.hide, 'today-morning', 'today-now', 'today-spirit', 'today-you', 'today-goals', 'today-night', 'today-pins', 'today-coming-card', 'for-you'])];
+      layoutCfg.order = ['today-write', 'today-checkin-card', 'today-cycle-card', 'today-jade', 'her-quiz', 'today-evening', 'today-care', 'today-memory'];
+      layoutCfg.tabs = [...new Set([...layoutCfg.tabs, 'spirit'])];
+      layoutCfg.calm = Object.assign({ 'Crisis Practice': false, 'Sky Lanterns': false, 'Statements': false }, layoutCfg.calm);
+      layoutCfg.slim1 = true; saveLayout();
+    }
     const LAYOUT_TODAY = [['today-checkin-card', 'Check-in'], ['today-evening', 'Your evening (after 10 pm)'], ['today-morning', 'Morning guide (sun button)'], ['today-now', 'Right now (hard days)'], ['today-spirit', 'Spirit'], ['today-write', 'Write button'],
-      ['today-you', 'You'], ['today-goals', 'Your goals'], ['today-night', "It's late (night view)"], ['today-pins', 'Pinned tools'], ['today-care', 'Care cards'], ['today-cycle-card', 'Cycle'],
+      ['today-you', 'You'], ['today-goals', 'Your goals'], ['today-night', "It's late (night view)"], ['today-pins', 'Pinned tools'], ['today-care', 'Care cards'], ['today-cycle-card', 'Cycle'], ['today-jade', "Don't JADE"],
       ['today-memory', 'A good memory'], ['her-quiz', "Tonight's questions"], ['today-coming-card', 'Coming up'], ['for-you', 'For you suggestions']]; // in their original order
-    const LAYOUT_TABS = [['journey', 'Look back'], ['puzzle', 'Disrupt'], ['spirit', 'Spirit'], ['calm', 'Steady']];
+    const LAYOUT_TABS = [['journey', 'Look back'], ['practice', "Practice (Don't JADE)"], ['puzzle', 'Disrupt'], ['spirit', 'Spirit'], ['calm', 'More (calm tools)']];
+    // Don't JADE lives in the Practice tab while that tab is on; with it off, it goes back among the calm tools
+    const practiceOn = () => !layoutCfg.tabs.includes('practice');
+    function placeJadeCard() {
+      const c = document.getElementById('jade-card'), t = document.getElementById('tab-practice');
+      if(c && t && practiceOn()) t.appendChild(c);
+    }
+    function renderTodayJade() {
+      const card = document.getElementById('today-jade'), body = document.getElementById('today-jade-body');
+      if(!card || !body) return;
+      try {
+        if(!practiceOn() || jadeResting()) { card.style.display = 'none'; return; }
+        const ids = jadeToday(), log = jadeData.log[dayKey(new Date())] || {}, n = ids.filter(i => i in log).length;
+        card.style.display = '';
+        body.innerHTML = `<div class="today-cycle" style="justify-content:space-between;"><div class="today-sub"><b>${n} of ${ids.length} done today</b>${n >= ids.length ? ' · all done' : ''}</div>` +
+          `<button class="icon-btn" type="button" onclick="switchTab('practice')">${n >= ids.length ? 'Open' : n ? 'Continue' : 'Start'}</button></div>`;
+      } catch(e) { card.style.display = 'none'; } // not ready yet during start-up
+    }
     const layoutEl = id => id === 'today-spirit' ? document.querySelector('#tab-today .today-spirit-card') : id === 'today-write' ? document.querySelector('#tab-today .today-write') : document.getElementById(id);
     function layoutOrder() { // the movable Today cards, in your order (new ones keep their place at the end)
       const ids = LAYOUT_TODAY.map(x => x[0]).filter(id => id !== 'for-you');
@@ -12483,6 +12519,8 @@
     function layoutToggle(kind, key, on) {
       if(kind === 'today') layoutCfg.hide = on ? layoutCfg.hide.filter(x => x !== key) : [...new Set([...layoutCfg.hide, key])];
       if(kind === 'tab') layoutCfg.tabs = on ? layoutCfg.tabs.filter(x => x !== key) : [...new Set([...layoutCfg.tabs, key])];
+      if(kind === 'tab' && key === 'practice') { saveLayout(); location.reload(); return; } // Don't JADE moves between Practice and More
+      if(kind === 'tab' && key === 'spirit') rebuildCalmTiles(); // the "Visit" tile in More shows while the Spirit tab is off
       if(kind === 'calm') { layoutCfg.calm[key] = on; rebuildCalmTiles(); }
       saveLayout(); applyLayout(); renderLayoutSettings();
     }
@@ -12507,7 +12545,7 @@
         row('today', 'for-you', name['for-you'], !layoutCfg.hide.includes('for-you')) +
         `<div class="pat-title">Tabs</div><div class="lay-row"><label><input type="checkbox" checked disabled>Today (always on)</label></div>` +
         LAYOUT_TABS.map(([t, l]) => row('tab', t, l, !layoutCfg.tabs.includes(t))).join('') +
-        `<div class="pat-title">Steady tools</div>` + calmTitles.map(t => row('calm', t, t, !calmHidden(t))).join('') +
+        `<div class="pat-title">More: calm tools</div>` + ['Statements', ...calmTitles].map(t => row('calm', t, t, !calmHidden(t))).join('') +
         `<button class="btn-action btn-secondary" type="button" style="margin-top:10px;" onclick="layoutReset()">Reset layout</button>`;
     }
 
@@ -12530,6 +12568,7 @@
       tab.querySelectorAll(':scope > .card').forEach(c => {
         const h = c.querySelector('h2');
         if(h && h.textContent.trim() === 'Statements') {
+          if(calmHidden('Statements')) { c.classList.add('calm-retired'); return; }
           pinned = c;
           c.classList.add('calm-pinned');
           document.getElementById('quote-display').onclick = nextQuote; // tap the words for the next one
@@ -12554,7 +12593,8 @@
           onclick="event.stopPropagation(); toggleCalmPin('${key}')"><span class="px-ic">${pxIcon('pin')}</span></span>` : '';
         return `<button class="calm-tile" data-key="${key}" onclick="openCalmGroup(${i})">${pin}<span class="calm-ic">${ic}</span><span><b>${escapeHtml(t)}</b><small>${sub}</small></span></button>`;
       };
-      tiles.innerHTML = order.slice(0, MAIN).map(tile).join('') +
+      const visit = layoutCfg.tabs.includes('spirit') ? `<button class="calm-tile" onclick="switchTab('spirit')"><span class="calm-ic">${pxIcon('heart')}</span><span><b>Visit ${escapeHtml(hamsterName)}</b><small>World, burrow and finds</small></span></button>` : '';
+      tiles.innerHTML = order.slice(0, MAIN).map(tile).join('') + visit +
         `<details class="calm-more"><summary>More tools</summary><div class="calm-tiles">${order.slice(MAIN).map(tile).join('')}</div></details>`;
       const back = document.createElement('button');
       back.id = 'calm-back';
@@ -13871,7 +13911,7 @@
     // trimmed and tuned around how you actually use it.
     const TAB_KEYS = ['today', 'journey', 'puzzle', 'spirit', 'calm', 'insights'];
     // Older tabs (vagus, recover, practise) keep their names so past usage still reads right
-    const TAB_LABEL = { today: 'Today', journey: 'Look back · Calendar', puzzle: 'Disrupt', spirit: 'Spirit', calm: 'Steady', insights: 'Look back · Insights',
+    const TAB_LABEL = { today: 'Today', journey: 'Look back · Calendar', puzzle: 'Disrupt', spirit: 'Spirit', calm: 'Steady', practice: 'Practice', insights: 'Look back · Insights',
                         vagus: 'Vagus', recover: 'Recover', practise: 'Practise' };
     // Time recorded before tabs had names (by their old position)
     const OLD_TAB = { 0: 'vagus', 1: 'journey', 2: 'puzzle', 3: 'recover', 4: 'spirit', 5: 'calm', 6: 'practise' };
@@ -15613,7 +15653,7 @@
     boot(() => { spiritHuskTick(); });
     boot(() => { renderFindsButton(); });
     boot(() => { applySpiritBackdrop(); });
-    boot(() => { setupCalmTiles(); });
+    boot(() => { placeJadeCard(); setupCalmTiles(); });
     boot(() => { applyLayout(); });
     boot(() => { updateSunButton(); });
     boot(() => { setupCalSwipe(); });
