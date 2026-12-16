@@ -2064,6 +2064,16 @@
     .header-anx .anx-count:empty { display: none; }
     .header-anx.tapped { animation: anxTap 0.45s ease-out; }
     @keyframes anxTap { 0% { transform: scale(1); } 30% { transform: scale(0.86); box-shadow: 0 0 0 0 rgba(255, 138, 76, 0.8); } 100% { transform: scale(1); box-shadow: 0 0 0 14px rgba(255, 138, 76, 0); } }
+    /* Don't JADE (16 Dec 2026): what they're doing, under the line; the Say it again step */
+    .jade-did { margin: -4px 0 12px; padding: 8px 12px; border-left: 3px solid #f2a65a; background: rgba(242, 166, 90, 0.08); border-radius: 0 10px 10px 0; font-size: 0.84rem; line-height: 1.4; }
+    .jade-did small { display: block; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: #f2c48f; margin-bottom: 2px; }
+    .jade-did b { color: #fff; }
+    .jade-did .jade-for { display: block; margin-top: 5px; color: rgba(235, 242, 255, 0.82); }
+    .jade-did .jade-for b { color: #f2c48f; }
+    .jade-again { margin-top: 14px; padding: 14px; border-radius: 16px; border: 1px solid rgba(95, 199, 154, 0.45); background: rgba(95, 199, 154, 0.08); }
+    .jade-again > b { display: block; font-size: 1rem; color: #7fe0b4; }
+    .jade-again > small { display: block; color: var(--text-muted); margin: 4px 0 10px; font-size: 0.82rem; line-height: 1.4; }
+    .jade-again .btn-action { margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -10180,7 +10190,7 @@
       const left = jadeToday().filter(i => !(i in log) && i !== id).length;
       const last = jadeData.rate[id] && !jadeUI.rated ? `<div class="today-sub" style="margin-bottom:6px;">Last time: <i class="jade-badge ${jadeData.rate[id]}" style="margin-left:2px;">${JADE_RATE[jadeData.rate[id]]}</i></div>` : '';
       const top = head + `<button type="button" class="link-btn" onclick="jadeUI.open = null; renderJade()">← Today's list</button>${last}
-        <div class="jade-q">${jadeQuote(sc.q)}</div>`;
+        <div class="jade-q">${jadeQuote(sc.q)}</div>${jadeMoveHint(sc.q)}`;
       if(!jadeUI.said) { // 1. say it first
         el.innerHTML = top + `<div class="jade-say"><b>Say your reply out loud first</b><small>${sc.c.startsWith('(') ? 'Or picture what you\'d do.' : 'One short line, in a low voice.'} No reasons, no defence. Then see the options.</small></div>
           <div class="today-q" style="margin-top:12px;">Stuck? Tap a move for a nudge:</div>
@@ -10189,7 +10199,8 @@
           <button class="btn-action" onclick="jadeSaid()">I said it · show the options</button>`;
         return;
       }
-      const askRate = solved && !jadeUI.review && !jadeUI.rated;
+      const sayAgain = solved && !jadeUI.review && !jadeUI.rated && !jadeUI.again; // 2. say the right reply again, in your own words
+      const askRate = solved && !jadeUI.review && !jadeUI.rated && jadeUI.again;
       const kept = jadeData.mine.includes(id);
       el.innerHTML = top + `<div class="today-q">Which one is closest to calm?</div>` +
         jadeOrder(id).map(k => {
@@ -10197,14 +10208,17 @@
           return `<button type="button" class="sim-choice ${show ? (k === 'c' ? 'best' : 'meh') : ''}" ${show ? 'disabled' : ''} onclick="jadePick('${k}')">${escapeHtml(text[k])}</button>` +
             (show && k !== 'c' && jadeUI.tries.includes(k) ? `<div class="jade-why">${why(k)}</div>` : '');
         }).join('') +
-        (askRate ? `<div class="today-q" style="margin-top:12px;">How close was what you said?</div>
+        (sayAgain ? `<div class="jade-again"><b>Say it again</b><small>${sc.c.startsWith('(') ? 'Picture yourself doing it now, calmly.' : 'Out loud, in your own words, slowly and in a low voice. Short is good.'}</small>
+              <div class="sim-say">${jadeQuote(sc.c)}</div>
+              <button class="btn-action" onclick="jadeAgain()">I said it again</button></div>`
+        : askRate ? `<div class="today-q" style="margin-top:12px;">How close was your first try?</div>
             <div class="jade-self">${Object.entries(JADE_RATE).map(([k, l]) => `<button type="button" onclick="jadeRate('${k}')">${l}</button>`).join('')}</div>`
         : solved ? `<div class="jade-move"><b>That was: ${JADE_KIND[sc.ck][0]}</b>${escapeHtml(sc.w)}<span class="jade-help">How it helps: ${JADE_KIND[sc.ck][1]} ${JADE_KIND[sc.ck][2]}</span></div>
             ${jadeUI.rated === 'not' ? `<div class="today-sub">This one comes back in ${JADE_BACK_DAYS} days.</div>` : ''}
             <button class="btn-action btn-secondary" onclick="jadeKeep(${id})">${kept ? 'Kept as a go-to line · tap to remove' : 'Keep this line as a go-to'}</button>
             <button class="btn-action" onclick="jadeNext()">${left ? 'Next' : 'Finish'}</button>
-            <details class="jade-more" style="margin-top:10px;"><summary class="today-q" style="cursor:pointer;">If ${escapeHtml(P.they)} ${P.is === 'are' ? 'keep' : 'keeps'} going</summary>` : '') +
-        (solved && !askRate ? `<div class="jade-pts">+${log[id] || 0} ${pl(log[id] || 0, 'point')}</div>
+            <div class="jade-more" style="margin-top:10px;">` : '') +
+        (solved && !askRate && !sayAgain ? `<div class="jade-pts">+${log[id] || 0} ${pl(log[id] || 0, 'point')}</div>
             <div class="today-q">${sc.c.startsWith('(') ? 'Picture yourself doing it, calmly:' : 'Say it out loud once, slowly, in a low voice:'}</div><div class="sim-say">${jadeQuote(sc.c)}</div>
             <div class="today-q">If ${escapeHtml(P.they)} ${P.is === 'are' ? 'keep' : 'keeps'} going</div><div class="jade-resp">${jadeQuote(sc.r)}</div>
             ${sc.rw ? `<div class="jade-why"><b>What this is.</b> ${escapeHtml(sc.rw)}</div>` : ''}
@@ -10215,9 +10229,56 @@
             </ol>
             <div class="jade-why good"><b>It may not stop, and that's not your failure.</b> The aim isn't to make ${escapeHtml(P.them)} stop. It's that you stay steady and don't add fuel. If it goes on anyway, that's ${escapeHtml(P.their)} part, not a sign you did it wrong.</div>
             <div class="jade-why"><b>If voices rise:</b> "I won't talk while someone is shouting at me. I'll talk when we're both calmer." Then go quiet.</div>
-            </details>`
+            </div>`
           : jadeUI.tries.length && !solved ? '<div class="subtitle" style="text-align:left;">Try another one.</div>' : '');
     }
+    // ---------- WHAT THEY'RE DOING (16 Dec 2026): a short hint under each line, picked from its words (first match wins) ----------
+    const JADE_MOVES = [
+      [/\b(or else|i'?ll leave|leave you|divorce|break up|you'?ll regret|watch what)\b/i, 'Threatening', 'Scaring you into giving in.'],
+      [/(imagining|made (that|it) up|never said|crazy|overreacting|too sensitive|that didn'?t happen|in your head)/i, 'Doubting your mind', 'Making you question what you saw or feel.'],
+      [/(everyone else|other (men|women|people|guys|girls)|like your (mother|father|mum|mom|dad|ex|sister|brother)|normal people|my ex|any other)/i, 'Comparing', 'Measuring you against someone else so you feel less.'],
+      [/(if you (really )?(loved|cared)|after everything|i sacrificed|you owe me|i gave up)/i, 'Guilt-tripping', 'Using love or debt to make you give in.'],
+      [/(on purpose|to hurt me|you want(ed)? (to|me)|you enjoy|you like (seeing|making))/i, 'Reading your mind', 'Deciding what you meant, then judging you for it.'],
+      [/(you said|so you'?re saying|so what you'?re saying|so now)/i, 'Twisting your words', 'Turning what you said into something worse.'],
+      [/(hiding something|lying to me|who were you|cheating|who is (she|he)|what are you hiding)/i, 'Accusing', 'Treating a suspicion as a fact you have to disprove.'],
+      [/(as usual|typical|here we go|again\b|years ago|remember (your|when|that|the)|last time|like always)/i, 'Dragging up the past', 'Bringing back old things to win this one.'],
+      [/(if you weren'?t|if you hadn'?t|you made us|because of you|your fault|you made me|you ruined|look what you|i do everything|after all i|nobody else would|thanks to you)/i, 'Blaming', 'Putting the weight of how they feel onto you.'],
+      [/\b(always|never|every time|every single|everything|nothing)\b/i, 'Always / never', 'Turning one moment into the whole of who you are.'],
+      [/(oh,? (great|wow|perfect|sure)|genius|congratulations|bravo|well done|nice one|of course you|wow\b)/i, 'Mocking', 'Sarcasm, to make you feel small.'],
+      [/\b(pathetic|stupid|idiot|loser|useless|lazy|ugly|fat|weak|failure|disgusting|robot|doormat|baby|dumb|selfish|worthless|joke|clown|moron|freak)\b/i, 'Name-calling', 'Going after who you are, not what happened.'],
+      [/^(you'?re|you are|you look|you have an? |you sound|you act like|you'?re such)\b/i, 'Name-calling', 'Putting a label on you instead of talking about what happened.'],
+      [/^(why (do|did|can'?t|don'?t|are|would)|what'?s wrong with|who (do|does)|how (can|could|hard))/i, 'Loaded question', 'There\'s no right answer. It\'s there to put you on trial.'],
+      [/^(you (can'?t|couldn'?t|don'?t|didn'?t|won'?t|never|only|just|should|need|think|care))/i, 'Finding fault', 'Pointing at what you did wrong, as if that\'s all of you.'],
+      [/^(stop|shut|go |get |do |use |listen|look at|move|hurry|don'?t|just )/i, 'Ordering', 'Telling you what to do instead of asking.'],
+      [/\?\s*$/, 'Loaded question', 'There\'s no right answer. It\'s there to put you on trial.']
+    ];
+    // What each move is for: what it gets out of the moment, so you can see it instead of getting pulled in
+    const JADE_MOVE_FOR = {
+      'Threatening': 'To make you give in out of fear, so the real issue never gets talked about.',
+      'Doubting your mind': 'To make you trust their version over your own memory, so you stop pushing back.',
+      'Comparing': 'To make you feel not good enough, so you work harder to earn approval.',
+      'Guilt-tripping': 'To make you feel you owe them, so saying no feels cruel.',
+      'Reading your mind': 'To put you on trial for an intention you never had, so the talk becomes about proving your motives.',
+      'Twisting your words': 'To make you defend something you never said, instead of what you did say.',
+      'Accusing': 'To put you on the defensive, so you\'re busy proving your innocence.',
+      'Dragging up the past': 'To pile old mistakes onto today, so it feels like you can never win.',
+      'Blaming': 'To move the responsibility onto you, so their part never gets looked at.',
+      'Always / never': 'To make one moment look like a pattern, so you either give up or rush to list the exceptions.',
+      'Mocking': 'To make you feel small and silly, so you lose your footing.',
+      'Name-calling': 'To make you defend yourself, so the argument turns to whether the label fits instead of what happened.',
+      'Loaded question': 'To make any answer look bad, so you end up explaining yourself.',
+      'Finding fault': 'To make one mistake stand for all of you, so you feel you have to make up for it.',
+      'Ordering': 'To take control of the moment, so you react instead of choosing.',
+      'Putting you down': 'To lower how you see yourself, so you push back less.'
+    };
+    function jadeMoveOf(q) { for(const [re, name, what] of JADE_MOVES) if(re.test(q)) return [name, what]; return ['Putting you down', 'A put-down aimed at you, not a request for anything.']; }
+    function jadeMoveHint(q) {
+      if(q.startsWith('(')) return '';
+      const [name, what] = jadeMoveOf(q);
+      return `<div class="jade-did"><small>What ${escapeHtml(P.they)}${P.is === 'are' ? '\'re' : '\'s'} doing</small><b>${name}.</b> ${what}<span class="jade-for"><b>What it's for:</b> ${JADE_MOVE_FOR[name] || ''}</span></div>`;
+    }
+    function jadeAgain() { jadeUI.again = true; renderJade(); }
+
     // A quote in quotation marks; something done (in brackets) without them
     const jadeQuote = t => t.startsWith('(') ? `<i>${escapeHtml(t.slice(1, -1))}</i>` : `"${escapeHtml(t)}"`;
     function jadeOpen(id) {
@@ -10226,7 +10287,7 @@
       jadeUI.open = id;
       jadeUI.review = id in log; // already done today: show it all again, no new points, no new rating
       jadeUI.tries = jadeUI.review ? ['c', 'j', 'h'] : [];
-      jadeUI.said = jadeUI.review; jadeUI.hint = null; jadeUI.rated = null;
+      jadeUI.said = jadeUI.review; jadeUI.hint = null; jadeUI.rated = null; jadeUI.again = false;
       renderJade();
     }
     function jadeHint(k) { jadeUI.hint = jadeUI.hint === k ? null : k; renderJade(); }
