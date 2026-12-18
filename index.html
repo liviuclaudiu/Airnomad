@@ -1759,7 +1759,7 @@
     .jade-badge { display: inline-block; font-size: 0.64rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; font-style: normal; }
     .jade-badge.close { background: rgba(95, 199, 154, 0.18); color: #9fe3c4; }
     .jade-badge.partly { background: rgba(242, 196, 107, 0.18); color: #f2d28f; }
-    .jade-badge.not { background: rgba(239, 138, 122, 0.18); color: #f5b3a8; }
+    .jade-badge.not { background: rgba(138, 184, 230, 0.16); color: #b9d3ee; } /* not red: it isn't a failure */
     .jade-mine { margin-bottom: 10px; }
     .jade-mine-row { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; border-top: 1px solid var(--border-color); font-size: 0.84rem; line-height: 1.35; }
     .jade-mine-row:first-of-type { border-top: 0; }
@@ -2051,8 +2051,8 @@
     #trend-ticker .tt-val { color: #fff; font-weight: 800; }
     #trend-ticker .tt-ch { color: var(--tt-c); font-weight: 800; text-shadow: 0 0 6px var(--tt-c); }
     @keyframes ttRoll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    body { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
-    #toast { bottom: calc(52px + env(safe-area-inset-bottom)); }
+    body.ticker-on { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+    body.ticker-on #toast { bottom: calc(52px + env(safe-area-inset-bottom)); }
     body.crisis #trend-ticker { display: none; }
     @media (prefers-reduced-motion: reduce) { #trend-ticker .tt-roll { animation: none; } }
     /* ANXIETY LOG (16 Dec 2026): one tap by the greeting logs a moment of anxiety (aq_anxiety); today's count shows on the button */
@@ -2074,6 +2074,68 @@
     .jade-again > b { display: block; font-size: 1rem; color: #7fe0b4; }
     .jade-again > small { display: block; color: var(--text-muted); margin: 4px 0 10px; font-size: 0.82rem; line-height: 1.4; }
     .jade-again .btn-action { margin-top: 10px; }
+    /* You first (18 Dec 2026): her cycle as one line on Today; the heads-up banner only on Today */
+    .cyc-line { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; background: none; border: 0; color: var(--text-muted); font: inherit; font-size: 0.9rem; text-align: left; cursor: pointer; }
+    .cyc-line small { flex: none; font-size: 0.75rem; color: var(--theme-primary); }
+    .cyc-line.open small { opacity: 0.6; }
+    .cyc-detail { margin-top: 10px; }
+    body.hq-due #her-quiz { display: block; }
+    .you-week { display: flex; gap: 3px; margin: 6px 0 4px; }
+    .you-week i { flex: 1; height: 20px; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.14); font-style: normal; font-size: 0.55rem; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
+    .you-week i.wk-yes { background: rgba(95, 199, 154, 0.35); border-color: rgba(95, 199, 154, 0.7); color: #e9fff4; }
+    .you-week i.wk-rest { background: rgba(255, 255, 255, 0.1); }
+    .you-week i.wk-due { border: 1px dashed rgba(242, 196, 107, 0.7); }
+    .you-week i.future { opacity: 0.4; }
+    .you-week i.today { box-shadow: 0 0 0 1px #fff inset; }
+    body:not([data-tab="today"]) #dark-banner { display: none !important; }
+    /* Stack/Ink session brain (18 Dec 2026): dim pixels, lit white from the bottom as you play */
+    .puzzle-ring .puzzle-brain { transform: none; width: 78%; height: 78%; margin: 11%; shape-rendering: crispEdges; }
+    .puzzle-brain .brain-base { fill: rgba(255, 255, 255, 0.16); }
+    .puzzle-brain .brain-lit { fill: #ffffff; }
+    .puzzle-brain #puzzle-brain-fill { transition: y 0.9s linear, height 0.9s linear; }
+    /* Think (18 Dec 2026) */
+    .think-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+    .think-picks select { width: 100%; font-size: 0.82rem; padding: 8px; }
+    .think-week { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin: 4px 0 6px; }
+    .think-row { display: flex; gap: 6px; margin-bottom: 6px; }
+    .think-row input { flex: 1; }
+    .think-del { flex: none; width: 36px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-color); color: var(--text-muted); }
+    .think-add { display: flex; gap: 6px; margin-top: 8px; align-items: stretch; }
+    .think-add input { flex: 1; }
+    .think-add .btn-action { width: auto; margin: 0; padding: 0 16px; }
+    .think-past { padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 0.86rem; }
+    .think-past > b { display: block; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px; }
+    .think-past-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 0; }
+    .think-past-row.done span { color: #9fe3c4; }
+    .think-past-row small { color: var(--text-muted); font-size: 0.72rem; }
+    .think-tick { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 2px; background: none; border: 0; color: var(--text-main); font: inherit; font-size: 0.95rem; text-align: left; cursor: pointer; }
+    .think-tick + .think-tick { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .think-tick i { flex: none; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid rgba(255, 210, 122, 0.7); }
+    .think-tick.done i { background: #ffd27a; box-shadow: 0 0 8px rgba(255, 210, 122, 0.6); }
+    .think-tick.done span { color: #ffe7b3; }
+    /* Morning routine removed 18 Dec 2026 */
+    .greet-actions .header-sun, #today-morning { display: none !important; }
+    /* Star chain (18 Dec 2026) */
+    #star-area { max-width: 380px; margin: 0 auto; }
+    #star-canvas { display: block; width: 100%; border-radius: 16px; background: #0b1020; border: 1.5px solid rgba(255, 210, 122, 0.6); touch-action: none; cursor: crosshair; }
+    .star-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; }
+    /* Right now (18 Dec 2026) */
+    .likely-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .likely-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px 12px; border-radius: 16px; border: 1px solid rgba(143, 208, 255, 0.25);
+      background: rgba(143, 208, 255, 0.08); color: var(--text-main); font: inherit; cursor: pointer; text-align: center; }
+    .likely-tile.first { background: rgba(143, 208, 255, 0.18); border-color: rgba(143, 208, 255, 0.55); }
+    .likely-tile .likely-ic { width: 28px; height: 28px; display: grid; place-items: center; color: #bfe4ff; }
+    .likely-tile .likely-ic svg { width: 26px; height: 26px; }
+    .likely-tile b { font-size: 0.92rem; line-height: 1.15; }
+    .likely-tile small { font-size: 0.68rem; color: var(--text-muted); line-height: 1.2; }
+    .likely-tile:active { transform: scale(0.97); }
+    /* Moon on water look (18 Dec 2026): one accent colour for the time of day on every card; temperature by the greeting */
+    body[data-tod] .card { --c: var(--tod-acc) !important; }
+    body[data-tod] .likely-tile { border-color: color-mix(in srgb, var(--tod-acc) 35%, transparent); background: color-mix(in srgb, var(--tod-acc) 9%, transparent); }
+    body[data-tod] .likely-tile.first { border-color: color-mix(in srgb, var(--tod-acc) 60%, transparent); background: color-mix(in srgb, var(--tod-acc) 18%, transparent); }
+    body[data-tod] .likely-tile .likely-ic { color: var(--tod-acc); }
+    body[data-tod] #today-likely-title { color: var(--tod-acc); }
+    .greet-temp { margin-right: auto; align-self: center; white-space: nowrap; padding: 3px 9px; border-radius: 999px; background: rgba(0, 0, 0, 0.22); font-size: 0.78rem; font-weight: 600; color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -2085,6 +2147,7 @@
   <nav>
     <button class="tab-btn active" data-tab="today" onclick="switchTab('today')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</button>
     <button class="tab-btn" data-tab="journey" onclick="switchTab('journey')"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Look back</button>
+    <button class="tab-btn" data-tab="think" onclick="switchTab('think')"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Think</button>
     <button class="tab-btn" data-tab="practice" onclick="switchTab('practice')"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>Practice</button>
     <button class="tab-btn" data-tab="puzzle" onclick="switchTab('puzzle')"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v10l-7 4-7-4V7z"/><path d="M12 12l7-5M12 12v9M12 12L5 7"/></svg>Disrupt</button>
     <button class="tab-btn" data-tab="calm" onclick="switchTab('calm')"><svg viewBox="0 0 24 24"><path d="M3 12c3-4 6-4 9 0s6 4 9 0"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0"/><path d="M3 7c3-4 6-4 9 0s6 4 9 0"/></svg>More</button>
@@ -2132,6 +2195,7 @@
     <div class="tab-content active" id="tab-today">
       <div class="today-greet">
         <div id="today-greet"></div>
+        <div id="greet-temp" class="greet-temp" style="display:none;"></div>
         <div class="greet-actions">
           <svg class="open-smiley" width="16" height="16" viewBox="0 0 14 14" aria-hidden="true">
             <circle cx="7" cy="7" r="6" fill="none" stroke="#f2c879" stroke-width="1.5"/>
@@ -2151,6 +2215,10 @@
           <button class="icon-btn" onclick="exportBackup()">Back up now</button>
         </div>
       </div>
+      <div class="card" id="today-likely">
+        <h2 class="card-label" id="today-likely-title">Right now</h2>
+        <div class="likely-tiles" id="today-likely-body"></div>
+      </div>
       <div class="card" id="today-checkin-card">
         <h2 class="card-label"><span id="ci-title">Check in</span></h2>
         <div id="ci-sleep">
@@ -2165,10 +2233,6 @@
           <div class="ci-sep"></div>
           <div id="today-workout"></div>
         </div>
-      </div>
-      <div class="card" id="today-feel">
-        <h2 class="card-label">How you feel</h2>
-        <div id="today-feel-body"></div>
       </div>
       <div class="card" id="today-evening" style="display:none;">
         <h2 class="card-label">Your evening</h2>
@@ -2189,6 +2253,10 @@
       <div class="card" id="today-you">
         <h2 class="card-label">You</h2>
         <div id="today-you-body"></div>
+      </div>
+      <div class="card" id="today-think">
+        <h2 class="card-label">This week, for me</h2>
+        <div id="today-think-body"></div>
       </div>
       <div class="card" id="today-goals">
         <h2 class="card-label">Your goals</h2>
@@ -2238,9 +2306,9 @@
     <!-- JOURNAL -->
     <div class="tab-content" id="tab-journey">
       <div class="journey-seg" id="journey-seg">
-        <button data-seg="calendar" class="on" onclick="showJourneySeg('calendar')">Calendar</button>
+        <button data-seg="write" class="on" onclick="showJourneySeg('write')">Write</button>
+        <button data-seg="calendar" onclick="showJourneySeg('calendar')">Calendar</button>
         <button data-seg="insights" onclick="switchTab('insights')">Insights</button>
-        <button data-seg="write" onclick="showJourneySeg('write')">Write</button>
         <button data-seg="journal" class="private" onclick="showJourneySeg('journal')">Journal</button>
       </div>
       <div data-seg="write">
@@ -2425,14 +2493,12 @@
       <div class="card" style="text-align: center;">
         <div class="spirit-opts" id="puzzle-mode-opts" style="justify-content:center; margin-bottom:12px;"></div>
         <div class="puzzle-timer-wrap">
-          <button class="puzzle-ring" onclick="togglePuzzleWhy()" aria-label="Session progress in quarters: tap for how to play so it helps">
-            <svg viewBox="0 0 64 64">
-              <circle cx="32" cy="32" r="28" class="ring-q" id="puzzle-q0"></circle>
-              <circle cx="32" cy="32" r="28" class="ring-q" id="puzzle-q1"></circle>
-              <circle cx="32" cy="32" r="28" class="ring-q" id="puzzle-q2"></circle>
-              <circle cx="32" cy="32" r="28" class="ring-q" id="puzzle-q3"></circle>
+          <button class="puzzle-ring" onclick="togglePuzzleWhy()" aria-label="Your brain lights up as you play: tap for how to play so it helps">
+            <svg class="puzzle-brain" viewBox="-1 -1 18 15" aria-hidden="true">
+              <defs><clipPath id="puzzle-brain-clip"><rect id="puzzle-brain-fill" x="-1" y="13" width="18" height="0"/></clipPath></defs>
+              <g class="brain-base"><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/></g>
+              <g class="brain-lit" clip-path="url(#puzzle-brain-clip)"><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/></g>
             </svg>
-            <span id="puzzle-timer"></span>
           </button>
           <div class="puzzle-timer-info">
             <div id="puzzle-milestone">Turn pieces so matching inks touch: 6 joined hexes dissolve. Picture each turn in your mind first.</div>
@@ -2488,12 +2554,19 @@
         </div>
         </div>
 
+        <div id="star-area" style="display:none;"><canvas id="star-canvas"></canvas><div class="star-hint">Tap to send a star. Tap the toad to swap. You can't lose.</div></div>
         <button class="btn-action btn-secondary" style="margin-top:12px; color:var(--color-red); border-color:rgba(239,68,68,0.4);" onclick="resetBoard()">Reset</button>
       </div>
     </div>
 
 
     <!-- CALM -->
+    <div class="tab-content" id="tab-think">
+      <div class="card" id="think-card">
+        <h2 class="card-label">Think</h2>
+        <div id="think-body"></div>
+      </div>
+    </div>
     <div class="tab-content" id="tab-calm">
       <div class="card" style="text-align: center;">
         <h2>Breathing Pacer</h2>
@@ -3682,7 +3755,7 @@
         if(tc) tc.classList.remove('collapsed'); // the 30-day summary is open whenever you land here
       }
       if(name === 'today') renderToday();
-      if(name === 'journey') showJourneySeg(localStorage.getItem('aq_journey_seg') || journeySeg, true);
+      if(name === 'journey') showJourneySeg('write', true); // Look back always opens on Write (18 Dec 2026)
       if(name === 'calm') closeCalmGroup();
       if(name === 'practice') renderJade();
       else if(typeof stopBreathing === 'function' && breathTimer) stopBreathing();
@@ -6101,8 +6174,48 @@
         sky.clouds = sky.clouds.map((cl, i) => cl.x - 120 * cl.size > W ? makeCloud(-140, i) : cl);
       }
       drawConstellation(ctx, W, H, t, d);
+      drawWater(ctx, W, H, t, d, twilight);
       drawSkyWeather(ctx, W, H, t, d);
     }
+
+    // ---------- MOON ON WATER (18 Dec 2026) ----------
+    // Calm water from two thirds down; slow ripples; a shimmering path under the moon (brighter the fuller it is) or under the sun by day
+    function drawWater(ctx, W, H, t, d, tw) {
+      const hz = H * 0.66, tt = reduceMotion ? 0 : t;
+      const g = ctx.createLinearGradient(0, hz, 0, H);
+      g.addColorStop(0, mixHex('#0c1531', '#3b6e9d', d)); g.addColorStop(1, mixHex('#02040a', '#12304f', d));
+      ctx.fillStyle = g; ctx.fillRect(0, hz, W, H - hz);
+      if(tw > 0.05) { const w = ctx.createLinearGradient(0, hz, 0, hz + (H - hz) * 0.6); w.addColorStop(0, `rgba(255, 150, 110, ${0.22 * tw})`); w.addColorStop(1, 'rgba(255, 150, 110, 0)'); ctx.fillStyle = w; ctx.fillRect(0, hz, W, H - hz); }
+      ctx.fillStyle = `rgba(255, 255, 255, ${0.1 + 0.08 * d})`; ctx.fillRect(0, hz, W, 1); // the horizon
+      ctx.lineWidth = 1; ctx.strokeStyle = d > 0.5 ? 'rgba(255, 255, 255, 0.09)' : 'rgba(170, 190, 240, 0.08)';
+      for(let i = 0; i < 16; i++) { // ripples, closer together near the horizon
+        const y = hz + 5 + Math.pow(i / 16, 1.6) * (H - hz - 5), amp = 0.8 + i * 0.28, len = 18 + i * 4;
+        ctx.beginPath();
+        for(let x = -20; x <= W + 20; x += 8) { const yy = y + Math.sin(x / len + tt / (1500 - i * 30) + i * 1.3) * amp; x === -20 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); }
+        ctx.stroke();
+      }
+      const night = d < 0.5, mx = night ? W * 0.82 : W * 0.85, full = 1 - Math.abs(moonAge() / SYNODIC - 0.5) * 2;
+      const bright = night ? (0.2 + 0.7 * full) * (1 - d) : 0.55 * d, col = night ? '243, 236, 216' : '255, 250, 235';
+      for(let i = 0; i < 24; i++) { // the light path, breaking up as it comes closer
+        const k = i / 24, y = hz + 3 + k * (H - hz - 6), w = (8 + k * 56) * (0.65 + 0.35 * Math.sin(tt / 650 + i * 1.9)), off = Math.sin(tt / 900 + i * 2.3) * (2 + k * 9);
+        ctx.fillStyle = `rgba(${col}, ${bright * (0.6 - k * 0.4)})`; ctx.fillRect(mx - w / 2 + off, y, w, 1.2 + k * 1.8);
+      }
+    }
+    // Local temperature next to the greeting (from the same weather the sky already uses)
+    function renderGreetTemp() {
+      const el = document.getElementById('greet-temp'); if(!el) return;
+      const w = weatherCache && Date.now() - weatherCache.at < 3 * 3600000 ? weatherCache : null;
+      el.textContent = w && typeof w.temp === 'number' ? `${Math.round(w.temp)}°${WMO[w.code] ? ' · ' + WMO[w.code][1] : ''}` : '';
+      el.style.display = el.textContent ? '' : 'none';
+    }
+    window.addEventListener('load', () => { renderGreetTemp(); fetchWeather().then(renderGreetTemp).catch(() => {}); });
+    setInterval(() => { if(!document.hidden) fetchWeather().then(renderGreetTemp).catch(() => {}); }, 30 * 60000);
+    // One calm accent colour for the time of day, on every card (instead of a different colour per card)
+    const TOD_ACC = { morning: '#ffb89a', day: '#8fd0ff', evening: '#ffc46b', night: '#b8b5ff' };
+    function applyTimeLook() { const p = likelyPart(); document.body.dataset.tod = p; document.body.style.setProperty('--tod-acc', TOD_ACC[p]); }
+    window.addEventListener('load', applyTimeLook);
+    setInterval(applyTimeLook, 5 * 60000);
+    document.addEventListener('visibilitychange', () => { if(!document.hidden) { applyTimeLook(); renderGreetTemp(); } });
 
     // ---------- PHOTOREAL SKY HELPERS (16 Dec 2026) ----------
     const skyDpr = () => Math.min(2, window.devicePixelRatio || 1);
@@ -8346,11 +8459,10 @@
       memoryIdx = i;
       renderTodayMemory();
     }
-    // Open from 10 PM, so the day is really over; until 4 AM it still counts for the evening before
-    // From 10 PM it's tonight's; before that, last night's if you missed it (once a day, no editing)
+    // From 11 PM it's tonight's; before that, last night's if you missed it (once a day, no editing). 18 Dec 2026: shown by itself while unanswered (hqAutoShow)
     function hqDay() {
       const now = new Date();
-      if(now.getHours() >= 22) return dayKey(now);
+      if(now.getHours() >= 23) return dayKey(now);
       const last = dayKey(addDays(now, -1));
       return herDaily[last] ? null : last;
     }
@@ -8360,7 +8472,7 @@
       const day = hqDay();
       if(!day) {
         const last = herDaily[dayKey(addDays(new Date(), -1))];
-        el.innerHTML = `<div class="today-sub">Opens at 10 PM, once the day is done.${last ? ' Last night is saved.' : ''}</div>`;
+        el.innerHTML = `<div class="today-sub">Opens at 11 PM, once the day is done.${last ? ' Last night is saved.' : ''}</div>`;
         return;
       }
       const done = herDaily[day];
@@ -8369,7 +8481,7 @@
         return;
       }
       const forLastNight = day !== dayKey(new Date());
-      el.innerHTML = (forLastNight ? `<div class="today-sub" style="margin:-4px 0 10px;">For last night (${parseDay(day).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}). You missed it, so it's still open until 10 PM.</div>` : '') + HQ_SCALES.map(([k, q, lo, hi]) => `<div class="hq-q"><div>${q}</div><div class="hq-scale">` +
+      el.innerHTML = (forLastNight ? `<div class="today-sub" style="margin:-4px 0 10px;">For last night (${parseDay(day).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}). You missed it, so it's still open until 11 PM.</div>` : '') + HQ_SCALES.map(([k, q, lo, hi]) => `<div class="hq-q"><div>${q}</div><div class="hq-scale">` +
           [1, 2, 3, 4, 5].map(n => `<button type="button" class="${hqDraft[k] === n ? 'sel' : ''}" onclick="hqPick('${k}', ${n})">${n}</button>`).join('') +
           `</div><div class="hq-ends"><span>${lo}</span><span>${hi}</span></div></div>`).join('') +
         HQ_YN.map(([k, q, opts]) => `<div class="hq-q"><div>${q}</div><div class="hq-yn">` +
@@ -8380,6 +8492,12 @@
         `<button class="btn-action" id="hq-save" onclick="hqSave()" ${HQ_SCALES.concat(HQ_YN).every(([k]) => hqDraft[k] !== undefined) ? '' : 'disabled'}>Save for ${forLastNight ? 'last night' : 'today'}</button>` +
         `<div class="today-sub" style="text-align:center; margin-top:6px;">Once a day. It can't be changed after saving.</div>`;
     }
+    function hqAutoShow() {
+      const day = hqDay(), due = !!day && !herDaily[day];
+      if(due && !document.body.classList.contains('hq-due')) renderHerQuiz();
+      document.body.classList.toggle('hq-due', due);
+    }
+    setInterval(hqAutoShow, 60000);
     function hqPick(k, v) { hqDraft[k] = v; renderHerQuiz(); }
     function hqSave() {
       const key = hqDay();
@@ -8391,6 +8509,7 @@
       if(memory && hqDraft.good < 2) { goodMemories.push({ day: key, text: memory, ts: Date.now() }); localStorage.setItem('aq_memories', JSON.stringify(goodMemories)); }
       hqDraft = {};
       renderHerQuiz();
+      setTimeout(hqAutoShow, 1500); // let the 'done' line show for a moment
       renderHerPattern();
       showToast('Saved');
     }
@@ -8567,7 +8686,7 @@
     // Bright accents: one colour per card, picked from its title so it stays the same wherever the card moves
     const CARD_COLS = ['#5ef0d0', '#b69cff', '#ffc46b', '#ff8fa3', '#6cc8ff', '#8ee08a'];
     // Today's main cards, so neighbours never share a colour
-    const CARD_COL_FIXED = { 'today-checkin-card': '#6cc8ff', 'today-feel': '#5ef0d0', 'today-cycle-card': '#b69cff', 'today-moon': '#ffc46b', 'today-stars': '#ff8fa3',
+    const CARD_COL_FIXED = { 'today-likely': '#8fd0ff', 'today-think': '#ffd27a', 'today-checkin-card': '#6cc8ff', 'today-feel': '#5ef0d0', 'today-cycle-card': '#b69cff', 'today-moon': '#ffc46b', 'today-stars': '#ff8fa3',
       'today-jade': '#6cc8ff', 'today-memory': '#8ee08a', 'her-quiz': '#ffc46b', 'today-evening': '#b69cff', 'today-care': '#5ef0d0' };
     function colourCards() {
       document.querySelectorAll('.tab-content .card').forEach((c, i) => {
@@ -9003,17 +9122,27 @@
       // Days since the last hard day
       const lastHard = Array.from({ length: 365 }, (_, i) => addDays(today, -i)).findIndex(d => isHard(st(d)));
       rows.push({ sym: 'SINCE THE LAST HARD DAY', val: lastHard < 0 ? (Object.keys(calData).length ? '365+ days' : '—') : `${lastHard} ${lastHard === 1 ? 'day' : 'days'}`, arrow: lastHard >= 7 || (lastHard < 0 && Object.keys(calData).length) ? '▲' : '', good: lastHard >= 7 || (lastHard < 0 && Object.keys(calData).length) ? true : null });
+      // Only after a good day (today once marked, otherwise yesterday), and only the good news
+      const lastDay = st(today) || st(addDays(today, -1));
+      const goodNews = rows.filter(r => r.sym === 'GOOD DAYS IN A ROW' ? run >= 1 : r.sym === 'VS LAST MONTH' ? r.val === 'BETTER' : r.sym === 'SINCE THE LAST HARD DAY' ? lastHard !== 0 && r.val !== '—' : r.good === true);
+      goodNews.forEach(r => { r.good = true; if(r.sym === 'GOOD DAYS IN A ROW') r.arrow = run >= best ? '▲ BEST' : '▲'; if(r.sym === 'SINCE THE LAST HARD DAY') r.arrow = '▲'; });
+      const showIt = lastDay === 'status-green' && goodNews.length > 0;
+      el.style.display = showIt ? '' : 'none';
+      document.body.classList.toggle('ticker-on', showIt);
+      if(!showIt) return;
+      rows.length = 0; rows.push(...goodNews);
       const one = rows.map(r => {
         const col = r.good == null ? '#8ab8e6' : r.good ? '#4ee08f' : '#ff5c6c';
         return `<span class="tt-item" style="--tt-c:${col}"><span class="tt-sym">${r.sym}</span><span class="tt-val">${r.val}</span>${r.arrow ? `<span class="tt-ch">${r.arrow}</span>` : ''}</span>`;
       }).join('');
       const roll = el.querySelector('.tt-roll');
+      if(roll.innerHTML === one + one) return; // unchanged: don't restart the scroll
       roll.innerHTML = one + one; // twice, so the loop is seamless
       const chars = roll.textContent.length / 2;
       roll.style.setProperty('--tt-dur', Math.max(18, Math.round(chars / 6)) + 's'); // about 6 letters a second, easy to read
     }
     window.addEventListener('load', () => { try { renderTicker(); } catch(e) { console.error(e); } }); // after start-up, so every number is ready
-    setInterval(() => { if(!document.hidden) renderTicker(); }, 10 * 60000);
+    setInterval(() => { if(!document.hidden) renderTicker(); }, 15000); // picks up a day you've just coloured
     document.addEventListener('visibilitychange', () => { if(!document.hidden) renderTicker(); });
 
     // ---------- ANXIETY LOG (16 Dec 2026): aq_anxiety = { 'Y-M-D': [timestamps] }, one tap each time it hits ----------
@@ -9028,6 +9157,7 @@
       if(btn) { btn.classList.remove('tapped'); void btn.offsetWidth; btn.classList.add('tapped'); }
       if(navigator.vibrate) { try { navigator.vibrate(15); } catch(e) {} }
       renderAnxCount();
+      try { renderYou(); } catch(e) {}
       showToast(`Anxiety logged · ${n} today`);
       if(typeof renderTicker === 'function') renderTicker();
     }
@@ -9094,6 +9224,99 @@
       return out;
     }
 
+    // ---------- RIGHT NOW (18 Dec 2026): the three things you most often use at this time of day ----------
+    // Read from your own usage log (last 6 weeks): visits are taps less than 10 minutes apart; each thing is counted once per visit.
+    // Cycle is left out on purpose (you chose to keep it low on Today).
+    const LIKELY = [
+      { k: 'lookback', label: 'Look back', ic: 'cal', is: e => /^(tab:journey|tab:insights|changeCalMonth|calendarDay|showJourneySeg)$/.test(e), go: () => switchTab('journey') },
+      { k: 'write', label: 'Write', ic: 'pen', is: e => e === 'saveNote', go: () => goTool('write') },
+      { k: 'calm', label: 'Breathe', ic: 'waves', is: e => e === 'tab:calm', go: () => switchTab('calm') },
+      { k: 'disrupt', label: 'Games', ic: 'blocks', is: e => e === 'tab:puzzle', go: () => switchTab('puzzle') },
+      { k: 'checkin', label: 'Check in', ic: 'smile', is: e => e === 'pickOni', go: () => likelyScroll('today-checkin-card') },
+      { k: 'jade', label: "Don't JADE", ic: 'quote', is: e => /^jade/.test(e), go: () => switchTab('practice') },
+      { k: 'tonight', label: "Tonight's questions", ic: 'moon', is: e => /^(hqPick|eveningSave)$/.test(e), go: () => likelyScroll('her-quiz'),
+        ok: () => { const c = document.getElementById('her-quiz'); return c && c.style.display !== 'none'; } },
+      { k: 'think', label: 'Think', ic: 'sparkle', is: e => e === 'tab:think', go: () => switchTab('think') }
+    ];
+    const LIKELY_FALLBACK = ['think', 'disrupt', 'write'];
+    const likelyPart = (h = new Date().getHours()) => h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'day' : h >= 17 && h < 22 ? 'evening' : 'night'; // same hours as the greeting
+    const LIKELY_TITLE = { morning: 'This morning', day: 'This afternoon', evening: 'This evening', night: 'Tonight' };
+    const LIKELY_WORD = { morning: 'morning', day: 'afternoon', evening: 'evening', night: 'late-night' };
+    function likelyScroll(id) { const el = document.getElementById(id); if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function likelyRank(part) {
+      const cutoff = Date.now() - 42 * DAY, hits = {}; let visits = 0, last = 0, seen = null;
+      for(const [t, e] of (usage.events || [])) {
+        if(t < cutoff) continue;
+        if(t - last > 10 * 60000) { seen = likelyPart(new Date(t).getHours()) === part ? new Set() : null; if(seen) visits++; }
+        last = t;
+        if(!seen) continue;
+        const f = LIKELY.find(x => x.is(String(e)));
+        if(f && !seen.has(f.k)) { seen.add(f.k); hits[f.k] = (hits[f.k] || 0) + 1; }
+      }
+      return { visits, ranked: LIKELY.filter(x => hits[x.k] && (!x.ok || x.ok())).map(x => ({ ...x, n: hits[x.k] })).sort((a, b) => b.n - a.n) };
+    }
+    function renderLikely() {
+      const el = document.getElementById('today-likely-body'); if(!el) return;
+      const part = likelyPart(), { visits, ranked } = likelyRank(part);
+      const pick = (visits >= 5 ? ranked : []).slice(0, 3);
+      LIKELY_FALLBACK.forEach(k => { if(pick.length < 3 && !pick.some(x => x.k === k)) pick.push(LIKELY.find(x => x.k === k)); });
+      document.getElementById('today-likely-title').textContent = LIKELY_TITLE[part];
+      el.innerHTML = pick.map((x, i) => `<button type="button" class="likely-tile ${i ? '' : 'first'}" onclick="LIKELY.find(t => t.k === '${x.k}').go()">
+          <span class="likely-ic px-ic">${pxIcon(x.ic)}</span><b>${escapeHtml(x.label)}</b>
+          <small>${x.n ? `${Math.max(1, Math.round(x.n / visits * 10))} in 10 ${LIKELY_WORD[part]} visits` : 'Something new'}</small></button>`).join('');
+    }
+    window.addEventListener('load', () => { try { renderLikely(); } catch(e) { console.error(e); } });
+    document.addEventListener('visibilitychange', () => { if(!document.hidden) { try { renderLikely(); } catch(e) {} } });
+    setInterval(() => { if(!document.hidden) try { renderLikely(); } catch(e) {} }, 5 * 60000); // the time of day moves on
+
+    // ---------- THINK (18 Dec 2026): things to do for yourself this week. Pick from idea dropdowns or write your own; the list shows
+    // on Today ("This week, for me") with tick boxes; every Monday a fresh week starts and the old one is kept under Past weeks.
+    // aq_think = { weeks: { mondayKey: { items: [{ id, text, done }] } } }
+    const THINK_IDEAS = {
+      'Body': ['A 20-minute walk', 'A workout', 'Stretch before bed', 'Go to bed 30 minutes earlier', 'Cook one proper meal', 'Drink more water'],
+      'Rest': ['An evening off screens', 'A long shower or bath', 'A slow morning coffee', 'A nap, no guilt', 'Do nothing for 15 minutes'],
+      'People': ['Message a friend', 'Call someone you miss', 'See a friend in person', 'Reply to the message you keep putting off'],
+      'Fun': ['Play a game you enjoy', 'Watch a film just for you', 'Listen to a whole album', 'An hour on a hobby'],
+      'Mind': ['Read a few chapters', 'Learn something small', 'Write in the journal twice', 'Plan something to look forward to'],
+      'Space': ['Tidy one corner', 'Get some daylight every day', 'Open the windows for fresh air', 'Sort one drawer'],
+      'Kind to me': ['Say no to one thing', 'Buy yourself a small treat', 'Wear something that feels good', 'Let one thing be good enough']
+    };
+    let think = { weeks: {} };
+    try { think = Object.assign({ weeks: {} }, JSON.parse(localStorage.getItem('aq_think') || '{}')); } catch(e) {}
+    const saveThink = () => { try { localStorage.setItem('aq_think', JSON.stringify(think)); } catch(e) { showToast('Couldn\'t save: storage is full'); } };
+    const thinkWeekKey = (d = new Date()) => { const t = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return dayKey(addDays(t, -((t.getDay() + 6) % 7))); };
+    const thinkItems = () => (think.weeks[thinkWeekKey()] || { items: [] }).items;
+    function thinkEdit(fn) { const k = thinkWeekKey(); think.weeks[k] = think.weeks[k] || { items: [] }; fn(think.weeks[k].items); saveThink(); renderThink(); renderTodayThink(); }
+    function thinkAdd(text) { text = (text || '').trim(); if(!text) return; thinkEdit(items => { if(!items.some(i => i.text.toLowerCase() === text.toLowerCase())) items.push({ id: Date.now(), text: text.slice(0, 120), done: false }); }); }
+    function thinkAddTyped() { const el = document.getElementById('think-new'); if(el) { thinkAdd(el.value); } }
+    function thinkPick(sel) { if(sel.value) thinkAdd(sel.value); sel.value = ''; }
+    function thinkText(id, v) { const k = thinkWeekKey(), it = (think.weeks[k] || { items: [] }).items.find(i => i.id === id); if(!it) return; it.text = v.slice(0, 120); saveThink(); renderTodayThink(); }
+    function thinkDel(id) { thinkEdit(items => { const i = items.findIndex(x => x.id === id); if(i >= 0) items.splice(i, 1); }); }
+    function thinkTick(id) { thinkEdit(items => { const it = items.find(x => x.id === id); if(it) it.done = !it.done; }); }
+    function openThink() { switchTab('think'); window.scrollTo(0, 0); }
+    function renderThink() {
+      const el = document.getElementById('think-body'); if(!el) return;
+      const items = thinkItems(), mon = parseDay(thinkWeekKey());
+      const past = Object.keys(think.weeks).filter(k => k !== thinkWeekKey() && think.weeks[k].items.length).sort((a, b) => parseDay(b) - parseDay(a)).slice(0, 8);
+      const now = new Set(items.map(i => i.text.toLowerCase()));
+      el.innerHTML = `<div class="today-sub" style="margin-bottom:10px;">What would you like to do for yourself this week? Pick an idea or write your own. It shows on Today, and you can change it any day.</div>
+        <div class="think-picks">${Object.entries(THINK_IDEAS).map(([g, list]) => `<select onchange="thinkPick(this)" aria-label="${escapeHtml(g)} ideas"><option value="">${escapeHtml(g)}</option>${list.map(x => `<option value="${escapeHtml(x)}" ${now.has(x.toLowerCase()) ? 'disabled' : ''}>${escapeHtml(x)}</option>`).join('')}</select>`).join('')}</div>
+        <div class="think-week">Week of ${mon.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}</div>
+        ${items.length ? items.map(i => `<div class="think-row"><input type="text" value="${escapeHtml(i.text)}" maxlength="120" oninput="thinkText(${i.id}, this.value)" aria-label="Edit"><button type="button" class="think-del" onclick="thinkDel(${i.id})" aria-label="Remove">✕</button></div>`).join('')
+          : '<div class="today-sub" style="margin:6px 0;">Nothing yet. One thing is plenty.</div>'}
+        <div class="think-add"><input type="text" id="think-new" maxlength="120" placeholder="Something for you, in your own words" onkeydown="if(event.key === 'Enter') thinkAddTyped()"><button type="button" class="btn-action" onclick="thinkAddTyped()">Add</button></div>
+        ${past.length ? `<div class="think-week" style="margin-top:18px;">Past weeks</div>` + past.map(k => `<div class="think-past"><b>${parseDay(k).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</b>${think.weeks[k].items.map(i => `<div class="think-past-row ${i.done ? 'done' : ''}"><span>${i.done ? '✓ ' : ''}${escapeHtml(i.text)}</span>${now.has(i.text.toLowerCase()) ? '<small>this week too</small>' : `<button type="button" class="link-btn" onclick="thinkAdd(${escapeHtml(JSON.stringify(i.text))})">Bring it back</button>`}</div>`).join('')}</div>`).join('') : ''}`;
+    }
+    function renderTodayThink() {
+      const el = document.getElementById('today-think-body'); if(!el) return;
+      const items = thinkItems();
+      el.innerHTML = items.length
+        ? items.map(i => `<button type="button" class="think-tick ${i.done ? 'done' : ''}" onclick="thinkTick(${i.id})"><i></i><span>${escapeHtml(i.text)}</span></button>`).join('') + `<button type="button" class="link-btn" style="margin-top:6px;" onclick="openThink()">Change the list</button>`
+        : `<div class="today-sub">A few things to do for yourself this week.</div><button type="button" class="btn-action btn-secondary" style="margin-top:8px;" onclick="openThink()">Think of some</button>`;
+    }
+    window.addEventListener('load', () => { try { renderThink(); renderTodayThink(); } catch(e) { console.error(e); } });
+    document.addEventListener('visibilitychange', () => { if(!document.hidden) { try { renderThink(); renderTodayThink(); } catch(e) {} } }); // a new week starts on Monday
+
     // ---------- ABOUT YOU: your own card, your goals, and a short evening look-back (after 10 pm) ----------
     let goals = [];
     try { goals = JSON.parse(localStorage.getItem('aq_goals') || 'null'); } catch(e) { goals = null; }
@@ -9112,7 +9335,10 @@
       // workouts this week (Monday on), against about every other day
       const t = startOfToday(), mon = addDays(t, -((t.getDay() + 6) % 7));
       let wk = 0; for(let d = new Date(mon); d <= t; d = addDays(d, 1)) if((workouts[dayKey(d)] || {}).w) wk++;
-      const dots = [0, 1, 2, 3].map(i => `<i class="${i < wk ? 'on' : ''}"></i>`).join('');
+      const weekCells = Array.from({ length: 7 }, (_, i) => { const d = addDays(mon, i), k = dayKey(d), e = workouts[k], fut = d > t;
+        const cls = e ? (e.w ? 'wk-yes' : 'wk-rest') : !fut && d < t && typeof workoutWasDue === 'function' && workoutWasDue(d) ? 'wk-due' : '';
+        return `<i class=\"${cls} ${fut ? 'future' : ''} ${d.getTime() === t.getTime() ? 'today' : ''}\" title=\"${d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' })}\">${'MTWTFSS'[i]}</i>`; }).join('');
+      let lastW = ''; for(let i = 0; i < 60; i++) { const d = addDays(t, -i); if((workouts[dayKey(d)] || {}).w) { lastW = i === 0 ? 'today' : i === 1 ? 'yesterday' : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); break; } }
       // sleep over the last 7 nights
       let ok = 0, poor = 0, good = 0;
       for(let i = 0; i < 7; i++) { const v = sleepLog[dayKey(addDays(t, -i))]; if(v === 0) poor++; else if(v === 1) ok++; else if(v === 2) good++; }
@@ -9120,12 +9346,13 @@
       const sleepSub = sn ? [good && `${good} good`, ok && `${ok} okay`, poor && `${poor} rough`].filter(Boolean).join(' · ') : 'tap sleep each morning';
       // Don't JADE and Stack
       const rk = jadeRank(jadeData.pts), from = JADE_RANKS.filter(x => jadeData.pts >= x[0]).pop()[0], pct = rk.next ? Math.round((jadeData.pts - from) / (rk.next[0] - from) * 100) : 100;
-      const stack = parseInt(localStorage.getItem('aq_puzzle_best_blocks') || '0');
+      const jSelf = jadeData.self || {}, jSelfN = (jSelf.close || 0) + (jSelf.partly || 0) + (jSelf.not || 0); jSelf.close = jSelf.close || 0;
+      const anxN = typeof anxietyLog !== 'undefined' ? (anxietyLog[dayKey(new Date())] || []).length : 0;
       el.innerHTML = `<div class="you-tiles">
-          <div class="you-tile"><small>Workouts this week</small><div class="you-dots">${dots}</div><small>${wk} of about 4</small></div>
+          <div class="you-tile"><small>Movement this week</small><div class="you-week">${weekCells}</div><small>${wk ? wk + (wk === 1 ? ' workout' : ' workouts') : 'No workouts yet'}${lastW ? ' · last ' + lastW : ''}</small></div>
           <div class="you-tile"><small>Sleep, last 7 nights</small><b>${sleepWord}</b><small>${sleepSub}</small></div>
-          <div class="you-tile"><small>Don't JADE</small><b>${rk.name}</b><div class="you-bar"><i style="width:${pct}%"></i></div><small>${jadeData.pts} ${pl(jadeData.pts, 'point')}${rk.next ? ` · ${rk.next[0] - jadeData.pts} to ${rk.next[1]}` : ''}</small></div>
-          <div class="you-tile"><small>Stack, best score</small><b>${stack ? stack.toLocaleString() : '–'}</b><small>${stack ? 'your record' : 'play to set one'}</small></div>
+          <div class="you-tile"><small>Your spoken replies</small><b>${jSelfN ? Math.round((jSelf.close + (jSelf.partly || 0)) / jSelfN * 100) + '% on the way' : '–'}</b><div class="you-bar"><i style="width:${jSelfN ? Math.round((jSelf.close + (jSelf.partly || 0)) / jSelfN * 100) : 0}%"></i></div><small>${jSelfN ? `${jSelf.close} calm · ${jSelf.partly || 0} getting there` : 'rate them in Practice'}</small></div>
+          <div class="you-tile"><small>Anxiety today</small><b>${anxN ? anxN + (anxN === 1 ? ' time' : ' times') : 'None logged'}</b><small>${anxN ? 'noticing it counts' : 'tap the pulse button when it hits'}</small></div>
         </div>`;
     }
     const goalLabel = g => g.unit === '%' ? `${g.now}%` : `${g.now} of ${g.target} ${g.unit}`;
@@ -9329,7 +9556,7 @@
     }
     document.addEventListener('visibilitychange', () => { if(!document.hidden && document.body.dataset.tab === 'today') renderMorning(); });
 
-    function renderAboutYou() { renderYou(); renderGoals(); renderMorning(); renderFeel(); }
+    function renderAboutYou() { try { renderTodayThink(); } catch(e) { console.warn(e); } renderYou(); renderGoals(); renderMorning(); renderFeel(); }
     setInterval(() => { if(document.body.dataset.tab === 'today' && document.getElementById('today-evening').style.display !== (isEvening() ? '' : 'none')) renderEvening(); }, 60000);
 
     function renderToday() {
@@ -9338,7 +9565,13 @@
       try { renderAboutYou(); } catch(e) { console.warn(e); }
       const el = document.getElementById('today-cycle');
       if(!el) return;
-      el.innerHTML = buildTodayCycle();
+      const cycFull = buildTodayCycle();
+      if(cycleInfo().starts.length) {
+        const tmp = document.createElement('div'); tmp.innerHTML = cycFull;
+        const big = tmp.querySelector('.big'), ph = tmp.querySelector('.phase');
+        const line = [big && big.firstChild ? big.firstChild.textContent.trim() : '', ph ? ph.textContent.trim() : ''].filter(Boolean).join(' · ');
+        el.innerHTML = `<button type="button" class="cyc-line" onclick="this.nextElementSibling.hidden = !this.nextElementSibling.hidden; this.classList.toggle('open')"><span>${escapeHtml(line)}</span><small>Details</small></button><div class="cyc-detail" hidden>${cycFull}</div>`;
+      } else el.innerHTML = cycFull;
       enhanceDates(el);
       renderTodayJade();
       // Skipped the optional cycle: the card stays away until dates are added in Settings
@@ -9355,6 +9588,7 @@
       document.getElementById('today-backup-text').innerText = blackRecently && !backedUpSince ? 'After a hard day, keep a copy of everything safe, off your phone.'
         : lastBackup ? `Last backup ${daysSince === 0 ? 'today' : `${daysSince} ${pl(daysSince, 'day')} ago`}. One tap keeps everything safe.` : 'No backup yet. One tap keeps everything safe.';
       renderTodayMemory();
+      try { hqAutoShow(); } catch(e) {}
       renderSleepRow();
       renderCheckinHours();
       const today = startOfToday();
@@ -9584,8 +9818,30 @@
       layoutCfg.cals = [...new Set([...(layoutCfg.cals || []), 'moods'])];
       layoutCfg.quiet2 = true; saveLayout();
     }
-    const LAYOUT_TODAY = [['today-checkin-card', 'Check-in'], ['today-feel', 'How you feel'], ['today-evening', 'Your evening (after 10 pm)'], ['today-morning', 'Morning guide (sun button)'], ['today-now', 'Right now (hard days)'], ['today-write', 'Write button'],
-      ['today-you', 'You'], ['today-goals', 'Your goals'], ['today-night', "It's late (night view)"], ['today-pins', 'Pinned tools'], ['today-care', 'Care cards'], ['today-cycle-card', 'Cycle'], ['today-moon', 'Moon tonight'], ['today-stars', 'Stars today'], ['today-jade', "Don't JADE"],
+    // 18 Dec 2026, "you first": the You card on and right under How you feel; her cycle and her questions moved to the end of Today
+    if(!layoutCfg.you1) {
+      layoutCfg.hide = layoutCfg.hide.filter(x => x !== 'today-you');
+      if(layoutCfg.order.length) {
+        let o = layoutCfg.order.filter(x => !['today-you', 'today-cycle-card', 'her-quiz'].includes(x));
+        const f = o.indexOf('today-feel'); o.splice(f >= 0 ? f + 1 : 0, 0, 'today-you');
+        layoutCfg.order = o.concat('today-cycle-card', 'her-quiz');
+      }
+      layoutCfg.you1 = true; saveLayout();
+    }
+    // 18 Dec 2026: "Right now" (what you usually use at this time of day) placed once, at the very top of Today
+    if(!layoutCfg.likely1) {
+      if(layoutCfg.order.length && !layoutCfg.order.includes('today-likely')) layoutCfg.order.unshift('today-likely');
+      layoutCfg.hide = layoutCfg.hide.filter(x => x !== 'today-likely');
+      layoutCfg.likely1 = true; saveLayout();
+    }
+    // 18 Dec 2026: "This week, for me" (Think) placed once, right under the You card
+    if(!layoutCfg.think1) {
+      if(layoutCfg.order.length && !layoutCfg.order.includes('today-think')) { const y = layoutCfg.order.indexOf('today-you'); layoutCfg.order.splice(y >= 0 ? y + 1 : 0, 0, 'today-think'); }
+      layoutCfg.hide = layoutCfg.hide.filter(x => x !== 'today-think');
+      layoutCfg.think1 = true; saveLayout();
+    }
+    const LAYOUT_TODAY = [['today-likely', 'What you usually use now'], ['today-checkin-card', 'Check-in'], ['today-evening', 'Your evening (after 10 pm)'], ['today-now', 'Right now (hard days)'], ['today-write', 'Write button'],
+      ['today-you', 'You'], ['today-think', 'This week, for me'], ['today-goals', 'Your goals'], ['today-night', "It's late (night view)"], ['today-pins', 'Pinned tools'], ['today-care', 'Care cards'], ['today-cycle-card', 'Cycle'], ['today-moon', 'Moon tonight'], ['today-stars', 'Stars today'], ['today-jade', "Don't JADE"],
       ['today-memory', 'A good memory'], ['her-quiz', "Tonight's questions"], ['today-coming-card', 'Coming up'], ['for-you', 'For you suggestions']]; // in their original order
     const LAYOUT_TABS = [['journey', 'Look back'], ['practice', "Practice (Don't JADE)"], ['puzzle', 'Disrupt'], ['calm', 'More (calm tools)']];
     // Don't JADE lives in the Practice tab while that tab is on; with it off, it goes back among the calm tools
@@ -9651,13 +9907,14 @@
         LAYOUT_TABS.map(([t, l]) => row('tab', t, l, !layoutCfg.tabs.includes(t))).join('') +
         `<div class="pat-title">Look back calendars</div><div class="lay-row"><label><input type="checkbox" checked disabled>Days (always on)</label></div>` +
         CAL_VIEWS.filter(([k]) => k !== 'days').map(([k, l]) => row('cal', k, l, !(layoutCfg.cals || []).includes(k))).join('') +
-        `<div class="pat-title">More: calm tools</div>` + calmTitles.map(t => row('calm', t, t, !calmHidden(t))).join('') +
+        `<div class="pat-title">More: calm tools</div>` + calmTitles.filter(t => !CALM_GONE.some(k => t.includes(k))).map(t => row('calm', t, t, !calmHidden(t))).join('') +
         `<button class="btn-action btn-secondary" type="button" style="margin-top:10px;" onclick="layoutReset()">Reset layout</button>`;
     }
 
     // Never used in the usage report (Nov 2026): hidden from Steady, For You and Today. Their code stays, so they can come back.
     const CALM_RETIRED = []; // the unused tools (Vagus, Quiet Reset, Statements, Chaos, Leaves, Lanterns, Fog) were removed 14 Dec 2026
-    const calmHidden = t => { const c = (layoutCfg.calm || {})[t]; return c !== undefined ? !c : CALM_RETIRED.some(k => t.includes(k)); };
+    const CALM_GONE = ['Unbrace']; // removed 18 Dec 2026: never shown, not listed in Settings
+    const calmHidden = t => { if(CALM_GONE.some(k => t.includes(k))) return true; const c = (layoutCfg.calm || {})[t]; return c !== undefined ? !c : CALM_RETIRED.some(k => t.includes(k)); };
     function rebuildCalmTiles() {
       const tab = document.getElementById('tab-calm'); if(!tab) return;
       ['calm-tiles', 'calm-back'].forEach(id => { const el = document.getElementById(id); if(el) el.remove(); });
@@ -10074,7 +10331,9 @@
     // rate: each scenario's last self-rating (close / partly / not) · again: "Not yet" ones come back (id: due day number;
     // negative = answered again on that day, so it stays on that day's list) · mine: the calm lines you kept as go-to lines
     jadeData.rate = jadeData.rate || {}; jadeData.again = jadeData.again || {}; jadeData.mine = jadeData.mine || [];
-    const JADE_RATE = { close: 'Close', partly: 'Partly', not: 'Not yet' };
+    const JADE_RATE = { close: 'Calm and short', partly: 'Getting there', not: 'Old habit won' }; // keys unchanged; kinder words (18 Dec 2026)
+    const JADE_RATE_SAY = { close: 'That\'s the skill: short and calm.', partly: 'That counts. Most of the change happens right here, in getting there.',
+      not: 'That\'s okay. The old habit is fast, and noticing it is half the work. You said it the calm way just now, and that rep counts.' };
     // Once, when say-it-first arrives: the old format's rank becomes a badge, and everything else starts again from zero
     if(!jadeData.v2) {
       if(jadeData.pts > 0) jadeData.legacy = { pts: jadeData.pts, wins: jadeData.wins || 0, firsts: jadeData.firsts || 0, days: (jadeData.days || []).length, at: Date.now() };
@@ -10211,10 +10470,10 @@
         (sayAgain ? `<div class="jade-again"><b>Say it again</b><small>${sc.c.startsWith('(') ? 'Picture yourself doing it now, calmly.' : 'Out loud, in your own words, slowly and in a low voice. Short is good.'}</small>
               <div class="sim-say">${jadeQuote(sc.c)}</div>
               <button class="btn-action" onclick="jadeAgain()">I said it again</button></div>`
-        : askRate ? `<div class="today-q" style="margin-top:12px;">How close was your first try?</div>
+        : askRate ? `<div class="today-q" style="margin-top:12px;">How did your first try go?</div><div class="today-sub" style="margin:-2px 0 6px;">Saying anything out loud at all is the hard part. Be kind in how you rate it.</div>
             <div class="jade-self">${Object.entries(JADE_RATE).map(([k, l]) => `<button type="button" onclick="jadeRate('${k}')">${l}</button>`).join('')}</div>`
         : solved ? `<div class="jade-move"><b>That was: ${JADE_KIND[sc.ck][0]}</b>${escapeHtml(sc.w)}<span class="jade-help">How it helps: ${JADE_KIND[sc.ck][1]} ${JADE_KIND[sc.ck][2]}</span></div>
-            ${jadeUI.rated === 'not' ? `<div class="today-sub">This one comes back in ${JADE_BACK_DAYS} days.</div>` : ''}
+            ${jadeUI.rated ? `<div class="jade-why good">${JADE_RATE_SAY[jadeUI.rated]}${jadeUI.rated === 'not' ? ` It comes back in ${JADE_BACK_DAYS} days for another go.` : ''}</div>` : ''}
             <button class="btn-action btn-secondary" onclick="jadeKeep(${id})">${kept ? 'Kept as a go-to line · tap to remove' : 'Keep this line as a go-to'}</button>
             <button class="btn-action" onclick="jadeNext()">${left ? 'Next' : 'Finish'}</button>
             <div class="jade-more" style="margin-top:10px;">` : '') +
@@ -10491,7 +10750,7 @@
     }
 
     // ---------- JOURNAL SECTIONS ----------
-    let journeySeg = 'calendar';
+    let journeySeg = 'write';
     // The three calendars (day colours, moods, movement), one at a time
     const CAL_VIEWS = [['days', 'Days'], ['cycles', 'Cycles'], ['moods', 'Moods'], ['move', 'Movement'], ['startstop', 'Start Stop'], ['sleep', 'Sleep']];
     let calView = 0;
@@ -11244,7 +11503,7 @@
 
     // Today's cards: which ones you actually see (scrolled into view) and which you tap, per visit
     let usageSeen = new Set(), usageTapped = new Set(); // each card counts once per visit, seen and tapped alike
-    const TODAY_CARDS = { 'today-checkin-card': 'Check-in', 'today-feel': 'How you feel', 'today-spirit': 'Spirit close-up', 'today-now': 'Right now', 'today-night': "It's late",
+    const TODAY_CARDS = { 'today-likely': 'What you usually use', 'today-checkin-card': 'Check-in', 'today-think': 'This week, for me', 'today-spirit': 'Spirit close-up', 'today-now': 'Right now', 'today-night': "It's late",
       'today-pins': 'Pinned tools', 'today-care': 'Care cards', 'today-cycle-card': 'Cycle', 'today-moon': 'Moon tonight', 'today-stars': 'Stars today', 'today-memory': 'Memory', 'her-quiz': "Tonight's questions",
       'today-coming-card': 'Coming up', 'today-backup-card': 'Backup reminder', 'for-you': 'For you' };
     const todayCardId = el => { const c = el.closest('#tab-today .today-spirit-card') ? 'today-spirit' : (el.closest(Object.keys(TODAY_CARDS).filter(k => k !== 'today-spirit').map(k => '#' + k).join(',')) || {}).id; return c || null; };
@@ -11884,10 +12143,10 @@
     // Session ring: fills over the 10 minutes, with a line that changes as you go
     const PUZZLE_MILESTONES = [
       [0, 'Turn pieces so matching inks touch: 6 joined hexes dissolve. Picture each turn in your mind first.'],
-      [150, 'A quarter done. Your visual brain is busy with shapes now.'],
-      [300, 'Halfway there. Notice your breathing slowing down.'],
-      [450, 'Three quarters. Stay with the shapes.'],
-      [600, 'Session complete. Well done for looking after yourself.']
+      [150, 'Your visual brain is busy with shapes now.'],
+      [300, 'Notice your breathing slowing down.'],
+      [450, 'Stay with the shapes.'],
+      [600, 'Your brain is all lit up. Well done for looking after yourself.']
     ];
     // The session in quarters, shown as 0/4 … 4/4 inside the ring. The exact time only shows when the board fills up.
     function puzzleQuarterLabel() {
@@ -11895,18 +12154,11 @@
       return `${q}/4`;
     }
     function updatePuzzleRing() {
-      if(!document.getElementById('puzzle-q0')) return;
-      const done = Math.min(SESSION_SECONDS, SESSION_SECONDS - timeLeft);
-      const quarters = Math.floor(done / (SESSION_SECONDS / 4)), len = 2 * Math.PI * 28, seg = len / 4, gap = 6;
-      for(let i = 0; i < 4; i++) {
-        const el = document.getElementById('puzzle-q' + i);
-        el.style.strokeDasharray = `${seg - gap} ${len - seg + gap}`;
-        el.style.strokeDashoffset = -(i * seg + gap / 2);
-        el.classList.toggle('on', i < quarters);
-        el.classList.toggle('all', quarters >= 4);
-      }
-      const timerEl = document.getElementById('puzzle-timer');
-      if(timerEl) timerEl.innerText = puzzleQuarterLabel();
+      const fill = document.getElementById('puzzle-brain-fill');
+      if(!fill) return;
+      const done = Math.min(SESSION_SECONDS, SESSION_SECONDS - timeLeft), part = done / SESSION_SECONDS;
+      fill.setAttribute('y', 13 - part * 14); fill.setAttribute('height', part * 14 + 1); // fills from the bottom up
+      fill.closest('svg').classList.toggle('full', part >= 1);
       const line = PUZZLE_MILESTONES.filter(([s]) => done >= s).pop()[1];
       const el = document.getElementById('puzzle-milestone');
       if(el && el.innerText !== line) { el.innerText = line; bump('puzzle-milestone'); }
@@ -12396,6 +12648,200 @@
 
     // ===== DISRUPT GAMES: Honeycomb, Stack and Ink Blocks share the timer, pause and stats above =====
 
+    // ----- Star chain (18 Dec 2026, our own game): send stars from the toad into a drifting chain; three of a colour light up.
+    // Closed loops, so it can't be lost; a new loop each stage. For when your head is too foggy for a puzzle.
+    (function() {
+
+  const cv = document.getElementById('star-canvas'), g = cv.getContext('2d');
+  const COLS = ['#94d2bd', '#e9d8a6', '#b8b5ff', '#f4a7b9'];
+  const D = 20, SESSION = 480; // star size (px); a session is 8 minutes
+  let W, H, path = [], L = 0, sky = [];
+  // Loops (our own shapes): points in their own units, the box (canvas fractions) to fit them in, and where the frog sits.
+  // Every loop is closed, so the chain goes round forever and never reaches an end.
+  const LOOPS = [
+    { name: 'Ring', make: () => ({ pts: arr(t => [Math.cos(t), Math.sin(t)]), frog: [0, 0] }) },
+    { name: 'Wave', make: () => ({ pts: arr(t => { const r = 1 + 0.13 * Math.sin(6 * t); return [r * Math.cos(t), r * Math.sin(t)]; }), frog: [0, 0] }) },
+    { name: 'Heart', make: () => ({ pts: arr(t => [16 * Math.sin(t) ** 3, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))]), frog: [0, 3], box: [0.05, 0.1, 0.95, 0.9] }) },
+    { name: 'Spiral', make: () => { // two arms wound together: in along one, out along the other
+      const T = Math.PI * 2.5, R = 1, r0 = 0.55, half = (R - r0) * Math.PI / T, pts = [];
+      for(let i = 0; i <= 500; i++) { const u = i / 500, th = u * T, r = R - u * (R - r0); pts.push([r * Math.cos(th), r * Math.sin(th)]); }
+      for(let i = 0; i <= 500; i++) { const u = 1 - i / 500, th = u * T, r = R - u * (R - r0) - half; pts.push([r * Math.cos(th), r * Math.sin(th)]); }
+      return { pts, frog: [0, 0] }; } },
+    { name: 'Eight', make: () => ({ pts: arr(t => [0.5 * Math.sin(t) * Math.cos(t), Math.sin(t)]), frog: [0.42, 0], box: [0.04, 0.05, 0.62, 0.95] }) },
+    { name: 'Crescent', make: () => { // a big circle with a bite taken out
+      const R = 1, k = 0.55, yi = Math.sqrt(R * R - k * k / 4), a0 = Math.atan2(yi, k / 2), b0 = Math.atan2(yi, k / 2 - k), pts = [];
+      for(let i = 0; i <= 450; i++) { const a = a0 + (Math.PI * 2 - 2 * a0) * i / 450; pts.push([R * Math.cos(a), R * Math.sin(a)]); }
+      for(let i = 0; i <= 450; i++) { const a = -b0 + (2 * b0 - Math.PI * 2) * i / 450 + Math.PI * 2; pts.push([k + R * Math.cos(-a), R * Math.sin(-a)]); }
+      return { pts, frog: [-0.08, 0], box: [0.04, 0.06, 0.96, 0.94] }; } }
+  ];
+  function arr(fn) { return Array.from({ length: 901 }, (_, i) => fn(i / 900 * Math.PI * 2)); }
+  let stage = 0, FX = 0, FY = 0;
+  function layout() {
+    const dpr = devicePixelRatio || 1;
+    W = cv.clientWidth; H = Math.round(W * 1.4); cv.style.height = H + 'px';
+    cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const lp = LOOPS[stage % LOOPS.length].make(), box = lp.box || [0.08, 0.08, 0.92, 0.92];
+    const xs = lp.pts.map(p => p[0]), ys = lp.pts.map(p => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const mx = x => (box[0] + (x - x0) / (x1 - x0) * (box[2] - box[0])) * W, my = y => (box[1] + (y - y0) / (y1 - y0) * (box[3] - box[1])) * H;
+    path = []; L = 0; let prev = null;
+    for(const [ux, uy] of lp.pts) { const x = mx(ux), y = my(uy); if(prev) L += Math.hypot(x - prev.x, y - prev.y); path.push({ x, y, s: L }); prev = { x, y }; }
+    FX = mx(lp.frog[0]); FY = my(lp.frog[1]);
+    if(!sky.length) sky = Array.from({ length: 70 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.1 + 0.3, p: Math.random() * 6 }));
+  }
+  function at(s) {
+    s = ((s % L) + L) % L; let lo = 0, hi = path.length - 1;
+    while(hi - lo > 1) { const m = (lo + hi) >> 1; if(path[m].s < s) lo = m; else hi = m; }
+    const A = path[lo], B = path[hi], f = (s - A.s) / ((B.s - A.s) || 1);
+    return { x: A.x + (B.x - A.x) * f, y: A.y + (B.y - A.y) * f };
+  }
+  let face = -Math.PI / 2, faceTo = -Math.PI / 2, chain = [], head = 0, want = 16, streak = 0, pending = -1, shots = [], parts = [], texts = [], cur, nxt, spawnT = 0, spawned = 0, quota = 30, fireT = 0, aim = null, start = performance.now();
+  const rnd = a => a[Math.floor(Math.random() * a.length)];
+  const present = () => { const s = [...new Set(chain.map(b => b.c))]; return s.length ? s : COLS; };
+  function tailColour() { // runs of two are common, so matches come easily
+    const n = chain.length, a = chain[n - 1], b = chain[n - 2];
+    if(a && b && a.c === b.c) return rnd(COLS.filter(c => c !== a.c));
+    return a && Math.random() < 0.45 ? a.c : rnd(COLS);
+  }
+  function init() { layout(); chain = []; shots = []; pending = -1; streak = 0; head = D * 12; quota = Math.min(60, 30 + stage * 5); spawned = 12; for(let i = 0; i < 12; i++) chain.push({ c: tailColour(), s: head - i * D, sc: 1 }); cur = rnd(present()); nxt = rnd(present()); }
+  function run(i) { const c = chain[i].c; let a = i, b = i; while(a > 0 && chain[a - 1].c === c) a--; while(b < chain.length - 1 && chain[b + 1].c === c) b++; return [a, b]; }
+  function tryPop(i, combo) {
+    const [a, b] = run(i); if(b - a + 1 < 3) return false;
+    for(let k = a; k <= b; k++) burst(at(chain[k].s), chain[k].c);
+    const mid = at(chain[Math.floor((a + b) / 2)].s);
+    chain.splice(a, b - a + 1); // the stars behind slide forward to close the gap
+    streak += 1; want = Math.min(34, want + 0.5);
+    if(combo) texts.push({ x: mid.x, y: mid.y, t: 'Chain!', life: 1 });
+    pending = a > 0 && a < chain.length ? a : -1;
+    return true;
+  }
+  function insert(sh, i) {
+    const b = chain[i], ah = at(b.s + D / 2), bh = at(b.s - D / 2);
+    const front = Math.hypot(ah.x - sh.x, ah.y - sh.y) < Math.hypot(bh.x - sh.x, bh.y - sh.y);
+    const idx = front ? i : i + 1;
+    head += D; // the stars in front are nudged forward to make room
+    chain.splice(idx, 0, { c: sh.c, s: front ? b.s + D / 2 : b.s - D / 2, sc: 1 });
+    if(!tryPop(idx, false)) streak = Math.max(0, streak - 0.5);
+  }
+  function burst(p, c) { for(let k = 0; k < 7; k++) { const a = Math.random() * Math.PI * 2, v = 30 + Math.random() * 50; parts.push({ x: p.x, y: p.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c, life: 0.7 }); } }
+  function update(dt) {
+    const cap = Math.floor(L / D) - 8;
+    let v = 8 + Math.min(12, streak * 1.5); // speeds up a little only while you're matching
+    if(chain.length > cap * 0.7) v = 3;    // a long chain slows right down
+    head += v * dt; streak = Math.max(0, streak - dt * 0.06);
+    spawnT -= dt; fireT -= dt;
+    if(spawnT <= 0 && spawned < quota && chain.length < Math.min(want, cap * 0.8)) { chain.push({ c: tailColour(), s: head - chain.length * D, sc: 0 }); spawned++; spawnT = 0.9; }
+    if(!chain.length && spawned >= quota && !shots.length) { stage++; init(); texts.push({ x: FX, y: FY - 60, t: 'Stage ' + (stage + 1) + ' · ' + LOOPS[stage % LOOPS.length].name, life: 2 }); return; }
+    chain.forEach((b, i) => { b.s += (head - i * D - b.s) * Math.min(1, dt * 9); b.sc = Math.min(1, b.sc + dt * 3); });
+    if(pending >= 0) { const j = pending, b = chain[j]; if(!b || Math.abs(b.s - (head - j * D)) < 1.5) { pending = -1; if(b && chain[j - 1] && b.c === chain[j - 1].c) tryPop(j, true); } }
+    for(const sh of shots) {
+      sh.x += sh.vx * dt; sh.y += sh.vy * dt;
+      for(let i = 0; i < chain.length && !sh.dead; i++) { const p = at(chain[i].s); if(Math.hypot(p.x - sh.x, p.y - sh.y) < D * 0.9) { sh.dead = true; insert(sh, i); } }
+      if(sh.x < -30 || sh.y < -30 || sh.x > W + 30 || sh.y > H + 30) sh.dead = true;
+    }
+    shots = shots.filter(s => !s.dead);
+    if(!present().includes(cur)) cur = rnd(present());
+    if(!present().includes(nxt)) nxt = rnd(present());
+    parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; }); parts = parts.filter(p => p.life > 0);
+    texts.forEach(t => { t.y -= 18 * dt; t.life -= dt * 0.8; }); texts = texts.filter(t => t.life > 0);
+  }
+  function star(x, y, c, r) {
+    const gr = g.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+    gr.addColorStop(0, '#fff'); gr.addColorStop(0.35, c); gr.addColorStop(1, c + '99');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); // small four-point sparkle
+    const s = r * 0.55, q = r * 0.14;
+    g.moveTo(x, y - s); g.lineTo(x + q, y - q); g.lineTo(x + s, y); g.lineTo(x + q, y + q); g.lineTo(x, y + s); g.lineTo(x - q, y + q); g.lineTo(x - s, y); g.lineTo(x - q, y - q); g.fill();
+  }
+  function draw(now) {
+    g.clearRect(0, 0, W, H);
+    for(const s of sky) { g.globalAlpha = 0.35 + 0.35 * Math.sin(now / 900 + s.p); g.fillStyle = '#fff'; g.fillRect(s.x, s.y, s.r, s.r); }
+    g.globalAlpha = 1;
+    g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = D + 4; g.beginPath(); path.forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.stroke();
+    if(aim) { g.strokeStyle = 'rgba(255,255,255,0.15)'; g.setLineDash([3, 7]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(FX, FY); g.lineTo(aim.x, aim.y); g.stroke(); g.setLineDash([]); }
+    for(let i = chain.length - 1; i >= 0; i--) { const b = chain[i], p = at(b.s); star(p.x, p.y, b.c, D / 2 * 0.95 * b.sc); }
+    // our own astral toad on a lily pad, turning to face where you aim; the next star sits in its mouth
+    face += Math.atan2(Math.sin(faceTo - face), Math.cos(faceTo - face)) * 0.25;
+    g.save(); g.translate(FX, FY);
+    const neb = g.createRadialGradient(0, 0, 20, 0, 0, 64); neb.addColorStop(0, 'rgba(150,110,230,0.30)'); neb.addColorStop(0.5, 'rgba(230,120,190,0.10)'); neb.addColorStop(1, 'rgba(80,120,230,0)');
+    g.fillStyle = neb; g.beginPath(); g.arc(0, 0, 64, 0, Math.PI * 2); g.fill(); // nebula shimmer
+    g.fillStyle = '#251b4a'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 36, faceTo + 0.35, faceTo + Math.PI * 2 - 0.35); g.closePath(); g.fill(); // lily pad
+    g.strokeStyle = 'rgba(190,170,255,0.2)'; g.lineWidth = 1; for(let k = 1; k < 6; k++) { const a = faceTo + 0.35 + k * (Math.PI * 2 - 0.7) / 6; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * 33, Math.sin(a) * 33); g.stroke(); }
+    g.rotate(face);
+    // ugly version: a lumpy, warty, grumpy bog toad
+    g.fillStyle = '#3a2f7a'; // back legs, splayed
+    [-1, 1].forEach(y => { g.beginPath(); g.ellipse(-13, y * 15, 11, 5.5, y * 0.7, 0, Math.PI * 2); g.fill(); });
+    g.beginPath(); g.ellipse(9, 16, 7, 3.5, 0.8, 0, Math.PI * 2); g.ellipse(7, -17, 6, 3, -0.4, 0, Math.PI * 2); g.fill(); // odd front feet
+    const bg = g.createRadialGradient(-5, -3, 3, 0, 0, 23); bg.addColorStop(0, '#7a6ad8'); bg.addColorStop(0.6, '#4b3d9e'); bg.addColorStop(1, '#2a2063');
+    g.fillStyle = bg; g.beginPath(); // lopsided, lumpy body
+    for(let k = 0; k <= 24; k++) { const a = k / 24 * Math.PI * 2, r = 19 + Math.sin(a * 5) * 1.6 + Math.cos(a * 3 + 1) * 1.4 + (Math.sin(a) > 0 ? 1.5 : 0); const x = Math.cos(a) * r * 1.08, y = Math.sin(a) * r * 0.9; k ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.fill();
+    [[-9, -6, 3.2], [-3, 7, 2.6], [-14, 3, 2.2], [2, -10, 2], [-6, 0, 1.6], [-16, -8, 1.8], [5, 4, 1.4], [-11, 11, 2.4]].forEach(([x, y, r]) => { // warts
+      g.fillStyle = '#2a2063'; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      g.shadowColor = 'rgba(220,210,255,0.9)'; g.shadowBlur = 5 + 3 * Math.sin(now / 700 + x);
+      g.fillStyle = 'rgba(235,228,255,0.85)'; g.beginPath(); g.arc(x, y, r * 0.38, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0; });
+    g.strokeStyle = '#1a1340'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(17, -11); g.quadraticCurveTo(22, 0, 17, 12); g.stroke(); // wide sulky mouth
+    // cute eyes on an ugly toad: big, round and shiny
+    [-1, 1].forEach(y => {
+      const ex = 9, ey = y * 9.5;
+      g.fillStyle = '#2a2063'; g.beginPath(); g.arc(ex, ey, 8.2, 0, Math.PI * 2); g.fill();      // bump the eye sits in
+      g.fillStyle = '#fffbea'; g.beginPath(); g.arc(ex, ey, 7, 0, Math.PI * 2); g.fill();        // white
+      g.fillStyle = '#1a1424'; g.beginPath(); g.arc(ex + 1.6, ey, 5.4, 0, Math.PI * 2); g.fill(); // big dark pupil
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(ex + 3.4, ey - 2, 1.9, 0, Math.PI * 2); g.fill(); // sparkle
+      g.beginPath(); g.arc(ex - 0.2, ey + 2.2, 0.9, 0, Math.PI * 2); g.fill();
+    });
+    g.fillStyle = 'rgba(190,200,255,0.55)'; g.beginPath(); g.ellipse(20, 8, 1.8, 3.2, 0.2, 0, Math.PI * 2); g.fill(); // a bit of drool
+    g.restore();
+    const mx = FX + Math.cos(face) * 24, my = FY + Math.sin(face) * 24;
+    star(mx, my, cur, D / 2 * 0.95); // in its mouth
+    star(FX - Math.cos(face) * 9, FY - Math.sin(face) * 9, nxt, D / 2 * 0.5); // the next one, on its back
+    shots.forEach(s => star(s.x, s.y, s.c, D / 2 * 0.95));
+    parts.forEach(p => { g.globalAlpha = Math.max(0, p.life / 0.7); g.fillStyle = p.c; g.fillRect(p.x - 1.5, p.y - 1.5, 3, 3); });
+    g.globalAlpha = 1;
+    g.fillStyle = 'rgba(200,210,240,0.45)'; g.font = '600 11px -apple-system, system-ui, sans-serif'; g.textAlign = 'left';
+    g.fillText('Stage ' + (stage + 1) + ' · ' + LOOPS[stage % LOOPS.length].name + ' · ' + (quota - spawned + chain.length) + ' stars left', 10, 18);
+    texts.forEach(t => { g.globalAlpha = Math.min(1, t.life); g.fillStyle = '#ffe7b3'; g.font = '600 15px -apple-system, system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(t.t, t.x, t.y); });
+    g.globalAlpha = 1;
+  }
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cv.addEventListener('pointerdown', e => {
+    const p = pos(e);
+    if(Math.hypot(p.x - FX, p.y - FY) < 34) { [cur, nxt] = [nxt, cur]; return; } // tap the frog: swap
+    if(fireT > 0) return;
+    const dx = p.x - FX, dy = p.y - FY, d = Math.hypot(dx, dy) || 1;
+    faceTo = Math.atan2(dy, dx);
+    shots.push({ x: FX + dx / d * 24, y: FY + dy / d * 24, vx: dx / d * 520, vy: dy / d * 520, c: cur });
+    cur = nxt; nxt = rnd(present()); fireT = 0.2;
+  });
+  cv.addEventListener('pointermove', e => { if(e.pointerType === 'mouse') { aim = pos(e); faceTo = Math.atan2(aim.y - FY, aim.x - FX); } });
+  cv.addEventListener('pointerleave', () => aim = null);
+  addEventListener('resize', () => layout());
+  // the brain lights up from the bottom over the session
+  // Runs only while Star chain is on screen; the app's session clock, brain and pause are shared with Stack and Ink Blocks
+  let last = 0, running = false, ready = false;
+  const shown = () => document.body.dataset.tab === 'puzzle' && puzzleMode === 'stars' && !document.hidden;
+  function loop(now) {
+    if(!shown()) { running = false; return; }
+    if(cv.clientWidth && cv.clientWidth !== W) layout();
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const live = !isPaused && !isGameOver;
+    if(live) update(dt); else aim = null;
+    draw(now);
+    if(!live) { // veil, like the other games
+      g.fillStyle = 'rgba(2, 4, 10, 0.6)'; g.fillRect(0, 0, W, H); g.textAlign = 'center';
+      g.fillStyle = '#e6f3ff'; g.font = 'bold 20px -apple-system, sans-serif'; g.fillText(isGameOver ? 'All lit up' : 'Paused', W / 2, H / 2 - 6);
+      g.fillStyle = 'rgba(255,255,255,0.65)'; g.font = '13px -apple-system, sans-serif'; g.fillText(isGameOver ? 'Tap for a new session' : 'Tap to continue', W / 2, H / 2 + 18);
+    }
+    requestAnimationFrame(loop);
+  }
+  function kick() { if(running || !shown()) return; running = true; last = performance.now(); requestAnimationFrame(loop); }
+  cv.addEventListener('pointerdown', e => {
+    if(isGameOver) { e.stopImmediatePropagation(); isGameOver = false; timeLeft = SESSION_SECONDS; updatePuzzleRing(); startPuzzle(); return; }
+    if(isPaused || !tInterval) { e.stopImmediatePropagation(); startPuzzle(); }
+  }, true);
+  window.StarChain = { start() { stage = 0; sky = []; init(); ready = true; kick(); }, kick, ready: () => ready };
+    })();
+
     // Pause button + "Paused" veil for the games that draw their own board
     function puzzleChrome(started) {
       const pp = document.getElementById('puzzle-pp');
@@ -12422,16 +12868,17 @@
       }
     }
 
-    // ----- Stack: fill a row to clear it, on a compact 8 x 16 board with its own mix of
-    // small (2-3 squares) and big (5 squares) pieces in soft LCD colours
+    // ----- Stack: fill a row to clear it, on a compact 8 x 16 board. Since 18 Dec 2026 the pieces are the seven
+    // four-square shapes (bar, box, T, S, Z, J, L) in soft LCD colours
     const CL_COLS = 8, CL_ROWS = 16, CL_BLOCK = 25;
     const CL_PIECES = [
-      { shape: [[1, 1]], color: '#e9d8a6' },                       // pair
-      { shape: [[1, 1, 1]], color: '#94d2bd' },                    // bar
-      { shape: [[1, 0], [1, 1]], color: '#ee9b6b' },               // corner
-      { shape: [[1, 1], [1, 1]], color: '#b8b5ff' },               // box
-      { shape: [[1, 1], [1, 1], [1, 0]], color: '#f4a7b9' },       // flag
-      { shape: [[1, 0, 1], [1, 1, 1]], color: '#a3c9a8' }          // cup
+      { shape: [[1, 1, 1, 1]], color: '#94d2bd' },                 // bar
+      { shape: [[1, 1], [1, 1]], color: '#e9d8a6' },               // box
+      { shape: [[0, 1, 0], [1, 1, 1]], color: '#b8b5ff' },         // T
+      { shape: [[0, 1, 1], [1, 1, 0]], color: '#a3c9a8' },         // S
+      { shape: [[1, 1, 0], [0, 1, 1]], color: '#f4a7b9' },         // Z
+      { shape: [[1, 0, 0], [1, 1, 1]], color: '#8fb8e8' },         // J
+      { shape: [[0, 0, 1], [1, 1, 1]], color: '#ee9b6b' }          // L
     ];
     let clGrid = [], clPiece = null, clNext = null, clX = 0, clY = 0, clFlashRows = [], clFlashUntil = 0;
     const clRandom = () => { const p = CL_PIECES[Math.floor(Math.random() * CL_PIECES.length)]; return { shape: p.shape.map(r => r.slice()), color: p.color }; };
@@ -12771,6 +13218,14 @@
         started: () => !!clPiece,
         newBoard() { clGrid = Array(CL_ROWS).fill().map(() => Array(CL_COLS).fill(0)); clPiece = null; clNext = null; clSpawn(); }
       },
+      stars: {
+        name: 'Star chain', unitWord: 'Stars', unitLabel: 'STARS', bestKey: 'aq_puzzle_best_stars', cols: CL_COLS, next: false,
+        hint: 'Tap to send a star from the toad. Three of one colour light up. Just follow the stars.',
+        why: 'Following the moving stars with your eyes and aiming keeps your visual mind busy, with almost no thinking needed.',
+        draw() { if(window.StarChain) StarChain.kick(); }, tick() {}, move() {}, rotate() {}, drop() {}, soft() {}, drawNext() {},
+        started: () => !!(window.StarChain && StarChain.ready()),
+        newBoard() { if(window.StarChain) StarChain.start(); }
+      },
       ink: {
         name: 'Ink Blocks', unitWord: 'Lines', unitLabel: 'LINES', bestKey: 'aq_puzzle_best_ink', cols: INK_N, next: false,
         hint: 'Drag shapes onto the sheet. Full rows and columns dissolve. Picture where each fits first.',
@@ -12803,6 +13258,9 @@
       ['puzzle-canvas', 'puzzle-next'].forEach(id => { const c = document.getElementById(id); if(c) c.classList.toggle('lcd-board', puzzleMode === 'classic'); });
       const ms = document.getElementById('puzzle-milestone');
       if(ms && timeLeft >= SESSION_SECONDS) ms.innerText = e.hint;
+      const sc = puzzleMode === 'stars', pa = document.querySelector('#tab-puzzle .puzzle-area'), sa = document.getElementById('star-area');
+      if(pa) pa.style.display = sc ? 'none' : ''; if(sa) sa.style.display = sc ? '' : 'none';
+      if(sc && window.StarChain) StarChain.kick();
       bestScore = parseInt(localStorage.getItem(e.bestKey) || '0');
     }
     function setPuzzleMode(mode) {
