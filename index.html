@@ -1162,8 +1162,6 @@
       border-radius: 8px;
     }
 
-    .tag-picker, .tag-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; align-items: center; }
-    .tag-filter { margin: 0 0 10px; }
     .tag-chip {
       padding: 6px 10px;
       border-radius: 16px;
@@ -1174,7 +1172,6 @@
       cursor: pointer;
     }
     .tag-chip.selected { background: var(--tint-strong); color: var(--theme-primary); border-color: var(--theme-primary); font-weight: 700; }
-    .tag-add { display: inline-flex; gap: 4px; align-items: center; }
     .spirit-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .spirit-opts .tag-chip { display: inline-flex; align-items: center; gap: 6px; }
     #tab-spirit .hamster-canvas-container { position: relative; max-width: none; width: calc(100% + 24px); margin: 0 -12px 8px; border-radius: 18px; } /* almost edge to edge */
@@ -1209,7 +1206,6 @@
     .fur-swatch { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.25); }
     .form-group .spirit-check { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; margin-bottom: 8px; }
     .form-group .spirit-check input { width: auto; margin: 0; flex: none; }
-    .tag-add .text-input { width: 96px; flex: none; padding: 6px 8px; font-size: 16px; }
     .tag-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
     .tag-pill { font-size: 0.68rem; color: var(--theme-primary); background: var(--tint); border-radius: 10px; padding: 2px 7px; }
 
@@ -1328,15 +1324,6 @@
 
     .usage-row { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 5px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
 
-    .note-tag-btn {
-      margin-top: 6px;
-      background: none;
-      border: none;
-      padding: 0;
-      color: var(--theme-primary);
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
 
 
     .theme-reason {
@@ -1824,7 +1811,6 @@
     .calm-pin { width: 34px; height: 34px; top: 6px; right: 6px; }
     .mood-del { min-width: 36px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; }
     .tag-chip { min-height: 34px; }
-    .note-tag-btn { min-height: 32px; padding: 4px 0; }
     #sky-bg { transition: filter 0.6s ease; }
     body.still-sky #sky-bg { filter: blur(10px) brightness(0.72) saturate(0.85); }
     /* Companion tab: the screen and its buttons stay put; only Together, Finds and the Diary scroll under them */
@@ -2173,7 +2159,6 @@
             <li>What is one truth I know about myself, even on my hardest days?</li>
           </ul>
         </div>
-        <div class="tag-picker" id="journal-tags"></div>
         <button class="btn-action" onclick="saveNote()">Add Entry</button>
       </div>
       </div>
@@ -2201,7 +2186,7 @@
           <button class="icon-btn" onclick="toggleJournal()" id="journal-toggle-btn">Show</button></span>
         </div>
         <div class="journal-search">
-          <input type="search" id="journal-search" placeholder="Search words, #tags or dates" autocomplete="off"
+          <input type="search" id="journal-search" placeholder="Search words or dates" autocomplete="off"
                  oninput="journalQuery = this.value; if(this.value) toggleJournal(true); renderNotes();">
           <span class="today-sub" id="journal-search-count"></span>
         </div>
@@ -2501,7 +2486,7 @@
       </div>
       <div class="card private">
         <h2>Harder days &amp; what helps you</h2>
-        <div class="subtitle">How your days line up with the cycle and your tags. Calculated only on this device.</div>
+        <div class="subtitle">How your days line up with the cycle. Calculated only on this device.</div>
         <div id="correlations"></div>
       </div>
 
@@ -3743,13 +3728,12 @@
 
 
     function copyJournalForAI() {
-      const f = tagFilters.journal, words = searchNorm(journalQuery).split(/\s+/).filter(Boolean);
-      let list = f ? notes.filter(n => (n.tags || []).includes(f)) : notes;
+      const words = searchNorm(journalQuery).split(/\s+/).filter(Boolean);
+      let list = notes;
       if(words.length) list = list.filter(n => noteMatches(n, words));
       if(!list.length) { showToast('No entries to copy'); return; }
       const text = `My journal entries (${list.length}), oldest first:\n\n` + list.slice().reverse().map(n =>
-        `${new Date(n.id).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}` +
-        `${(n.tags || []).length ? '  ' + n.tags.map(t => '#' + t).join(' ') : ''}\n${n.text}`).join('\n\n---\n\n');
+        `${new Date(n.id).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}\n${n.text}`).join('\n\n---\n\n');
       const done = () => showToast(`Copied ${list.length} ${pl(list.length, 'entry', 'entries')}`);
       if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => copyFallback(text, done));
       else copyFallback(text, done);
@@ -3763,12 +3747,10 @@
     function saveNote() {
       let txt = document.getElementById('note-input').value.trim();
       if(!txt) return;
-      let note = { id: Date.now(), text: txt, date: new Date().toLocaleString(), tags: [...tagSelections.journal] };
+      let note = { id: Date.now(), text: txt, date: new Date().toLocaleString() };
       notes.unshift(note);
       localStorage.setItem('aq_notes', JSON.stringify(notes));
       document.getElementById('note-input').value = '';
-      tagSelections.journal.clear();
-      renderTagPicker('journal');
       renderNotes();
       showToast('Saved to your journal');
     }
@@ -3781,16 +3763,16 @@
       document.getElementById('journal-toggle-btn').innerText = open ? 'Hide' : 'Show';
     }
 
-    // Search: every word must match the entry's text, one of its tags (with or without #) or its date
+    // Search: every word must match the entry's text or its date
     let journalQuery = '';
     const searchNorm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     function noteMatches(n, words) {
-      const hay = searchNorm(`${n.text} ${(n.tags || []).map(t => '#' + t + ' ' + t).join(' ')} ${n.date}`);
+      const hay = searchNorm(`${n.text} ${n.date}`);
       return words.every(w => hay.includes(w));
     }
     function highlightText(text, words) {
       let html = escapeHtml(text);
-      words.filter(w => !w.startsWith('#') && w.length > 1).forEach(w => {
+      words.filter(w => w.length > 1).forEach(w => {
         const re = new RegExp(`(${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
         html = html.replace(re, '<mark>$1</mark>');
       });
@@ -3799,61 +3781,17 @@
     function renderNotes() {
       let container = document.getElementById('notes-list');
       document.getElementById('notes-count').innerText = notes.length ? `(${notes.length})` : '';
-      const f = tagFilters.journal;
       const words = searchNorm(journalQuery).split(/\s+/).filter(Boolean);
-      let shown = f ? notes.filter(n => (n.tags || []).includes(f)) : notes;
+      let shown = notes;
       if(words.length) shown = shown.filter(n => noteMatches(n, words));
       const cnt = document.getElementById('journal-search-count');
       if(cnt) cnt.innerText = words.length ? `${shown.length} found` : '';
-      container.innerHTML = filterRow('journal', notes) + (words.length && !shown.length ? '<div class="today-sub" style="padding:8px 0;">Nothing matches that.</div>' : '') + shown.map(n => `
+      container.innerHTML = (words.length && !shown.length ? '<div class="today-sub" style="padding:8px 0;">Nothing matches that.</div>' : '') + shown.map(n => `
         <div class="note-item">
           <div class="note-date">${escapeHtml(n.date)}</div>
           <div class="note-text">${words.length ? highlightText(n.text, words) : escapeHtml(n.text)}</div>
-          ${tagPills(n.tags)}
-          ${editingNoteId === n.id ? `
-            <div class="tag-picker">${[...new Set([...allTags(), ...(n.tags || [])])].map(t =>
-              `<button type="button" class="tag-chip ${(n.tags || []).includes(t) ? 'selected' : ''}" onclick="toggleNoteTag(${n.id}, '${t}')">#${escapeHtml(t)}</button>`).join('')}
-              <span class="tag-add">
-                <input type="text" class="text-input" id="note-tag-input-${n.id}" placeholder="new tag" maxlength="24"
-                       onkeydown="if(event.key === 'Enter') { event.preventDefault(); addNoteCustomTag(${n.id}); }">
-                <button type="button" class="icon-btn" onclick="addNoteCustomTag(${n.id})">+</button>
-              </span>
-            </div>
-            <button class="icon-btn" style="margin-top:6px;" onclick="editNoteTags(null)">Done</button>`
-          : `<button class="note-tag-btn" onclick="editNoteTags(${n.id})">${(n.tags || []).length ? '✎ Edit tags' : '+ Add tags'}</button>`}
         </div>
       `).join('');
-    }
-
-    // Tag older journal entries after the fact
-    let editingNoteId = null;
-    function editNoteTags(id) {
-      editingNoteId = id;
-      renderNotes();
-    }
-    // Make a new tag while editing an old entry: it's saved for later and added to this entry
-    function addNoteCustomTag(id) {
-      const input = document.getElementById(`note-tag-input-${id}`);
-      const t = input ? cleanTag(input.value) : '';
-      if(!t) return;
-      if(!allTags().includes(t)) {
-        customTags.push(t);
-        localStorage.setItem('aq_custom_tags', JSON.stringify(customTags));
-        renderTagPicker('journal');
-        renderTagPicker('incident');
-      }
-      const n = notes.find(x => x.id === id);
-      if(n && !(n.tags || []).includes(t)) toggleNoteTag(id, t);
-      else renderNotes();
-    }
-    function toggleNoteTag(id, t) {
-      const n = notes.find(x => x.id === id);
-      if(!n) return;
-      n.tags = n.tags || [];
-      n.tags = n.tags.includes(t) ? n.tags.filter(x => x !== t) : [...n.tags, t];
-      localStorage.setItem('aq_notes', JSON.stringify(notes));
-      renderNotes();
-      if(typeof renderCorrelations === 'function') { renderCorrelations(); renderValidation(); }
     }
 
     let calViewYear = new Date().getFullYear();
@@ -6516,8 +6454,6 @@
       selectSeverity('shouting');
       document.getElementById('inc-calm').checked = false;
       document.getElementById('inc-help').checked = false;
-      tagSelections.incident.clear();
-      renderTagPicker('incident');
       document.getElementById('incident-modal').style.display = 'block';
     }
     function closeIncidentForm() {
@@ -6537,7 +6473,7 @@
         severity: incidentSeverity,
         text: document.getElementById('inc-what').value.trim(),
         felt: document.getElementById('inc-felt').value.trim(),
-        tags: [...tagSelections.incident],
+        tags: [],
         calm: document.getElementById('inc-calm').checked,
         help: document.getElementById('inc-help').checked
       };
@@ -6577,9 +6513,8 @@
       const list = document.getElementById('incident-list');
       if(!list) return;
       document.getElementById('incident-count').innerText = incidents.length ? `(${incidents.length})` : '';
-      const f = tagFilters.incident;
-      const sorted = incidents.slice().sort((a, b) => b.ts - a.ts).filter(e => !f || (e.tags || []).includes(f));
-      list.innerHTML = filterRow('incident', incidents) + (sorted.length ? sorted.map(e => {
+      const sorted = incidents.slice().sort((a, b) => b.ts - a.ts);
+      list.innerHTML = (sorted.length ? sorted.map(e => {
         const sev = SEVERITIES.find(s => s.k === e.severity) || SEVERITIES[1];
         const d = new Date(e.ts);
         return `<div class="incident-item" style="border-left-color:${sev.color === '#111111' ? '#ef4444' : sev.color};">
@@ -6591,7 +6526,6 @@
           ${e.felt ? `<div class="note-text" style="color:var(--text-muted); margin-top:4px;">Felt: ${escapeHtml(e.felt)}</div>` : ''}
           ${e.calm ? '<div class="note-text" style="color:var(--color-green); margin-top:4px;">Held my boundary</div>' : ''}
           ${e.help ? '<div class="note-text" style="color:var(--theme-primary); margin-top:4px;">Got help</div>' : ''}
-          ${tagPills(e.tags)}
         </div>`;
       }).join('') : '<div class="subtitle" style="margin:8px 0 0;">No incidents logged.</div>') +
       (sorted.length ? '<button class="btn-action btn-secondary" onclick="exportIncidents()">Export Incident Log (.txt)</button>' : '');
@@ -6605,8 +6539,7 @@
         return `${d.toLocaleDateString()} ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} - ${sev.name}\n` +
                (e.text ? `What happened: ${e.text}\n` : '') +
                (e.felt ? `How I felt: ${e.felt}\n` : '') +
-               (e.calm ? 'Held my boundary / did not engage\n' : '') +
-               ((e.tags || []).length ? `Tags: ${e.tags.map(t => '#' + t).join(' ')}\n` : '');
+               (e.calm ? 'Held my boundary / did not engage\n' : '');
       });
       const blob = new Blob([`Incident log (exported ${new Date().toLocaleString()})\n\n` + lines.join('\n')], { type: 'text/plain' });
       const a = document.createElement('a');
@@ -6696,9 +6629,7 @@
       el.innerHTML = html || '<div class="subtitle" style="margin:0;">Not enough data yet. Patterns appear after a few mood picks, hard days or incidents.</div>';
     }
 
-    // ---------- QUICK TAGS (journal + incident log) ----------
-    const DEFAULT_TAGS = ['incident', 'screaming', 'insults', 'away_from_home', 'morning_dread', 'period_window', 'held_boundary'];
-
+    // Hashtags were removed on 28 Dec 2026. Older entries keep theirs in the data (n.tags), unseen; Insights still reads 'incident' and 'held_boundary'.
     // Incident log entries plus journal entries tagged #incident, so both count in the analysis
     function allIncidents() {
       const fromJournal = notes.filter(n => (n.tags || []).includes('incident')).map(n => ({
@@ -6707,64 +6638,6 @@
       }));
       return [...incidents, ...fromJournal].sort((a, b) => a.ts - b.ts);
     }
-    let customTags = JSON.parse(localStorage.getItem('aq_custom_tags') || '[]');
-    const tagSelections = { journal: new Set(), incident: new Set() };
-    const tagFilters = { journal: null, incident: null };
-
-    function cleanTag(s) {
-      return String(s).toLowerCase().replace(/^#+/, '').trim().replace(/\s+/g, '_').replace(/[^\p{L}\p{N}_]/gu, '').slice(0, 24);
-    }
-    function allTags() { return [...DEFAULT_TAGS, ...customTags.filter(t => !DEFAULT_TAGS.includes(t))]; }
-
-    function renderTagPicker(which) {
-      const el = document.getElementById(`${which}-tags`);
-      if(!el) return;
-      const sel = tagSelections[which];
-      el.innerHTML = allTags().map(t =>
-        `<button type="button" class="tag-chip ${sel.has(t) ? 'selected' : ''}" onclick="toggleTag('${which}', '${t}')">#${escapeHtml(t)}</button>`
-      ).join('') + `
-        <span class="tag-add">
-          <input type="text" class="text-input" id="${which}-tag-input" placeholder="new tag" maxlength="24"
-                 onkeydown="if(event.key === 'Enter') { event.preventDefault(); addCustomTag('${which}'); }">
-          <button type="button" class="icon-btn" onclick="addCustomTag('${which}')">+</button>
-        </span>`;
-    }
-    function toggleTag(which, t) {
-      const sel = tagSelections[which];
-      sel.has(t) ? sel.delete(t) : sel.add(t);
-      renderTagPicker(which);
-    }
-    function addCustomTag(which) {
-      const input = document.getElementById(`${which}-tag-input`);
-      const t = cleanTag(input.value);
-      if(!t) return;
-      if(!allTags().includes(t)) {
-        customTags.push(t);
-        localStorage.setItem('aq_custom_tags', JSON.stringify(customTags));
-      }
-      tagSelections[which].add(t);
-      renderTagPicker('journal');
-      renderTagPicker('incident');
-    }
-    function tagPills(tags) {
-      return (tags && tags.length)
-        ? `<div class="tag-pills">${tags.map(t => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('')}</div>` : '';
-    }
-    // Filter row above a history list: "All" + every tag used in that list
-    function filterRow(which, entries) {
-      const used = [...new Set(entries.flatMap(e => e.tags || []))];
-      if(!used.length) return '';
-      const cur = tagFilters[which];
-      return `<div class="tag-filter">
-        <button class="tag-chip ${cur ? '' : 'selected'}" onclick="setTagFilter('${which}', null)">All</button>
-        ${used.map(t => `<button class="tag-chip ${cur === t ? 'selected' : ''}" onclick="setTagFilter('${which}', '${t}')">#${escapeHtml(t)}</button>`).join('')}
-      </div>`;
-    }
-    function setTagFilter(which, t) {
-      tagFilters[which] = t;
-      which === 'journal' ? renderNotes() : renderIncidents();
-    }
-
     // ---------- UNSENT DEFENSE: write it out, then dissolve it ----------
     let unsentCount = parseInt(localStorage.getItem('aq_unsent_count') || '0');
 
@@ -6925,9 +6798,6 @@
       if(moodLog.some(m => m.ts >= from && m.ts <= to && HARD_ONI.includes(m.mood))) f.add('Checked in');
       if(nearInc.length) f.add('Logged the incident');
       if(nearInc.some(e => e.calm || (e.tags || []).includes('held_boundary')) || nearNotes.some(n => (n.tags || []).includes('held_boundary'))) f.add('Held your boundary');
-      [...nearNotes, ...nearInc].forEach(x => (x.tags || [])
-        .filter(t => t !== 'held_boundary' && t !== 'unsent_defense' && t !== 'incident')
-        .forEach(t => f.add('#' + t)));
       return [...f];
     }
 
@@ -7003,12 +6873,6 @@
 
     // ---------- PATTERN CORRELATION ----------
     const DAY = 86400000;
-    function taggedEntries() {
-      return [
-        ...notes.map(n => ({ ts: n.id, tags: n.tags || [], kind: 'journal' })),
-        ...incidents.map(e => ({ ts: e.ts, tags: e.tags || [], kind: 'incident' }))
-      ];
-    }
     function bandName(h) {
       return h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'afternoon' : h >= 17 && h < 22 ? 'evening' : 'night';
     }
@@ -7088,7 +6952,7 @@
       // How each phase usually goes: marked days, tags, oni picks and incidents that fell in it
       const PHASES = ['period', 'luteal', 'ovulation', 'follicular'];
       const SUM = {};
-      PHASES.forEach(ph => { SUM[ph] = { marks: { green: 0, yellow: 0, red: 0, black: 0 }, hardByTime: {}, tags: {}, oni: {}, inc: 0, bands: {} }; });
+      PHASES.forEach(ph => { SUM[ph] = { marks: { green: 0, yellow: 0, red: 0, black: 0 }, hardByTime: {}, oni: {}, inc: 0, bands: {} }; });
       const inWindow = ts => ts >= since && ts <= Date.now();
       const occurrence = d => dayKey(new Date(d.getTime() + daysBeforePeriod(d, cyc) * DAY)); // one id per time the phase came round
       allDays.forEach(k => {
@@ -7099,11 +6963,6 @@
         const sm = SUM[ph], occ = occurrence(d), st = (calData[k] || '').replace('status-', '');
         if(sm.marks[st] !== undefined) sm.marks[st]++;
         sm.hardByTime[occ] = (sm.hardByTime[occ] || 0) + (hard.has(k) ? 1 : 0);
-      });
-      taggedEntries().forEach(e => {
-        if(!inWindow(e.ts)) return;
-        const ph = phaseOf(new Date(e.ts));
-        if(ph) e.tags.filter(t => t !== 'incident' && t !== 'unsent_defense').forEach(t => { SUM[ph].tags[t] = (SUM[ph].tags[t] || 0) + 1; });
       });
       moodLog.forEach(m => {
         if(!inWindow(m.ts) || !MOODS[m.mood]) return;
@@ -7126,8 +6985,6 @@
         const lines = [`Usually <b>${avg}</b> hard or tense day${avg === 1 ? '' : 's'} each time (${times} time${times === 1 ? '' : 's'} in 6 months).`];
         const m = sm.marks, marked = m.red + m.black + m.yellow + m.green;
         if(marked) lines.push(`Marked: ${m.red} red · ${m.black} black · ${m.yellow} yellow · ${m.green} green.`);
-        const tags = top(sm.tags, 3);
-        if(tags.length) lines.push(`Tags that came up: ${tags.map(t => '<b>#' + escapeHtml(t) + '</b>').join(', ')}.`);
         const oni = top(sm.oni, 2);
         if(oni.length) lines.push(`You most often felt: <b>${oni.map(o => MOODS[o].name).join('</b>, <b>')}</b>.`);
         if(sm.inc) {
@@ -7456,9 +7313,6 @@
       // What happened and what you did
       const inc = allInc.filter(e => inWeek(e.ts));
       const entries = notes.filter(n => inWeek(n.id)).length;
-      const tagCount = {};
-      taggedEntries().filter(e => inWeek(e.ts)).forEach(e => e.tags.filter(t => t !== 'incident').forEach(t => { tagCount[t] = (tagCount[t] || 0) + 1; }));
-      const tags = Object.entries(tagCount).sort((a, b) => b[1] - a[1]).slice(0, 3).map(t => '#' + escapeHtml(t[0]));
       let disruptMin = 0, vagus = 0, tools = 0;
       for(let d = new Date(from); d <= today; d.setDate(d.getDate() + 1)) {
         const pr = practice[dayKey(d)] || {};
@@ -7472,7 +7326,7 @@
         `<b>Days:</b> ${marks.green} green · ${marks.yellow} yellow · ${marks.red} red · ${marks.black} black${7 - marks.green - marks.yellow - hard ? ` · ${7 - marks.green - marks.yellow - hard} unmarked` : ''}.` +
           (hardDays.length ? ` Hardest: ${hardDays.join(', ')}.` : ''),
         feel ? `<b>Feeling:</b> ${feel}, mostly ${MOODS[topMood[0]].name} (${topMood[1]} of ${picks.length} ${pl(picks.length, 'check-in')}).` : '',
-        `<b>Events:</b> ${inc.length} incident${inc.length === 1 ? '' : 's'}, ${entries} journal entr${entries === 1 ? 'y' : 'ies'}${tags.length ? `; ${tags.join(', ')}` : ''}.`,
+        `<b>Events:</b> ${inc.length} incident${inc.length === 1 ? '' : 's'}, ${entries} journal entr${entries === 1 ? 'y' : 'ies'}.`,
         disruptMin + vagus + tools ? `<b>Self-care:</b> ${Math.round(disruptMin)} min Disrupt · ${vagus} vagus · ${tools} tools.` : ''
       ].filter(Boolean);
       document.getElementById('week-summary').innerHTML =
@@ -9640,24 +9494,6 @@
       const el = document.getElementById('correlations');
       if(!el) return;
       const cards = [];
-      const entries = taggedEntries();
-
-      // 1. Anxious / numb check-ins within 48 hours after a tagged entry (compared with calm / happy check-ins)
-      const hardPicks = moodLog.filter(m => m.mood === 'anxious' || m.mood === 'numb');
-      const easyPicks = moodLog.filter(m => m.mood === 'calm' || m.mood === 'happy');
-      const nearTag = (pick, tag) => entries.some(e => e.tags.includes(tag) && pick.ts >= e.ts && pick.ts - e.ts <= 2 * DAY);
-      if(hardPicks.length >= 3) {
-        const tagsUsed = [...new Set(entries.flatMap(e => e.tags))];
-        const results = tagsUsed.map(tag => ({
-          tag,
-          hard: hardPicks.filter(p => nearTag(p, tag)).length / hardPicks.length,
-          easy: easyPicks.length ? easyPicks.filter(p => nearTag(p, tag)).length / easyPicks.length : null
-        })).filter(r => r.hard > 0).sort((a, b) => b.hard - a.hard);
-        const show = results.filter(r => r.tag === 'screaming').concat(results.filter(r => r.tag !== 'screaming')).slice(0, 2);
-        show.forEach(r => cards.push(insightCard('🧭',
-          `After entries tagged <b>#${escapeHtml(r.tag)}</b>, you often felt Anxious or Numb within 2 days ` +
-          `(${Math.round(r.hard * hardPicks.length)} of your ${hardPicks.length} Anxious or Numb check-ins).`)));
-      }
 
       // 3. Most frequent incident window
       if(allInc.length >= 3) {
@@ -9665,17 +9501,6 @@
         allInc.forEach(e => { const b = bandName(new Date(e.ts).getHours()); counts[b] = (counts[b] || 0) + 1; });
         const [band, n] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
         cards.push(insightCard('⏰', `Most incidents happen ${band === 'night' ? 'at' : 'in the'} <b>${band}</b> (${n} of ${allInc.length}).`));
-      }
-
-      // 4. Most common tag and the weekday it shows up most
-      const tagCounts = {};
-      entries.forEach(e => e.tags.filter(t => t !== 'unsent_defense' && t !== 'incident').forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
-      const topTag = Object.entries(tagCounts).sort((a, b) => b[1] - a[1])[0];
-      if(topTag && topTag[1] >= 3) {
-        const wd = [0, 0, 0, 0, 0, 0, 0];
-        entries.filter(e => e.tags.includes(topTag[0])).forEach(e => wd[new Date(e.ts).getDay()]++);
-        const day = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][wd.indexOf(Math.max(...wd))];
-        cards.push(insightCard('🏷️', `Your most used tag is <b>#${escapeHtml(topTag[0])}</b> (${topTag[1]} ${pl(topTag[1], 'time')}), most often on <b>${day}s</b>.`));
       }
 
       const recovery = buildRecoveryHtml();
@@ -11926,8 +11751,6 @@
     boot(() => { renderHerPattern(); });
     boot(() => { moveIncidentsToJournal(); });
     boot(() => { renderPatterns(); });
-    boot(() => { renderTagPicker('journal'); });
-    boot(() => { renderTagPicker('incident'); });
     boot(() => { renderUnsentCount(); });
     boot(() => { startSession(); });
     boot(() => { updatePuzzleRing(); });
