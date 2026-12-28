@@ -94,63 +94,6 @@
     }
 
     /* ONI START SCREEN */
-    .crisis-btn { position: absolute; top: calc(16px + env(safe-area-inset-top)); right: 16px; width: 34px; height: 34px; border-radius: 50%;
-                  border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.7);
-                  font-size: 0.95rem; font-weight: 800; cursor: pointer; z-index: 2; }
-    .crisis-btn:active { background: rgba(255, 255, 255, 0.25); }
-    .crisis-bar { position: sticky; top: 0; z-index: 30; margin: -14px -14px 14px; padding: 10px 14px 0; background: rgba(8, 4, 8, 0.92); backdrop-filter: blur(10px); }
-    .crisis-banner { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(90deg, #b91c1c, #7f1d1d); color: #fff;
-                     transition: background 1.6s ease, border-color 1.6s ease; border: 1px solid transparent; }
-    body.crisis-ice .crisis-banner { background: linear-gradient(90deg, rgba(30, 86, 130, 0.95), rgba(14, 46, 82, 0.95)); border-color: rgba(220, 242, 255, 0.55);
-                                     box-shadow: inset 0 0 14px rgba(220, 242, 255, 0.25); }
-    body.crisis-ice .crisis-dot { background: #e0f2fe; }
-    body.crisis-ice .crisis-tabs button.on { border-bottom-color: #bae6fd; }
-    body.crisis-ice .crisis-phrase { color: #e0f2fe; }
-    #frost { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 1.8s ease;
-             background: radial-gradient(ellipse at 50% 45%, rgba(186, 230, 253, 0.06) 40%, rgba(14, 50, 90, 0.35) 100%); }
-    body.crisis-ice #frost { opacity: 1; }
-    #crisis-spirit { position: fixed; left: 0; bottom: calc(70px + env(safe-area-inset-bottom)); width: 120px; height: 150px; z-index: 4; display: none;
-                     transform: translateX(-110%); transition: transform 1.4s cubic-bezier(.2, .8, .2, 1); cursor: pointer; }
-    body.crisis #crisis-spirit { display: block; }
-    body.crisis-ice #crisis-spirit { transform: translateX(0); }
-    #crisis-spirit.right { left: auto; right: 0; }
-    body.crisis-ice #crisis-spirit.away { transform: translateX(-110%); }
-    body.crisis-ice #crisis-spirit.right.away { transform: translateX(110%); }
-    .crisis-banner b { font-size: 0.95rem; }
-    .crisis-dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: crisisBlink 1.2s infinite; }
-    @keyframes crisisBlink { 50% { opacity: 0.25; } }
-    #crisis-timer { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.05rem; }
-    .crisis-banner button { margin-left: auto; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.15); color: #fff; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-    .crisis-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 8px; }
-    .crisis-phrase { cursor: pointer; user-select: none; text-align: center; font-size: 0.9rem; font-weight: 600; color: #fecaca; padding: 9px 6px 2px; min-height: 2.4em; transition: opacity 0.6s; }
-    body.crisis { --theme-primary: #ef8a7a; --theme-secondary: #fca5a5; --accent-glow: rgba(239, 68, 68, 0.45); --tint: rgba(239, 68, 68, 0.12); --tint-strong: rgba(239, 68, 68, 0.22); }
-    body.crisis::before { content: ''; position: fixed; inset: 0; z-index: 1; pointer-events: none;
-                          background: radial-gradient(circle at 50% 40%, rgba(220, 38, 38, 0.32), rgba(80, 0, 0, 0.55) 75%); animation: crisisGlow 1s ease-in-out infinite;
-                          transition: opacity 1.6s ease; }
-    body.crisis-ice::before { animation: none; opacity: 0; }
-    @keyframes crisisGlow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-    body.crisis main { position: relative; z-index: 2; }
-    body.crisis-red .card { border-color: rgba(239, 68, 68, 0.45); animation: crisisCard 1s ease-in-out infinite; }
-    body.crisis-ice .card { border-color: rgba(200, 235, 255, 0.4); box-shadow: inset 0 0 18px rgba(200, 235, 255, 0.08), 0 0 14px rgba(125, 211, 252, 0.12); }
-    @keyframes crisisCard { 0%, 100% { box-shadow: 0 0 0 rgba(239, 68, 68, 0); } 50% { box-shadow: 0 0 22px rgba(239, 68, 68, 0.35); } }
-    body.crisis-red .crisis-banner { animation: crisisBanner 1s ease-in-out infinite; }
-    @keyframes crisisBanner { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
-    #crisis-record { width: 100%; min-height: 160px; font-size: 1rem; }
-    body.crisis-thaw #frost { opacity: 0 !important; transition: opacity 1.6s ease; }
-    body.crisis-thaw #crisis-spirit { animation: spiritHop 0.5s ease 2; }
-    @keyframes spiritHop { 50% { margin-bottom: 26px; } }
-    .crisis-followup { display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin: 0 0 12px; border-radius: 14px; font-size: 0.85rem;
-                       background: linear-gradient(90deg, rgba(30, 86, 130, 0.6), rgba(14, 30, 50, 0.75)); border: 1px solid rgba(186, 230, 253, 0.4); }
-    .crisis-followup button { padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.06); color: var(--text-main); font-size: 0.78rem; cursor: pointer; }
-    .crisis-tabs button { padding: 12px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-muted); font-weight: 700; font-size: 0.9rem; cursor: pointer; }
-    .crisis-tabs button.on { color: #fff; border-bottom-color: #ef4444; }
-    body.crisis > header, body.crisis > nav, body.crisis #dark-banner, body.crisis #for-you, body.crisis #puzzle-window-banner { display: none !important; }
-    .crisis-rate { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1200; display: none; align-items: center; gap: 10px;
-                   padding: 10px 14px; border-radius: 16px; background: rgba(12, 16, 30, 0.96); border: 1px solid var(--border-color); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); font-size: 0.85rem; white-space: nowrap; }
-    .crisis-rate button, .crisis-sum-row button { font-size: 0.8rem; font-weight: 600; color: var(--text-main); padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.05); cursor: pointer; }
-    .crisis-sum-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; }
-    .crisis-sum-row span { flex: 1; }
-    .crisis-sum-row button.on { border-color: var(--theme-primary); background: var(--tint-strong); }
 
     #oni-screen {
       position: fixed;
@@ -295,11 +238,6 @@
     .today-legend { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 8px; font-size: 0.66rem; color: var(--text-muted); }
     .today-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
     .today-q { font-size: 0.8rem; color: var(--text-muted); margin: 4px 0 8px; }
-    .today-moods { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 12px; }
-    .today-mood { background: none; border: 0; padding: 0; color: var(--text-muted); font-size: 0.6rem; cursor: pointer; }
-    .today-mood canvas { display: block; width: 46px; height: 46px; margin: 0 auto 2px; border-radius: 50%; }
-    .today-mood.sel canvas { box-shadow: 0 0 0 2px var(--theme-primary), 0 0 12px var(--accent-glow); }
-    .today-mood.sel { color: var(--text-main); font-weight: 700; }
     .today-days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .journal-search { display: flex; align-items: center; gap: 10px; margin: 12px 0 4px; }
     .journal-search input { flex: 1; min-width: 0; }
@@ -359,20 +297,7 @@
     .feel-trend { margin-top: 14px; } .feel-dots { display: flex; gap: 4px; margin-bottom: 6px; } .feel-dots i { flex: 1; height: 10px; border-radius: 3px; }
     .feel-good { font-size: 0.82rem; opacity: 0.85; margin-top: 4px; }
     .ev-glance { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; } .ev-glance b { color: var(--text); font-weight: 600; }
-    /* Mornings: one tap when your partner wakes, then a calm guide to glance at while you cook */
-    .header-sun .sun-px { flex: none; width: 17px !important; min-width: 17px; height: 17px; fill: #f2c46b; shape-rendering: crispEdges; }
-    .jade-breath { width: 84px; height: 84px; font-size: 0.72rem; margin: 4px auto 8px; }
     .jade-ladder li b { color: var(--text); }
-    .header-sun.on { box-shadow: 0 0 0 1px rgba(242, 196, 107, 0.6), 0 0 12px rgba(242, 196, 107, 0.35); }
-    .mg-breath { width: 120px; height: 120px; margin: 6px auto 4px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle, rgba(138, 184, 230, 0.35), rgba(138, 184, 230, 0.08)); border: 1px solid rgba(138, 184, 230, 0.45);
-      font-weight: 700; letter-spacing: 0.04em; animation: mgBreath 10s ease-in-out infinite; }
-    @keyframes mgBreath { 0% { transform: scale(0.72); } 40% { transform: scale(1); } 100% { transform: scale(0.72); } }
-    @media (prefers-reduced-motion: reduce) { .mg-breath { animation: none; } }
-    .mg-cue { font-size: 1.25rem; font-weight: 700; line-height: 1.35; text-align: center; min-height: 3.4em; display: flex; align-items: center; justify-content: center; padding: 6px 4px; cursor: pointer; }
-    .mg-step { text-align: center; font-size: 0.72rem; color: var(--text-muted); }
-    .mg-line { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.86rem; }
-    .mg-line small { display: block; color: var(--text-muted); font-size: 0.7rem; margin-bottom: 3px; }
     body.you-evening #today-you, body.you-evening #today-goals { display: none !important; } /* after 10 pm the evening card takes over */
     .lay-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.86rem; }
     .lay-row label { flex: 1; display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0; }
@@ -411,15 +336,12 @@
     body.calm-tool-open #dark-banner.good { display: none !important; } /* self-care nudge steps aside too */
     body:not(.crisis) #tab-calm.calm-open > .calm-tiles { display: none; }
     body:not(.crisis) #tab-calm.calm-open > .calm-back { display: inline-block; }
-    body.crisis #calm-tiles, body.crisis #calm-back { display: none; }
     #tab-insights > .ins-card > h2 { cursor: pointer; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0; }
     #tab-insights > .ins-card > h2::after { content: '▾'; color: var(--text-muted); font-size: 0.9rem; transition: transform 0.2s; }
     #tab-insights > .ins-card.collapsed > h2::after { transform: rotate(-90deg); }
     #tab-insights > .ins-card:not(.collapsed) > h2 { margin-bottom: 12px; }
     #tab-insights > .ins-card.collapsed > :not(h2) { display: none !important; }
     .header-gear { width: 36px; height: 36px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex: none; }
-    .header-crisis { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08);
-                     color: rgba(255, 255, 255, 0.7); font-weight: 800; font-size: 0.85rem; cursor: pointer; margin-right: 8px; flex: none; }
     .set-sec { border: 1px solid var(--border-color); border-radius: 14px; padding: 4px 12px; margin-bottom: 10px; background: rgba(255, 255, 255, 0.02); }
     .set-sec > summary { cursor: pointer; font-weight: 700; font-size: 0.92rem; padding: 10px 0; list-style: none; display: flex; justify-content: space-between; }
     .set-sec > summary::-webkit-details-marker { display: none; }
@@ -1611,7 +1533,6 @@
     .today-greet { padding: 4px 4px 12px; animation: cardUp 0.45s ease both; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     #today-greet { -webkit-user-select: none; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; } /* quick taps, no zoom or text selection */
     .greet-actions { display: flex; align-items: center; gap: 8px; flex: none; }
-    .greet-actions .header-crisis { margin-right: 0; }
     /* With no top bar, the tab bar stays pinned at the top and keeps clear of the iPhone's status bar */
     nav { position: sticky; top: 0; z-index: 100; padding-top: env(safe-area-inset-top);
           padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
@@ -1661,25 +1582,14 @@
     .icon-btn { border-radius: 12px; padding: 8px 14px; font-size: 0.8rem; font-weight: 600; }
     .tag-chip { border-radius: 10px; padding: 7px 11px; }
     .btn-action { border-radius: 12px; }
-    .header-crisis, .header-gear { border-radius: 12px; }
+    .header-gear { border-radius: 12px; }
     /* After a conflict: one step at a time */
     .repair-dots { display: flex; gap: 6px; justify-content: center; margin: 2px 0 14px; }
     .repair-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.15); }
     .repair-dots i.on { background: var(--theme-primary); }
-    .repair-step h3 { margin: 0 0 6px; font-size: 1rem; color: var(--theme-primary); }
-    .repair-step p { margin: 0 0 10px; font-size: 0.86rem; line-height: 1.5; color: var(--text-main); }
-    .repair-step .today-q { margin: 12px 0 6px; }
     .repair-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .repair-note { margin: 10px 0; padding: 10px 12px; border-radius: 12px; font-size: 0.82rem; line-height: 1.45;
                    background: rgba(167, 146, 240, 0.12); border: 1px solid rgba(167, 146, 240, 0.35); }
-    .repair-say { margin: 12px 0 4px; padding: 12px 14px; border-radius: 14px; background: var(--tint); border: 1px solid var(--border-color);
-                  font-size: 0.92rem; line-height: 1.5; font-style: italic; }
-    .repair-list { margin: 0 0 10px; padding-left: 18px; font-size: 0.84rem; line-height: 1.55; }
-    .repair-list.avoid li::marker { color: var(--color-red); }
-    .repair-step input { width: 100%; margin-top: 8px; padding: 10px; border-radius: 10px; border: 1px solid var(--border-color);
-                         background: var(--bg-input); color: var(--text-main); font: inherit; font-size: 0.85rem; }
-    .repair-nav { display: flex; gap: 8px; margin-top: 14px; }
-    .repair-nav .btn-action { margin: 0; }
     .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.74rem; color: var(--text-muted); margin: 0 0 6px; }
     .cal-legend span { display: inline-flex; align-items: center; }
     .cal-hint { margin: 0 0 10px; }
@@ -1846,38 +1756,19 @@
     .ss-review small { font-size: 0.68rem; color: var(--text-muted); }
     .ss-compare { font-size: 0.84rem; margin-top: 10px; line-height: 1.45; }
     .link-btn { background: none; border: 0; padding: 4px 2px; color: var(--theme-primary); font: inherit; font-weight: 600; cursor: pointer; }
-    /* Crisis Practice */
+    /* Don't JADE: rows, answers, the line to say, steps */
     .sim-scen { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 11px 12px; margin-bottom: 7px;
                 border-radius: 12px; border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.04); color: var(--text-main); font: inherit; cursor: pointer; }
     .sim-scen b { display: block; font-size: 0.86rem; } .sim-scen small { display: block; color: var(--text-muted); font-size: 0.72rem; margin-top: 2px; }
     .sim-n { font-size: 0.72rem; font-weight: 700; color: var(--color-green); white-space: nowrap; }
-    .sim-bar { display: flex; gap: 5px; margin: 8px 0 12px; } .sim-bar i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); } .sim-bar i.on { background: var(--theme-primary); }
-    .sim-title { font-weight: 700; color: var(--theme-primary); margin-bottom: 6px; }
-    .sim-p { font-size: 0.88rem; line-height: 1.5; margin: 0 0 10px; }
     .sim-choice { display: block; width: 100%; text-align: left; padding: 11px 12px; margin-bottom: 7px; border-radius: 12px; border: 1px solid var(--border-color);
                   background: var(--bg-input); color: var(--text-main); font: inherit; font-size: 0.84rem; line-height: 1.4; cursor: pointer; }
     .sim-choice.best { border-color: var(--color-green); background: rgba(95, 199, 154, 0.12); }
     .sim-choice.meh { border-color: #f2c46b; background: rgba(242, 196, 107, 0.1); }
-    .sim-fb { border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; line-height: 1.45; margin: 4px 0 6px; }
-    .sim-fb.good { background: rgba(95, 199, 154, 0.12); border: 1px solid rgba(95, 199, 154, 0.4); }
-    .sim-fb.meh { background: rgba(242, 196, 107, 0.1); border: 1px solid rgba(242, 196, 107, 0.4); }
     .sim-say { border-radius: 14px; padding: 14px; margin: 6px 0 10px; font-size: 1.02rem; font-style: italic; line-height: 1.45; border: 1px solid var(--theme-primary); background: var(--tint); }
-    .sim-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .sim-row .btn-action { margin: 0; }
     .sim-guide { margin: 0 0 6px; padding-left: 20px; font-size: 0.86rem; line-height: 1.5; }
     .sim-guide li { margin-bottom: 5px; transition: color 0.3s ease, opacity 0.3s ease; }
-    .sim-guide li.now { color: var(--theme-primary); font-weight: 700; }
-    .sim-guide li.did { opacity: 0.55; }
-    .sim-say { transition: box-shadow 0.4s ease, transform 0.4s ease; }
-    .sim-say.now { box-shadow: 0 0 0 2px var(--theme-primary), 0 0 22px rgba(122, 184, 224, 0.35); } .sim-guide li::marker { color: var(--theme-primary); font-weight: 700; }
-    .sim-her { border-radius: 12px; padding: 10px 12px; font-size: 0.84rem; line-height: 1.45; background: rgba(167, 146, 240, 0.12); border: 1px solid rgba(167, 146, 240, 0.35); margin-bottom: 6px; }
-    .sim-rate { display: flex; gap: 6px; margin: 4px 0 8px; }
-    .sim-rate button { flex: 1; padding: 10px 0; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main); font: inherit; font-weight: 700; cursor: pointer; }
-    .sim-rate button.on { background: var(--tint-strong); color: var(--theme-primary); border-color: var(--theme-primary); }
-    .sim-drill { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 12px 14px; margin: 4px 0 12px;
-                 border-radius: 14px; border: 1px solid var(--theme-primary); background: var(--tint); color: var(--text-main); font: inherit; cursor: pointer; }
-    .sim-drill small { display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; }
-    .sim-drill b { font-size: 0.92rem; } .sim-drill.done { border-color: var(--border-color); background: rgba(255, 255, 255, 0.04); }
-    .sim-streak { font-size: 0.74rem; font-weight: 700; color: var(--color-green); white-space: nowrap; }
+    .sim-guide li::marker { color: var(--theme-primary); font-weight: 700; }
     .care-card { border-color: rgba(167, 146, 240, 0.4); }
     .care-p { margin: 0 0 8px; font-size: 0.9rem; line-height: 1.45; }
     .wk-dots { display: flex; justify-content: space-between; margin: 2px 0 10px; }
@@ -1924,14 +1815,12 @@
        Grey labels a step brighter, the smallest text a touch bigger, small buttons easier to hit,
        and Calendar / Insights on a still, softened sky so the numbers are easy to read */
     :root { --text-muted: #9fb5d0; }
-    .today-mood { font-size: 0.66rem; }
     .today-legend, .puzzle-stat-label, .hq-ends, .moon-view-facts span, .day-chip { font-size: 0.7rem; }
     .moon-next, .together-tile span, .tag-pill, .validation-label, .unsponge-hint, .puzzle-window-chip,
     .mv-weather-main span, .mv-muted { font-size: 0.72rem; }
     .mv-muted { color: rgba(255, 246, 216, 0.68); }
     .moon-view-facts span { color: rgba(255, 246, 216, 0.75); }
-    .header-crisis, .header-gear { width: 40px; height: 40px; }
-    .crisis-btn { width: 40px; height: 40px; }
+    .header-gear { width: 40px; height: 40px; }
     .calm-pin { width: 34px; height: 34px; top: 6px; right: 6px; }
     .mood-del { min-width: 36px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; }
     .tag-chip { min-height: 34px; }
@@ -1967,6 +1856,10 @@
     .hq-yn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
     .hq-scale button, .hq-yn button { font: inherit; font-size: 0.74rem; padding: 8px 0; border-radius: 10px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.04); color: var(--text-main); cursor: pointer; }
     .hq-scale button.sel, .hq-yn button.sel { background: var(--theme-primary); color: #04121c; font-weight: 700; border-color: var(--theme-primary); }
+    .hq-text { width: 100%; margin-top: 8px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main); font: inherit; font-size: 16px; }
+    .hq-trig { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 4px 0; font-size: 0.85rem; cursor: pointer; } .hq-trig input { width: 18px; height: 18px; margin: 0; accent-color: var(--theme-primary); }
+    .trig-row { display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border-color); font-size: 0.86rem; line-height: 1.4; } .trig-row:first-child { border-top: 0; }
+    .trig-row span { flex: 0 0 88px; color: var(--text-muted); } .trig-row b { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
     .hq-ends { display: flex; justify-content: space-between; font-size: 0.64rem; color: var(--text-muted); margin-top: 3px; }
     #hq-save:disabled { opacity: 0.45; }
     .hp-keys { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.7rem; color: var(--text-muted); margin-top: 8px; }
@@ -2028,9 +1921,8 @@
     @media (prefers-reduced-motion: reduce) { [class*="hb-tear-"], [class*="hb-pulse-"], [class*="hb-flicker-"], [class*="hb-glow-"] { animation: none !important; } }
     @media (prefers-reduced-motion: reduce) { .today-greet h1.beat, .today-greet h1.beat2, .today-greet h1.glitching { animation: none; } }
     /* Header buttons by the greeting: solid backing so they stand out from the sky (16 Dec 2026) */
-    .greet-actions .header-crisis, .greet-actions .header-gear { background: rgba(6, 12, 28, 0.72); border: 1px solid rgba(255, 255, 255, 0.42); color: #fff;
+    .greet-actions .header-gear { background: rgba(6, 12, 28, 0.72); border: 1px solid rgba(255, 255, 255, 0.42); color: #fff;
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-    .greet-actions .header-crisis { border-color: rgba(255, 160, 140, 0.75); color: #ffe2dc; font-size: 1rem; }
     .greet-actions .gear-px { opacity: 1; }
     .greet-actions .open-smiley { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6)); }
     /* The greeting itself: bright, heavy and shadowed so it reads over any sky (the shadow sits on the wrapper, so the heartbeat glitch on the h1 keeps it) */
@@ -2038,23 +1930,6 @@
     .today-greet h1 { color: #ffffff; font-weight: 900; font-size: 1.85rem; letter-spacing: -0.4px; }
     .today-greet h1 em { background: linear-gradient(90deg, #5ff4ff, #c9a6ff 70%, #ff9ccf); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .today-greet small { color: rgba(235, 242, 255, 0.9); }
-    /* TRENDS TICKER (16 Dec 2026): a news-style banner along the bottom of every tab, rolling the Insights trends (glanceFindings) */
-    #trend-ticker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 150; display: flex; align-items: stretch; height: calc(30px + env(safe-area-inset-bottom));
-      padding-bottom: env(safe-area-inset-bottom); background: rgba(6, 10, 24, 0.92); border-top: 1px solid rgba(255, 255, 255, 0.14);
-      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 0.78rem; color: #e8f0ff; max-width: 480px; margin: 0 auto; }
-    #trend-ticker .tt-view { flex: 1; overflow: hidden; display: flex; align-items: center; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); }
-    #trend-ticker .tt-roll { display: inline-flex; white-space: nowrap; animation: ttRoll var(--tt-dur, 40s) linear infinite; will-change: transform; }
-    #trend-ticker .tt-item { display: inline-flex; align-items: center; gap: 6px; padding-right: 26px; }
-    #trend-ticker .tt-item + .tt-item::before { content: '|'; color: rgba(255, 255, 255, 0.18); margin-right: 20px; }
-    #trend-ticker .tt-roll { font-family: "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
-    #trend-ticker .tt-sym { color: rgba(232, 240, 255, 0.75); font-weight: 700; letter-spacing: 0.06em; }
-    #trend-ticker .tt-val { color: #fff; font-weight: 800; }
-    #trend-ticker .tt-ch { color: var(--tt-c); font-weight: 800; text-shadow: 0 0 6px var(--tt-c); }
-    @keyframes ttRoll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    body.ticker-on { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
-    body.ticker-on #toast { bottom: calc(52px + env(safe-area-inset-bottom)); }
-    body.crisis #trend-ticker { display: none; }
-    @media (prefers-reduced-motion: reduce) { #trend-ticker .tt-roll { animation: none; } }
     /* ANXIETY LOG (16 Dec 2026): one tap by the greeting logs a moment of anxiety (aq_anxiety); today's count shows on the button */
     .header-anx { position: relative; }
     .header-anx .anx-px { width: 17px; height: 17px; fill: #ffb37a; shape-rendering: crispEdges; }
@@ -2113,8 +1988,6 @@
     .think-tick i { flex: none; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid rgba(255, 210, 122, 0.7); }
     .think-tick.done i { background: #ffd27a; box-shadow: 0 0 8px rgba(255, 210, 122, 0.6); }
     .think-tick.done span { color: #ffe7b3; }
-    /* Morning routine removed 18 Dec 2026 */
-    .greet-actions .header-sun, #today-morning { display: none !important; }
     /* Star chain (18 Dec 2026) */
     #star-area { max-width: 380px; margin: 0 auto; }
     #star-canvas { display: block; width: 100%; border-radius: 16px; background: #0b1020; border: 1.5px solid rgba(255, 210, 122, 0.6); touch-action: none; cursor: crosshair; }
@@ -2160,23 +2033,6 @@
   </div>
 
   <main>
-    <div class="crisis-bar" id="crisis-bar" style="display:none;">
-      <div class="crisis-banner">
-        <span class="crisis-dot"></span><b>Crisis</b><span id="crisis-timer">0:00</span>
-        <button onclick="finishCrisis()">Crisis finished</button>
-      </div>
-      <div class="crisis-tabs">
-        <button data-ct="calm" class="on" onclick="crisisTab('calm')">Regulation</button>
-        <button data-ct="puzzle" onclick="crisisTab('puzzle')">Disruption</button>
-        <button data-ct="record" onclick="crisisTab('record')">Record</button>
-      </div>
-      <div class="crisis-phrase" id="crisis-phrase" onclick="nextCrisisPhrase()" title="Tap for the next one"></div>
-    </div>
-    <div class="crisis-followup" id="crisis-followup" style="display:none;">
-      <span style="flex:1;">How are you after yesterday's crisis?</span>
-      <button onclick="crisisFollowup(true)">Better</button>
-      <button onclick="crisisFollowup(false)">Still shaky</button>
-    </div>
     <div class="dark-banner" id="dark-banner" style="display:none;" onclick="darkBannerTap()">
       <span id="dark-banner-icon" class="banner-px" data-px="moon"></span>
       <span id="dark-banner-text" style="flex:1;"></span>
@@ -2203,8 +2059,6 @@
             <path d="M4.3 8.2q2.7 2.6 5.4 0" fill="none" stroke="#f2c879" stroke-width="1.3" stroke-linecap="round"/>
           </svg>
           <button class="icon-btn header-gear header-anx" onclick="logAnxiety()" title="Log anxiety" aria-label="Log anxiety"><svg class="anx-px" viewBox="0 0 11 11" aria-hidden="true"><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/></svg><span class="anx-count" id="anx-count"></span></button>
-          <button class="header-crisis" onclick="startCrisis()" title="Crisis mode" aria-label="Crisis mode">!</button>
-          <button class="icon-btn header-gear header-sun" onclick="morningUpFromHeader()" title="Morning: tap when your partner wakes" aria-label="Morning guide"><svg class="sun-px" viewBox="0 0 11 11" aria-hidden="true"><rect x="5" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/></svg></button>
           <button class="icon-btn header-gear" onclick="quickBackup()" title="Back up now" aria-label="Back up now"><svg class="gear-px" viewBox="0 0 9 9" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/></svg></button>
           <button class="icon-btn header-gear" onclick="openSettings()" title="Settings" aria-label="Settings"><svg class="gear-px" viewBox="0 0 11 11" aria-hidden="true"><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/></svg></button>
         </div>
@@ -2237,10 +2091,6 @@
       <div class="card" id="today-evening" style="display:none;">
         <h2 class="card-label">Your evening</h2>
         <div id="today-evening-body"></div>
-      </div>
-      <div class="card" id="today-morning" style="display:none;">
-        <h2 class="card-label">Morning</h2>
-        <div id="today-morning-body"></div>
       </div>
       <div class="card" id="today-now" style="display:none;">
         <h2 class="card-label">Right now</h2>
@@ -2589,48 +2439,15 @@
         <button class="btn-action btn-secondary" onclick="startMinuteBreath()">1 minute, eyes closed</button>
       </div>
 
-      <div class="card" style="text-align: center;">
-        <h2>Still Pond</h2>
-        <div class="subtitle">Rest a finger on the water and keep still. Moving stirs it up. As you settle, the water settles, and the moon appears clearly again.</div>
-        <canvas id="pond-canvas" class="game-canvas" width="280" height="220"></canvas>
-        <div class="game-status" id="pond-status">Stillness: 0%</div>
-        <button class="btn-action btn-secondary" onclick="resetPond()" style="margin-top:10px;">Stir the Water</button>
-      </div>
-
-      <div class="card" id="sim-card">
-        <h2>Crisis Practice</h2>
-        <div id="sim-body"></div>
-      </div>
       <div class="card" id="jade-card">
         <h2>Don't JADE</h2>
         <div id="jade-body"></div>
-      </div>
-
-      <div class="card" id="unbrace-card">
-        <h2>Unbrace</h2>
-        <div class="repair-dots" id="ub-dots"></div>
-        <div id="ub-check"></div>
-        <div id="ub-body"></div>
-        <div class="repair-nav">
-          <button class="btn-action btn-secondary" id="ub-back" onclick="ubGo(-1)">Back</button>
-          <button class="btn-action" id="ub-next" onclick="ubGo(1)">Next</button>
-        </div>
       </div>
 
     </div>
 
     <!-- PRACTICE: Don't JADE, moved here from Steady at start-up (placeJadeCard) -->
     <div class="tab-content" id="tab-practice"></div>
-
-    <!-- RECORD (crisis mode) -->
-    <div class="tab-content" id="tab-record">
-      <div class="card">
-        <h2 class="card-label">Record</h2>
-        <textarea id="crisis-record" placeholder="Get it down: what was said, what you'd say back. No need for full sentences." oninput="localStorage.setItem('aq_crisis_draft', this.value)"></textarea>
-        <button class="btn-action" onclick="saveCrisisRecord()">Save</button>
-        <div class="today-sub" id="crisis-record-saved" style="margin-top:8px;"></div>
-      </div>
-    </div>
 
     <!-- INSIGHTS -->
     <div class="tab-content" id="tab-insights">
@@ -2664,6 +2481,12 @@
         <h2>Monthly look back</h2>
         <div class="subtitle">The last three months, from Tonight's questions and your day colours. Only you see this.</div>
         <div id="month-lookback"></div>
+      </div>
+
+      <div class="card private" id="triggers-card">
+        <h2>Triggers</h2>
+        <div class="subtitle">What you typed under "Trigger?" on hostile days, newest first. Only you see this.</div>
+        <div id="trigger-list"></div>
       </div>
 
       <div class="card private">
@@ -2748,25 +2571,6 @@
 
   </main>
 
-  <canvas id="frost"></canvas>
-  <canvas id="crisis-spirit" width="240" height="300" onclick="crisisSpiritTap()" title="Here with you"></canvas>
-
-  <div class="crisis-rate" id="crisis-rate">
-    <span>Did <b id="crisis-rate-name"></b> help?</span>
-    <button onclick="rateCrisisItem(true)">Yes</button>
-    <button onclick="rateCrisisItem(false)">No</button>
-  </div>
-
-  <div class="modal" id="crisis-modal">
-    <div class="modal-content card">
-      <h2>Crisis finished</h2>
-      <div class="subtitle" id="crisis-sum-time"></div>
-      <div id="crisis-sum-list"></div>
-      <button class="btn-action" onclick="saveCrisis()">Save</button>
-      <button class="btn-action btn-secondary" style="margin-top:8px;" onclick="closeCrisisSummary()">Back to crisis mode</button>
-    </div>
-  </div>
-
   <div class="modal" id="hard-day-modal">
     <div class="modal-content card" style="text-align:center;">
       <h2>That sounded like a hard moment.</h2>
@@ -2843,12 +2647,6 @@
           <label>App usage (private, only on this device):</label>
           <div id="usage-settings"></div>
         </div>
-      </details>
-
-      <details class="set-sec private">
-        <summary>Crises</summary>
-        <div class="insight-note" style="margin-bottom:6px;">Started one by accident? Delete it here.</div>
-        <div id="crisis-settings"></div>
       </details>
 
       <details class="set-sec">
@@ -2976,7 +2774,6 @@
 
     const CALM_BLUE = '#7ab8e0';
     function applyAdaptiveTheme() {
-      if(document.body.classList.contains('crisis')) { applyColor(document.body.classList.contains('crisis-ice') ? '#7dd3fc' : '#ef4444'); return; } // crisis colours
       const recent = typeof currentOniEntry === 'function' ? currentOniEntry() : null;
       let hex, reason;
       if(recent) [hex, reason] = NEED_COLORS[recent.mood];
@@ -3145,7 +2942,7 @@
     ];
 
 
-    // The start screen with the six faces was removed 16 Dec 2026 (the header ! still starts Crisis mode)
+    // The start screen with the six faces was removed 16 Dec 2026
 
     // ONI STYLES: colours per mood (tiles, glow, theme). The start screen draws Spirit's face in each mood.
     const ONI_STYLES = {
@@ -3606,9 +3403,8 @@
     // First-load tour: a spotlight on the main parts of the app, one short line each
     const TOUR = [
       [() => { const c = document.getElementById('today-checkin-card'); return c && c.style.display !== 'none' ? c : null; }, 'Check in', 'How you slept in the morning, how the day went late in the evening. A few seconds.'],
-      [() => document.querySelector('.greet-actions .header-crisis'), 'Hard moment?', 'Tap ! any time. It opens calm steps straight away and keeps a record for later.'],
       [() => { const b = document.querySelector('.tab-btn[data-tab="practice"]'); return b && b.offsetParent ? b : null; }, 'Practice', "Don't JADE: calm replies to practise while it's quiet."],
-      [() => document.querySelector('.tab-btn[data-tab="calm"]'), 'More', () => `Calm tools: breathing with ${hamsterName}, Unbrace and more.`],
+      [() => document.querySelector('.tab-btn[data-tab="calm"]'), 'More', () => `Calm tools: slow breathing with ${hamsterName}.`],
       [() => document.querySelector('.tab-btn[data-tab="puzzle"]'), 'Disrupt', 'A short block game. Ten minutes of it helps your mind let go of a hard moment.'],
       [() => document.querySelector('.tab-btn[data-tab="journey"]'), 'Look back', 'Calendar: every day in its colour. Insights: your patterns, after a couple of weeks of check-ins.'],
       [() => document.querySelector('.header-gear'), 'Settings', 'Names, day colours, backups and feedback. You can replay this tour there too.']
@@ -3681,16 +3477,6 @@
     // "1 day", "2 days": counts read right whatever the number
     function pl(n, word, many) { return n === 1 ? word : (many || word + 's'); }
 
-    const ONI_KINDS = ['happy', 'calm', 'angry', 'numb', 'anxious', 'sad'];
-    let oniAnimFrame = null;
-    function animateOni() {
-      const screen = document.getElementById('oni-screen');
-      if(!screen || screen.style.display === 'none') { oniAnimFrame = null; return; }
-      const t = reduceMotion ? 0 : performance.now();
-      ONI_KINDS.forEach(k => drawOniFace(`oni-${k}-canvas`, k, t));
-      if(!reduceMotion) oniAnimFrame = requestAnimationFrame(animateOni);
-    }
-
     // EMOTIONAL STATE LOG: every oni tap on the start screen is saved with its time
     const MOODS = {
       happy: { name: 'Happy', color: '#f2c46b' },
@@ -3701,40 +3487,6 @@
       sad:   { name: 'Sad',   color: '#6082d2' }
     };
     let moodLog = JSON.parse(localStorage.getItem('aq_moods') || '[]');
-
-    function pickOni(kind, tile) {
-      moodLog.push({ ts: Date.now(), mood: kind });
-      localStorage.setItem('aq_moods', JSON.stringify(moodLog));
-      if(tile) tile.classList.add('picked');
-      renderMoodCalendar();
-      updateCountMeters();
-      applyOniTailoring();
-      setTimeout(() => {
-        if(tile) tile.classList.remove('picked');
-        enterApp();
-      }, reduceMotion ? 0 : 220);
-    }
-
-    // The start-screen oni only open the app; the app color comes from Settings
-    function enterApp() {
-      // Fade the start screen out instead of cutting
-      const screen = document.getElementById('oni-screen');
-      if(!screen) return; // the start screen was removed 16 Dec 2026
-      screen.classList.add('leaving');
-      setTimeout(() => {
-        screen.style.display = 'none';
-        screen.classList.remove('leaving');
-      }, reduceMotion ? 0 : 450);
-    }
-
-    function showOniScreen() {
-      closeSettings();
-      const screen = document.getElementById('oni-screen');
-      if(!screen) return;
-      screen.classList.remove('leaving');
-      screen.style.display = 'flex';
-      if(!oniAnimFrame) animateOni();
-    }
 
     // Tabs (in order): journey, puzzle, spirit, vagus, recover, calm, practise
     function switchTab(name) {
@@ -3965,7 +3717,6 @@
       renderImportantDates();
       if(typeof renderUsageSettings === 'function') renderUsageSettings();
       if(typeof renderLayoutSettings === 'function') renderLayoutSettings();
-      renderCrisisSettings();
       document.getElementById('cfg-therapy').value = dates.therapy || '';
       document.getElementById('cfg-period').value = dates.period || '';
       document.getElementById('cfg-office').value = dates.office || '';
@@ -4329,10 +4080,21 @@
       }
       el.innerHTML = rows.join('');
       renderMonthLookBack();
+      renderTriggers();
+    }
+
+    // ---------- TRIGGERS (private): the date and what you typed under "Trigger?" in Tonight's questions ----------
+    function renderTriggers() {
+      const el = document.getElementById('trigger-list');
+      if(!el || typeof herDaily === 'undefined') return;
+      const list = Object.entries(herDaily).filter(([, e]) => e.trigger).map(([k, e]) => [parseDay(k), e.trigger]).sort((a, b) => b[0] - a[0]);
+      el.innerHTML = list.length
+        ? list.map(([d, t]) => `<div class="trig-row"><span>${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span><b>${escapeHtml(t)}</b></div>`).join('')
+        : '<div class="today-sub">Nothing here yet. It fills in when you pick Hostile in Tonight\'s questions, tick "Trigger?" and type what it was.</div>';
     }
 
     // ---------- MONTHLY LOOK BACK (private): is it getting better or worse, month by month ----------
-    // From Tonight's questions (aq_her_daily: safe and good are 0 yes / 1 mostly or a little / 2 no; between and mine are 1-5)
+    // From Tonight's questions (aq_her_daily: safe and good are 0 yes / 1 mostly or a little / 2 no; beh is 0 good / 1 neutral / 2 hostile; between and mine are 1-5)
     // and the day colours. Last three months, oldest first. Plain counts, no advice.
     function renderMonthLookBack() {
       const el = document.getElementById('month-lookback');
@@ -4346,7 +4108,7 @@
         const days = Object.entries(calData).filter(([k, v]) => v && inMonth(k, y, m)).map(([, v]) => v);
         const n = (f, v) => ev.filter(e => e[f] === v).length;
         const avg = f => { const v = ev.map(e => e[f]).filter(x => typeof x === 'number'); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
-        return { name: NAMES[m], ev: ev.length, safe: [n('safe', 0), n('safe', 1), n('safe', 2)], good: n('good', 0) + n('good', 1),
+        return { name: NAMES[m], ev: ev.length, safe: [n('safe', 0), n('safe', 1), n('safe', 2)], good: n('good', 0) + n('good', 1), beh: [n('beh', 0), n('beh', 1), n('beh', 2)], goodAsked: ev.filter(e => typeof e.good === 'number').length,
           between: avg('between'), mine: avg('mine'), marked: days.length, hard: days.filter(v => v === 'status-red' || v === 'status-black').length };
       });
       if(!months.some(x => x.ev || x.marked)) {
@@ -4358,7 +4120,8 @@
       const table = `<table class="restore-table"><tr><th></th>${months.map(x => `<th>${x.name}</th>`).join('')}</tr>` +
         row('Evenings logged', x => x.ev || dash) +
         row('Felt safe: yes · mostly · no', x => x.ev ? x.safe.join(' · ') : dash) +
-        row('A good moment together', x => x.ev ? `${x.good} of ${x.ev}` : dash) +
+        row(`${P.Their} behavior: good · neutral · hostile`, x => x.beh.some(v => v) ? x.beh.join(' · ') : dash) +
+        row('A good moment together', x => x.goodAsked ? `${x.good} of ${x.goodAsked}` : dash) +
         row('Between you (1 warm, 5 hostile)', x => f1(x.between)) +
         row('Your own stress (1 to 5)', x => f1(x.mine)) +
         row('Hard days (red or black)', x => x.marked ? `${x.hard} of ${x.marked}` : dash) + '</table>';
@@ -5581,7 +5344,6 @@
     const LOGGED_FIELDS = { vagus: 'vagus', puzzleSessions: 'puzzle', breathRounds: 'breath', tools: null };
 
     function logPractice(field, amount, kind) {
-      if(typeof crisisTrack === 'function') crisisTrack(field, amount, kind);
       const k = dayKey(new Date());
       practice[k] = practice[k] || { vagus: 0, puzzleSec: 0, puzzleSessions: 0 };
       practice[k][field] = (practice[k][field] || 0) + amount;
@@ -5732,146 +5494,10 @@
       });
     }
 
-    // STILL POND
-    let pond = { agitation: 1, holding: false, last: null, ripples: [], settled: false };
-    const pondStars = Array.from({ length: 28 }, () => [Math.random() * 280, Math.random() * 90, Math.random() * 1.2 + 0.3]);
-
-    function resetPond() {
-      pond.agitation = 1;
-      pond.settled = false;
-      for(let i = 0; i < 5; i++) pond.ripples.push({ x: 40 + Math.random() * 200, y: 130 + Math.random() * 70, r: 2, a: 0.8 });
-    }
-
-    function setupPond() {
-      const c = document.getElementById('pond-canvas');
-      if(!c) return;
-      const pos = e => {
-        const rect = c.getBoundingClientRect();
-        return { x: (e.clientX - rect.left) * c.width / rect.width, y: (e.clientY - rect.top) * c.height / rect.height };
-      };
-      c.addEventListener('pointerdown', e => {
-        pond.holding = true;
-        pond.last = pos(e);
-        pond.ripples.push({ ...pond.last, r: 2, a: 0.6 });
-        try { c.setPointerCapture(e.pointerId); } catch(err) {}
-      });
-      c.addEventListener('pointermove', e => {
-        if(!pond.holding) return;
-        const p = pos(e);
-        if(Math.hypot(p.x - pond.last.x, p.y - pond.last.y) > 8) {
-          pond.agitation = Math.min(1, pond.agitation + 0.08);
-          pond.settled = false;
-          pond.ripples.push({ ...p, r: 2, a: 0.7 });
-          pond.last = p;
-        }
-      });
-      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => c.addEventListener(ev, () => { pond.holding = false; }));
-    }
-
-    function drawPond(t) {
-      const c = document.getElementById('pond-canvas');
-      if(!onScreen(c)) return;
-      const ctx = c.getContext('2d');
-      const W = c.width, H = c.height, horizon = H * 0.46;
-      const moon = { x: W * 0.68, y: 44, r: 16 };
-
-      if(!pond.settled) {
-        if(pond.holding) pond.agitation = Math.max(0, pond.agitation - 0.0028);
-        else pond.agitation = Math.min(1, pond.agitation + 0.0005);
-        if(pond.agitation <= 0.02) {
-          pond.settled = true;
-          logPractice('tools', 1, 'pond');
-          if(navigator.vibrate) { try { navigator.vibrate([30, 60, 30]); } catch(e) {} }
-        }
-        // Wind ripples while the water is still restless
-        if(Math.random() < pond.agitation * 0.04) {
-          pond.ripples.push({ x: Math.random() * W, y: horizon + 10 + Math.random() * (H - horizon - 20), r: 2, a: 0.5 * pond.agitation });
-        }
-      }
-      const ag = pond.agitation;
-
-      // Sky
-      const sky = ctx.createLinearGradient(0, 0, 0, horizon);
-      sky.addColorStop(0, '#03061a');
-      sky.addColorStop(1, '#0d1a3d');
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, W, horizon);
-      pondStars.forEach(([x, y, r], i) => {
-        ctx.fillStyle = `rgba(255, 255, 255, ${0.4 + 0.4 * Math.sin(t / 900 + i)})`;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      const halo = ctx.createRadialGradient(moon.x, moon.y, moon.r, moon.x, moon.y, moon.r * 3);
-      halo.addColorStop(0, 'rgba(255, 250, 220, 0.25)');
-      halo.addColorStop(1, 'rgba(255, 250, 220, 0)');
-      ctx.fillStyle = halo;
-      ctx.fillRect(0, 0, W, horizon);
-      ctx.fillStyle = '#fff8dc';
-      ctx.beginPath();
-      ctx.arc(moon.x, moon.y, moon.r, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Water
-      const water = ctx.createLinearGradient(0, horizon, 0, H);
-      water.addColorStop(0, '#0a1838');
-      water.addColorStop(1, '#030816');
-      ctx.fillStyle = water;
-      ctx.fillRect(0, horizon, W, H - horizon);
-
-      // Moon reflection, broken into strips that wobble with the agitation
-      const ry = horizon + (horizon - moon.y);
-      for(let y = -moon.r; y < moon.r; y += 2) {
-        const half = Math.sqrt(moon.r * moon.r - y * y);
-        const dx = Math.sin(t / 180 + y * 0.9) * ag * 16;
-        const stretch = 1 + ag * 0.8 * Math.abs(Math.sin(t / 300 + y));
-        ctx.fillStyle = `rgba(255, 248, 220, ${0.85 - ag * 0.55})`;
-        ctx.fillRect(moon.x - half * stretch + dx, ry + y * (1 + ag * 0.6), half * 2 * stretch, 1.6);
-      }
-
-      // Surface shimmer
-      ctx.strokeStyle = `rgba(150, 190, 255, ${0.08 + ag * 0.12})`;
-      ctx.lineWidth = 1;
-      for(let i = 0; i < 10; i++) {
-        const y = horizon + 8 + i * ((H - horizon) / 10);
-        ctx.beginPath();
-        for(let x = 0; x <= W; x += 14) {
-          const yy = y + Math.sin(x / 18 + t / 400 + i) * (0.5 + ag * 3);
-          x === 0 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy);
-        }
-        ctx.stroke();
-      }
-
-      // Ripples
-      pond.ripples.forEach(rp => {
-        ctx.strokeStyle = `rgba(200, 225, 255, ${rp.a})`;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.35, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        rp.r += 0.7;
-        rp.a -= 0.012;
-      });
-      pond.ripples = pond.ripples.filter(rp => rp.a > 0);
-
-      // Stillness bar + hint
-      const still = Math.round((1 - ag) * 100);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-      ctx.fillRect(16, H - 12, W - 32, 4);
-      ctx.fillStyle = 'rgba(255, 248, 220, 0.85)';
-      ctx.fillRect(16, H - 12, (W - 32) * (1 - ag), 4);
-      ctx.textAlign = 'center';
-      ctx.font = '600 12px -apple-system, sans-serif';
-      ctx.fillStyle = 'rgba(230, 240, 255, 0.85)';
-      if(pond.settled) ctx.fillText('Still water reflects clearly.', W / 2, H - 22);
-      else if(!pond.holding) ctx.fillText('Rest a finger on the water…', W / 2, H - 22);
-      document.getElementById('pond-status').innerText = pond.settled ? 'Stillness: 100%' : `Stillness: ${still}%`;
-    }
-
     function calmLoop() {
       requestAnimationFrame(calmLoop); // first, so one failing tool can't stop the others
       const t = performance.now();
-      [() => renderStream(unsentStream, t), () => drawPond(t)]
+      [() => renderStream(unsentStream, t)]
         .forEach(f => { try { f(); } catch(e) { if(!calmLoop.seen) { calmLoop.seen = 1; console.error(e); } } });
     }
 
@@ -6097,7 +5723,7 @@
 
       // A soft aurora on calm nights (not after a hard check-in)
       const calmNight = typeof todaysOni !== 'function' || !HARD_ONI.includes(todaysOni());
-      if(false && d < 0.6 && calmNight && !document.body.classList.contains('crisis')) { // the drawn aurora was removed with the photoreal sky (16 Dec 2026)
+      if(false && d < 0.6 && calmNight) { // the drawn aurora was removed with the photoreal sky (16 Dec 2026)
         const k = (0.6 - d) / 0.6, tt = reduceMotion ? 0 : t;
         for(let r = 0; r < 3; r++) {
           const band = ctx.createLinearGradient(0, H * 0.12, 0, H * 0.42);
@@ -7854,448 +7480,6 @@
       card.style.display = 'block';
     }
 
-    // ---------- CRISIS MODE ----------
-    // Started from the red button on the start screen. Only Regulation (calm tools) and Disruption (the game),
-    // a timer since the tap, a thumbs up/down after each exercise, and a #crisis journal entry when it's over.
-    let crisis = null, crisisTimer = null, crisisRateIdx = null, crisisRateHide = null;
-    try { crisis = JSON.parse(localStorage.getItem('aq_crisis_active') || 'null'); } catch(e) {}
-    let crises = [];
-    try { crises = JSON.parse(localStorage.getItem('aq_crises') || '[]'); } catch(e) {}
-    const saveCrisisState = () => localStorage.setItem('aq_crisis_active', JSON.stringify(crisis));
-    const crisisName = k => k === 'puzzle' ? 'Disrupt' : (TOOL_NAMES[k] || k);
-    const fmtDur = ms => { const m = Math.round(ms / 60000); return m < 1 ? 'under a minute' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
-    const fmtClock = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-    const CRISIS_PHRASES = [
-      'This isn\'t your storm.',
-      'You don\'t have to fix this right now.',
-      `${P.Their} words come from ${P.their} pain, not your worth.`,
-      'Feet on the floor. You\'re here, you\'re okay.',
-      'Slow breath out. Let your shoulders drop.',
-      'You don\'t have to win this. Just stay steady.',
-      'You can stay quiet. Silence is allowed.',
-      'Speak low, move slow.',
-      'This will pass. It always does.',
-      'You can step away. That\'s not giving up.',
-      'Stay soft on the inside, steady on the outside.',
-      'Notice it, don\'t absorb it.',
-      'You are allowed to protect your peace.',
-      'One breath at a time.'
-    ];
-    // Encouragement, mixed in between the grounding lines
-    const CRISIS_ENCOURAGE = [
-      'You are strong.',
-      'You\'ve got through this before. You will again.',
-      'You\'re doing better than you think.',
-      'You\'re handling this.',
-      'You are enough, exactly as you are.',
-      'Pausing like this takes courage.',
-      'You\'re not alone in this.',
-      'You\'re allowed to take care of yourself.',
-      'Look how steady you\'re staying.',
-      'You deserve kindness, including your own.'
-    ];
-    let crisisPhraseAt = 0, crisisPhraseIdx = Math.floor(Math.random() * 14), crisisPhraseN = 0;
-    function showCrisisPhrase() {
-      const el = document.getElementById('crisis-phrase');
-      if(!el) return;
-      // Alternate: grounding, encouragement, grounding, ...
-      const n = crisisPhraseN++;
-      const text = n % 2 === 0
-        ? CRISIS_PHRASES[(crisisPhraseIdx + n / 2) % CRISIS_PHRASES.length]
-        : CRISIS_ENCOURAGE[((crisisPhraseIdx + n) >> 1) % CRISIS_ENCOURAGE.length];
-      el.style.opacity = 0;
-      setTimeout(() => { el.innerText = text; el.style.opacity = 1; }, 300);
-    }
-    // Tap the line for the next one (and restart the 12-second wait)
-    function nextCrisisPhrase() {
-      crisisPhraseAt = Date.now();
-      showCrisisPhrase();
-    }
-    function saveCrisisRecord() {
-      const box = document.getElementById('crisis-record');
-      const text = box.value.trim();
-      if(!text) return;
-      notes.unshift({ id: Date.now(), text, date: new Date().toLocaleString(), tags: ['crisis', 'unsent_defense'] });
-      localStorage.setItem('aq_notes', JSON.stringify(notes));
-      renderNotes();
-      if(crisis) { crisis.records = (crisis.records || 0) + 1; saveCrisisState(); }
-      box.value = '';
-      localStorage.removeItem('aq_crisis_draft');
-      document.getElementById('crisis-record-saved').innerText = `Saved at ${fmtClock(Date.now())}. It's in your journal, tagged #crisis.`;
-    }
-    // ----- Gentle milestones on the timer (5, 10, 20 minutes, and your usual crisis length once known)
-    function crisisMilestone(sec) {
-      if(!crisis) return;
-      const avg = crises.length >= 2 ? Math.round(crises.reduce((a, c) => a + (c.end - c.start), 0) / crises.length / 1000) : 0;
-      const marks = [[300, '5 minutes in. You\'re doing it.'], [600, '10 minutes in. The peak usually passes soon.'], [1200, '20 minutes. Still here, still steady.']];
-      if(avg > 120) marks.push([avg, 'This is about how long they usually last. You\'re nearly through.']);
-      const hit = marks.find(([t]) => sec >= t && sec < t + 2);
-      if(!hit || (crisis.marks || []).includes(hit[0])) return;
-      (crisis.marks = crisis.marks || []).push(hit[0]);
-      saveCrisisState();
-      const el = document.getElementById('crisis-phrase');
-      crisisPhraseAt = Date.now() + 8000; // keep the milestone up a little longer than a phrase
-      el.style.opacity = 0;
-      setTimeout(() => { el.innerText = hit[1]; el.style.opacity = 1; }, 300);
-    }
-
-    // ----- Follow-up: a check-in the morning after a crisis
-    function renderCrisisFollowup() {
-      const el = document.getElementById('crisis-followup');
-      if(!el) return;
-      const last = crises[crises.length - 1], done = localStorage.getItem('aq_crisis_followup_done');
-      const due = last && !crisis && String(last.start) !== done && startOfToday().getTime() > last.start &&
-                  new Date().getHours() >= 6 && Date.now() - last.start < 2 * 86400000;
-      el.style.display = due ? 'flex' : 'none';
-    }
-    function crisisFollowup(better) {
-      const last = crises[crises.length - 1];
-      if(last) localStorage.setItem('aq_crisis_followup_done', String(last.start));
-      renderCrisisFollowup();
-      if(!better) switchTab('calm');
-    }
-
-    function startCrisis() {
-      if(!crisis) { crisis = { start: Date.now(), items: [], disruptSec: 0 }; saveCrisisState(); }
-      enterApp();
-      enterCrisisUI();
-    }
-    // Frost: ice crystals growing in from the screen edges as you cool down
-    let frostAnim = null;
-    function growFrost() {
-      const c = document.getElementById('frost');
-      if(!c) return;
-      const k = devicePixelRatio || 1;
-      const W = c.width = innerWidth * k, H = c.height = innerHeight * k;
-      const g = c.getContext('2d');
-      const band = 64 * k; // how far the frost reaches in from each edge
-      const depth = (x, y) => Math.min(x, y, W - x, H - y);
-      const rand = (a, b) => a + Math.random() * (b - a);
-
-      // 1. Frosted glass: fine ice speckles, dense at the edge and thinning inward
-      const speckles = [];
-      for(let i = 0; i < 2600; i++) {
-        const side = i % 4, d = Math.pow(Math.random(), 2.2) * band, t = Math.random();
-        const x = side === 1 ? W - d : side === 3 ? d : t * W, y = side === 0 ? d : side === 2 ? H - d : t * H;
-        speckles.push([x, y, rand(0.4, 1.4) * k, 0.55 * (1 - d / band)]);
-      }
-      // 2. Ice ferns: a straight stem growing in from the edge, with short side spikes at 60 degrees
-      const ferns = [];
-      for(let i = 0; i < 34; i++) {
-        const side = i % 4, t = rand(0.03, 0.97), tilt = rand(-0.5, 0.5);
-        const [x, y, a] = side === 0 ? [t * W, 0, Math.PI / 2 + tilt] : side === 1 ? [W, t * H, Math.PI + tilt]
-                        : side === 2 ? [t * W, H, -Math.PI / 2 + tilt] : [0, t * H, tilt];
-        ferns.push({ x, y, a, len: rand(26, 56) * k });
-      }
-      // 3. Little six-pointed crystals scattered in the frost
-      const flakes = [];
-      for(let i = 0; i < 26; i++) {
-        const side = i % 4, d = rand(6, band * 0.8), t = Math.random();
-        flakes.push([side === 1 ? W - d : side === 3 ? d : t * W, side === 0 ? d : side === 2 ? H - d : t * H, rand(2.5, 5) * k, rand(0, Math.PI)]);
-      }
-
-      cancelAnimationFrame(frostAnim);
-      const t0 = performance.now();
-      (function step() {
-        const p = reduceMotion ? 1 : Math.min(1, (performance.now() - t0) / 1800);
-        const ease = 1 - Math.pow(1 - p, 3);
-        g.clearRect(0, 0, W, H);
-        // Soft white rime hugging the edges
-        [[0, 0, W, band, 0, 0, 0, band], [0, H - band, W, band, 0, H, 0, H - band], [0, 0, band, H, 0, 0, band, 0], [W - band, 0, band, H, W, 0, W - band, 0]]
-          .forEach(([x, y, w, h, x1, y1, x2, y2]) => {
-            const gr = g.createLinearGradient(x1, y1, x2, y2);
-            gr.addColorStop(0, `rgba(236, 248, 255, ${0.42 * ease})`); gr.addColorStop(0.5, `rgba(220, 240, 255, ${0.12 * ease})`); gr.addColorStop(1, 'rgba(220, 240, 255, 0)');
-            g.fillStyle = gr; g.fillRect(x, y, w, h);
-          });
-        // Speckles appear from the edge inward
-        speckles.forEach(([x, y, r, a]) => {
-          if(depth(x, y) > band * ease) return;
-          g.fillStyle = `rgba(245, 252, 255, ${a})`;
-          g.fillRect(x, y, r, r);
-        });
-        // Ferns: stem grows, side spikes follow
-        g.lineCap = 'round';
-        ferns.forEach(f => {
-          const L = f.len * ease, cx = Math.cos(f.a), sy = Math.sin(f.a);
-          g.strokeStyle = 'rgba(240, 250, 255, 0.55)';
-          g.lineWidth = 1.1 * k;
-          g.beginPath(); g.moveTo(f.x, f.y); g.lineTo(f.x + cx * L, f.y + sy * L); g.stroke();
-          g.lineWidth = 0.8 * k;
-          g.strokeStyle = 'rgba(240, 250, 255, 0.42)';
-          for(let d = 6 * k; d < L; d += 5 * k) {
-            const px = f.x + cx * d, py = f.y + sy * d, sl = (1 - d / f.len) * 9 * k + 2 * k;
-            [-1, 1].forEach(sgn => {
-              const a2 = f.a + sgn * Math.PI / 3;
-              g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a2) * sl, py + Math.sin(a2) * sl); g.stroke();
-            });
-          }
-        });
-        // Crystals
-        g.strokeStyle = `rgba(245, 252, 255, ${0.6 * ease})`;
-        g.lineWidth = 0.8 * k;
-        flakes.forEach(([x, y, r, rot]) => {
-          for(let i = 0; i < 3; i++) {
-            const a = rot + i * Math.PI / 3;
-            g.beginPath(); g.moveTo(x - Math.cos(a) * r, y - Math.sin(a) * r); g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); g.stroke();
-          }
-        });
-        if(p < 1) frostAnim = requestAnimationFrame(step);
-      })();
-    }
-    function clearFrost() {
-      cancelAnimationFrame(frostAnim);
-      const c = document.getElementById('frost');
-      if(c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
-    }
-    // Spirit peeks in from the left edge and breathes with you: a slow breath in, then a long sigh
-    let crisisSpiritFrame = null;
-    function crisisSpiritLoop() {
-      const c = document.getElementById('crisis-spirit');
-      if(!c || !document.body.classList.contains('crisis')) { crisisSpiritFrame = null; return; }
-      const g = c.getContext('2d');
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      g.clearRect(0, 0, c.width, c.height);
-      const t = reduceMotion ? 0 : performance.now(), ph = (t % 6500) / 6500;
-      // 0-45% breathe in, 45-58% hold, 58-100% sigh out
-      const inhale = ph < 0.45 ? ph / 0.45 : ph < 0.58 ? 1 : 1 - (ph - 0.58) / 0.42;
-      const S = 1.6, right = c.classList.contains('right');
-      g.save();
-      if(right) { g.translate(c.width, 0); g.scale(-1, 1); } // peeking in from the right edge
-      g.translate(32, c.height);
-      g.rotate(0.2 - inhale * 0.04);
-      g.scale(S * (1 + 0.02 * inhale), S * (1 + 0.045 * inhale));
-      g.translate(-80, -141);
-      drawHamsterFront(g, 0, 0, S);
-      // The sigh: a misty puff drifting away from his mouth
-      if(ph > 0.6 && ph < 0.98) {
-        const k = (ph - 0.6) / 0.38;
-        g.fillStyle = `rgba(230, 246, 255, ${0.55 * (1 - k)})`;
-        [[0, 0, 5], [7, -3, 4], [13, 1, 3.4]].forEach(([dx, dy, r]) => {
-          g.beginPath(); g.ellipse(96 + k * 34 + dx, 58 - k * 10 + dy, r * (1 + k), r * 0.75 * (1 + k), 0, 0, Math.PI * 2); g.fill();
-        });
-      }
-      g.restore();
-      if(!reduceMotion) crisisSpiritFrame = requestAnimationFrame(crisisSpiritLoop);
-    }
-    // Tap him: he ducks away, then peeks back in from the other side a couple of seconds later
-    let crisisSpiritBusy = false;
-    function crisisSpiritTap() {
-      const c = document.getElementById('crisis-spirit');
-      if(!c || crisisSpiritBusy) return;
-      crisisSpiritBusy = true;
-      nextCrisisPhrase();
-      c.classList.add('away');
-      setTimeout(() => {
-        // Jump to the other side while hidden (no slide across the screen), at a new height
-        c.style.transition = 'none';
-        c.classList.toggle('right');
-        c.style.bottom = `calc(${Math.round(70 + Math.random() * innerHeight * 0.45)}px + env(safe-area-inset-bottom))`;
-        void c.offsetWidth;
-        c.style.transition = '';
-        // ...then slide in from off the edge
-        setTimeout(() => { c.classList.remove('away'); crisisSpiritBusy = false; }, 1600);
-      }, 1400);
-    }
-    let crisisIceTimer = null;
-    function enterCrisisUI() {
-      document.body.classList.add('crisis', 'crisis-red');
-      document.body.classList.remove('crisis-ice');
-      applyColor('#ef4444');
-      // Two seconds of red, then it all cools into ice
-      clearTimeout(crisisIceTimer);
-      crisisIceTimer = setTimeout(() => {
-        document.body.classList.remove('crisis-red');
-        document.body.classList.add('crisis-ice');
-        applyColor('#7dd3fc');
-        growFrost();
-        if(!crisisSpiritFrame) crisisSpiritLoop();
-      }, 2000);
-      document.getElementById('crisis-bar').style.display = 'block';
-      crisisTab('calm');
-      const tick = () => {
-        if(!crisis) return;
-        const sec = Math.floor((Date.now() - crisis.start) / 1000);
-        document.getElementById('crisis-timer').innerText = sec >= 3600
-          ? `${Math.floor(sec / 3600)}:${String(Math.floor(sec % 3600 / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`
-          : `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-      };
-      tick();
-      showCrisisPhrase();
-      crisisPhraseAt = Date.now();
-      const box = document.getElementById('crisis-record');
-      if(box && !box.value) box.value = localStorage.getItem('aq_crisis_draft') || '';
-      clearInterval(crisisTimer);
-      crisisTimer = setInterval(() => {
-        tick();
-        if(Date.now() - crisisPhraseAt > 12000) { crisisPhraseAt = Date.now(); showCrisisPhrase(); }
-        if(crisis) crisisMilestone(Math.floor((Date.now() - crisis.start) / 1000));
-      }, 1000);
-    }
-    function crisisTab(name) {
-      // Leaving the game: ask whether it helped (once it has been played for a minute)
-      const was = document.querySelector('.crisis-tabs button.on');
-      if(was && was.dataset.ct === 'puzzle' && name !== 'puzzle') askCrisisRating(crisis && crisis.items.findIndex(i => i.k === 'puzzle' && i.rating === null));
-      document.querySelectorAll('.crisis-tabs button').forEach(b => b.classList.toggle('on', b.dataset.ct === name));
-      switchTab(name);
-      window.scrollTo(0, 0);
-    }
-    // Called from logPractice: a finished exercise becomes something to rate
-    function crisisTrack(field, amount, kind) {
-      if(!crisis) return;
-      if(field === 'puzzleSec') {
-        crisis.disruptSec = (crisis.disruptSec || 0) + amount;
-        if(crisis.disruptSec >= 60 && !crisis.items.some(i => i.k === 'puzzle')) { crisis.items.push({ k: 'puzzle', ts: Date.now(), rating: null }); saveCrisisState(); }
-        return;
-      }
-      const k = field === 'vagus' ? 'vagus' : field === 'tools' ? kind : null;
-      if(!k) return;
-      crisis.items.push({ k, ts: Date.now(), rating: null });
-      saveCrisisState();
-      askCrisisRating(crisis.items.length - 1);
-    }
-    function askCrisisRating(idx) {
-      if(!crisis || idx === null || idx < 0 || !crisis.items[idx]) return;
-      crisisRateIdx = idx;
-      document.getElementById('crisis-rate-name').innerText = crisisName(crisis.items[idx].k);
-      document.getElementById('crisis-rate').style.display = 'flex';
-      clearTimeout(crisisRateHide);
-      crisisRateHide = setTimeout(() => { document.getElementById('crisis-rate').style.display = 'none'; }, 25000); // unanswered ones are asked again at the end
-    }
-    function rateCrisisItem(helped) {
-      if(crisis && crisis.items[crisisRateIdx]) { crisis.items[crisisRateIdx].rating = helped; saveCrisisState(); }
-      document.getElementById('crisis-rate').style.display = 'none';
-    }
-
-    // Crisis finished: review the ratings, then save
-    function finishCrisis() {
-      if(!crisis) return;
-      document.getElementById('crisis-rate').style.display = 'none';
-      crisis.end = Date.now();
-      document.getElementById('crisis-sum-time').innerText = `Started ${fmtClock(crisis.start)} · lasted ${fmtDur(crisis.end - crisis.start)}`;
-      renderCrisisSummary();
-      document.getElementById('crisis-modal').style.display = 'block';
-    }
-    function renderCrisisSummary() {
-      document.getElementById('crisis-sum-list').innerHTML = crisis.items.length
-        ? '<div class="today-q">What helped?</div>' + crisis.items.map((it, i) =>
-          `<div class="crisis-sum-row"><span>${crisisName(it.k)} <small class="today-sub">${fmtClock(it.ts)}</small></span>` +
-          `<button class="${it.rating === true ? 'on' : ''}" onclick="setCrisisRating(${i}, true)">Helped</button>` +
-          `<button class="${it.rating === false ? 'on' : ''}" onclick="setCrisisRating(${i}, false)">Didn't</button></div>`).join('')
-        : '<div class="today-sub">No exercises were finished this time. That\'s okay.</div>';
-    }
-    function setCrisisRating(i, helped) {
-      crisis.items[i].rating = crisis.items[i].rating === helped ? null : helped;
-      saveCrisisState();
-      renderCrisisSummary();
-    }
-    function closeCrisisSummary() {
-      if(crisis) delete crisis.end;
-      document.getElementById('crisis-modal').style.display = 'none';
-    }
-    function saveCrisis() {
-      if(!crisis) return;
-      const end = crisis.end || Date.now();
-      const record = { start: crisis.start, end, items: crisis.items, records: crisis.records || 0 };
-      crises.push(record);
-      localStorage.setItem('aq_crises', JSON.stringify(crises));
-      // Also as a journal entry, tagged #crisis, so it shows in the journal, calendar patterns and backups
-      const names = r => [...new Set(crisis.items.filter(i => i.rating === r).map(i => crisisName(i.k)))].join(', ');
-      const helped = names(true), didnt = names(false);
-      const text = `Crisis at ${fmtClock(crisis.start)}, lasted ${fmtDur(end - crisis.start)}.` +
-        (helped ? ` Helped: ${helped}.` : '') + (didnt ? ` Didn't help: ${didnt}.` : '') +
-        (crisis.records ? ` ${crisis.records} record${crisis.records === 1 ? '' : 's'} written.` : '');
-      notes.unshift({ id: crisis.start, text, date: new Date(crisis.start).toLocaleString(), tags: ['crisis'] });
-      localStorage.setItem('aq_notes', JSON.stringify(notes));
-      renderNotes();
-      crisis = null;
-      localStorage.removeItem('aq_crisis_active');
-      document.getElementById('crisis-modal').style.display = 'none';
-      if(!puzzleWindow || puzzleWindow.until < Date.now()) { setPuzzleWindow(); puzzleWindow.crisis = record.start; localStorage.setItem('aq_puzzle_window', JSON.stringify(puzzleWindow)); } // Disrupt works best within 6 hours
-      // The frost melts and Spirit gives a little hop before the normal app comes back
-      document.body.classList.add('crisis-thaw');
-      const phrase = document.getElementById('crisis-phrase');
-      if(phrase) phrase.innerText = 'You got through it.';
-      setTimeout(() => { document.body.classList.remove('crisis-thaw'); exitCrisisUI(); }, reduceMotion ? 0 : 1800);
-    }
-    function exitCrisisUI() {
-      clearInterval(crisisTimer);
-      clearTimeout(crisisIceTimer);
-      document.body.classList.remove('crisis', 'crisis-red', 'crisis-ice');
-      clearFrost();
-      applyAdaptiveTheme();
-      document.getElementById('crisis-bar').style.display = 'none';
-      switchTab('today');
-      updateCountMeters();
-    }
-    // If the app was closed mid-crisis, carry on where it left off
-    function resumeCrisisIfActive() {
-      if(!crisis) return;
-      document.getElementById('oni-screen').style.display = 'none';
-      enterCrisisUI();
-    }
-
-    // Settings: delete a crisis started by accident (its record and its #crisis journal entry). Tap twice to confirm.
-    let crisisDelArmed = null;
-    function renderCrisisSettings() {
-      const el = document.getElementById('crisis-settings');
-      if(!el) return;
-      const list = crises.slice().reverse().slice(0, 15);
-      el.innerHTML = list.length ? list.map(c => `<div class="usage-row" style="align-items:center;">
-          <span>${new Date(c.start).toLocaleDateString([], { month: 'short', day: 'numeric' })}, ${fmtClock(c.start)} <span class="insight-note">· ${fmtDur(c.end - c.start)}</span></span>
-          <button class="icon-btn" type="button" style="padding:4px 10px; font-size:0.75rem;${crisisDelArmed === c.start ? ' color:#ef4444; border-color:#ef4444;' : ''}"
-            onclick="deleteCrisis(${c.start})">${crisisDelArmed === c.start ? 'Tap to delete' : 'Delete'}</button></div>`).join('')
-        : '<div class="insight-note">No crises saved.</div>';
-    }
-    function deleteCrisis(start) {
-      if(crisisDelArmed !== start) {
-        crisisDelArmed = start;
-        renderCrisisSettings();
-        clearTimeout(deleteCrisis.t);
-        deleteCrisis.t = setTimeout(() => { crisisDelArmed = null; renderCrisisSettings(); }, 4000);
-        return;
-      }
-      crisisDelArmed = null;
-      // The Disrupt window this crisis opened goes too (older windows have no tag: match by when it opened)
-      const gone = crises.find(c => c.start === start);
-      if(puzzleWindow && gone && (puzzleWindow.crisis === start || (!puzzleWindow.crisis && Math.abs(puzzleWindow.until - 6 * 3600 * 1000 - gone.end) < 15 * 60000))) {
-        puzzleWindow = null;
-        localStorage.removeItem('aq_puzzle_window');
-        updatePuzzleWindowBanner();
-      }
-      crises = crises.filter(c => c.start !== start);
-      localStorage.setItem('aq_crises', JSON.stringify(crises));
-      notes = notes.filter(n => !(n.id === start && (n.tags || []).includes('crisis')));
-      localStorage.setItem('aq_notes', JSON.stringify(notes));
-      renderNotes();
-      renderCrisisSettings();
-      renderCrisisFollowup();
-      updateCountMeters();
-    }
-
-    // Insights: what has helped across crises
-    function buildCrisisHtml() {
-      if(!crises.length) return '';
-      const durs = crises.map(c => c.end - c.start);
-      const avg = durs.reduce((a, b) => a + b, 0) / durs.length;
-      const stats = {};
-      crises.forEach(c => c.items.forEach(it => {
-        const st = stats[it.k] = stats[it.k] || { up: 0, down: 0, used: 0 };
-        st.used++;
-        if(it.rating === true) st.up++;
-        if(it.rating === false) st.down++;
-      }));
-      const rows = Object.entries(stats).sort((a, b) => (b[1].up - b[1].down) - (a[1].up - a[1].down) || b[1].used - a[1].used).map(([k, st]) => {
-        const rated = st.up + st.down;
-        return `<div class="cyc-row ${st.up > st.down ? '' : ''}"><span class="cyc-name">${crisisName(k)}</span>` +
-          `<span class="cyc-bar"><i style="width:${rated ? Math.round(st.up / rated * 100) : 0}%; background:var(--color-green)"></i></span>` +
-          `<span class="cyc-val">${st.up} helped · ${st.down} didn't</span></div>`;
-      }).join('');
-      const last = crises[crises.length - 1];
-      return `<div class="pat-title">What helps in a crisis</div>` +
-        `<div class="cyc-now">${crises.length} crisis${crises.length === 1 ? '' : 'es'} logged, usually over in <b>${fmtDur(avg)}</b>. Last one: ${new Date(last.start).toLocaleDateString()} at ${fmtClock(last.start)}, ${fmtDur(last.end - last.start)}.</div>` +
-        (rows || '<div class="insight-note">Finish an exercise during a crisis and rate it to see what works.</div>');
-    }
 
     // ---------- TODAY ----------
     // Sleep: one tap each morning (you can change it during the day)
@@ -8429,11 +7613,11 @@
       savePastPeriods();
       return true;
     }
-    // ----- Daily check on how it went with her. One entry a day; once saved it can't be changed.
-    const HQ_SCALES = [['between', 'Between you two today', 'Warm', 'Hostile'], ['irrit', `${P.Their} irritability or anger`, 'None', 'Severe'],
-                       ['low', `${P.Their} low mood or tearfulness`, 'None', 'Severe'], ['tense', `${P.Their} anxiety or tension`, 'None', 'Severe'],
-                       ['mine', 'Your own stress', 'Low', 'Very high']];
-    const HQ_YN = [['good', 'A good moment together?', ['Yes', 'A little', 'No']], ['safe', 'Did you feel safe today?', ['Yes', 'Mostly', 'No']]];
+    // ----- Tonight's questions: your stress, feeling safe, the partner's behavior and a good moment (28 Dec 2026). One entry a day; once saved it can't be changed.
+    // Entries before that also have between, irrit, low and tense; the charts still read those.
+    const HQ_SCALES = [['mine', 'What was my stress level?', 'Low', 'Very high']];
+    const HQ_YN = [['safe', 'Did I feel safe today?', ['Yes', 'Mostly', 'No']],
+                   ['beh', `How was ${P.their} behavior?`, ['Good', 'Neutral', 'Hostile']], ['good', 'A good moment together?', ['Yes', 'A little', 'No']]];
     let herDaily = {};
     try { herDaily = JSON.parse(localStorage.getItem('aq_her_daily') || '{}'); } catch(e) {}
     let hqDraft = {};
@@ -8486,8 +7670,11 @@
           `</div><div class="hq-ends"><span>${lo}</span><span>${hi}</span></div></div>`).join('') +
         HQ_YN.map(([k, q, opts]) => `<div class="hq-q"><div>${q}</div><div class="hq-yn">` +
           opts.map((o, i) => `<button type="button" class="${hqDraft[k] === i ? 'sel' : ''}" onclick="hqPick('${k}', ${i})">${o}</button>`).join('') + `</div>` +
+          (k === 'beh' && hqDraft.beh === 2 // Hostile: tick "Trigger?" to type what it was (optional)
+            ? `<label class="hq-trig"><input type="checkbox" id="hq-trig" ${hqDraft.trig ? 'checked' : ''} onchange="hqTrig(this.checked)">Trigger?</label>` +
+              (hqDraft.trig ? `<input type="text" class="hq-text" id="hq-trigger" maxlength="120" placeholder="What was it?" value="${escapeHtml(hqDraft.trigger || '')}" oninput="hqDraft.trigger = this.value">` : '') : '') +
           (k === 'good' && (hqDraft.good === 0 || hqDraft.good === 1)
-            ? `<input type="text" id="hq-memory" maxlength="120" placeholder="Remember it in a few words (optional)" value="${escapeHtml(hqDraft.memory || '')}" oninput="hqDraft.memory = this.value" style="width:100%; margin-top:8px;">` : '') +
+            ? `<input type="text" class="hq-text" id="hq-memory" maxlength="120" placeholder="Remember it in a few words (optional)" value="${escapeHtml(hqDraft.memory || '')}" oninput="hqDraft.memory = this.value">` : '') +
           `</div>`).join('') +
         `<button class="btn-action" id="hq-save" onclick="hqSave()" ${HQ_SCALES.concat(HQ_YN).every(([k]) => hqDraft[k] !== undefined) ? '' : 'disabled'}>Save for ${forLastNight ? 'last night' : 'today'}</button>` +
         `<div class="today-sub" style="text-align:center; margin-top:6px;">Once a day. It can't be changed after saving.</div>`;
@@ -8499,13 +7686,16 @@
     }
     setInterval(hqAutoShow, 60000);
     function hqPick(k, v) { hqDraft[k] = v; renderHerQuiz(); }
+    function hqTrig(on) { hqDraft.trig = on; renderHerQuiz(); const t = document.getElementById('hq-trigger'); if(t) t.focus(); }
     function hqSave() {
       const key = hqDay();
       if(!key || herDaily[key] || !HQ_SCALES.concat(HQ_YN).every(([k]) => hqDraft[k] !== undefined)) return;
       const memory = (hqDraft.memory || '').trim();
-      herDaily[key] = { ...hqDraft, memory: memory || undefined, ts: Date.now() };
+      const trig = hqDraft.beh === 2 && !!hqDraft.trig, trigger = trig ? (hqDraft.trigger || '').trim() : ''; // only kept with Hostile
+      herDaily[key] = { ...hqDraft, memory: memory || undefined, trig: trig || undefined, trigger: trigger || undefined, ts: Date.now() };
       localStorage.setItem('aq_her_daily', JSON.stringify(herDaily));
       renderMonthLookBack();
+      renderTriggers();
       if(memory && hqDraft.good < 2) { goodMemories.push({ day: key, text: memory, ts: Date.now() }); localStorage.setItem('aq_memories', JSON.stringify(goodMemories)); }
       hqDraft = {};
       renderHerQuiz();
@@ -8555,10 +7745,10 @@
     function renderHerPattern() {
       const el = document.getElementById('her-pattern');
       if(!el) return;
-      const cyc = cycleInfo(), entries = Object.entries(herDaily);
+      const cyc = cycleInfo(), entries = Object.entries(herDaily).filter(([, e]) => typeof e.irrit === 'number'); // no longer asked since 28 Dec 2026
       if(!cyc.starts.length) { el.innerHTML = '<div class="today-sub">Add cycle dates on Today or in Settings to see this.</div>'; return; }
       if(entries.length < 10) {
-        el.innerHTML = `<div class="today-sub">Fill in tonight's questions (5 quick taps on the greeting on Today). The pattern appears after about 10 days; it gets clearer with each cycle. ${entries.length ? `${entries.length} so far.` : ''}</div>`;
+        el.innerHTML = `<div class="today-sub">This uses questions that are no longer asked, and there weren't enough answers to draw it.</div>`;
         return;
       }
       const L = Math.round(cyc.avg), keys = ['irrit', 'low', 'tense', 'between'];
@@ -8698,7 +7888,7 @@
       });
     }
     function decorateCardHeads() {
-      document.querySelectorAll('#tab-today > .card > h2, #tab-journey .card > h2, #tab-spirit > .card > h2, #tab-insights > .card > h2, #tab-record .card > h2').forEach(h => {
+      document.querySelectorAll('#tab-today > .card > h2, #tab-journey .card > h2, #tab-spirit > .card > h2, #tab-insights > .card > h2').forEach(h => {
         if(h.querySelector('.card-ic')) return;
         const text = h.textContent.trim().toLowerCase(), m = CARD_PX.find(([re]) => re.test(text));
         if(!m) return;
@@ -9089,61 +8279,6 @@
     }
     setTimeout(heartBeat, 1500);
 
-    // ---------- TRENDS TICKER (16 Dec 2026): your numbers rolling along the bottom of every tab like a stock-market ticker ----------
-    function renderTicker() {
-      let el = document.getElementById('trend-ticker');
-      if(!el) {
-        el = document.createElement('div'); el.id = 'trend-ticker'; el.setAttribute('role', 'marquee'); el.setAttribute('aria-label', 'Your trends');
-        el.innerHTML = '<div class="tt-view"><div class="tt-roll"></div></div>';
-        el.addEventListener('click', () => switchTab('insights')); // tap: open Insights
-        document.body.appendChild(el);
-      }
-      // Three numbers, worked out the same way Insights does (glanceFindings): good days in a row, this month against last, days since the last hard day
-      const today = startOfToday(), st = d => (typeof calData !== 'undefined' && calData[dayKey(d)]) || '';
-      const isHard = v => v === 'status-red' || v === 'status-black';
-      const rows = [];
-      // Good days in a row (today counts once it's marked), with the best run
-      let run = 0;
-      for(let i = st(today) ? 0 : 1; i < 400 && st(addDays(today, -i)) === 'status-green'; i++) run++;
-      let best = 0, r2 = 0;
-      Object.keys(calData).map(parseDay).sort((a, b) => a - b).forEach((d, i, arr) => {
-        const consecutive = i && Math.round((d - arr[i - 1]) / DAY) === 1;
-        if(calData[dayKey(d)] === 'status-green') { r2 = consecutive && r2 ? r2 + 1 : 1; best = Math.max(best, r2); } else r2 = 0;
-      });
-      rows.push({ sym: 'GOOD DAYS IN A ROW', val: String(run), arrow: run && run >= best ? '▲ BEST' : `BEST ${best}`, good: run && run >= best ? true : null });
-      // This month (last 30 days) against the 30 before
-      const count = (from, to) => { const r = { good: 0, hard: 0, marked: 0 }; for(let i = from; i < to; i++) { const v = st(addDays(today, -i)); if(!v) continue; r.marked++; if(v === 'status-green') r.good++; if(isHard(v)) r.hard++; } return r; };
-      const cur = count(0, 30), prev = count(30, 60);
-      if(cur.marked >= 5 && prev.marked >= 5) {
-        const diff = (cur.good - cur.hard) - (prev.good - prev.hard);
-        const word = diff >= 2 ? 'BETTER' : diff <= -2 ? 'HARDER' : 'SAME';
-        rows.push({ sym: 'VS LAST MONTH', val: word, arrow: `${diff > 0 ? '▲' : diff < 0 ? '▼' : '■'} ${cur.good} good · ${cur.hard} hard`, good: diff >= 2 ? true : diff <= -2 ? false : null });
-      } else rows.push({ sym: 'VS LAST MONTH', val: '—', arrow: 'needs a few more check-ins', good: null });
-      // Days since the last hard day
-      const lastHard = Array.from({ length: 365 }, (_, i) => addDays(today, -i)).findIndex(d => isHard(st(d)));
-      rows.push({ sym: 'SINCE THE LAST HARD DAY', val: lastHard < 0 ? (Object.keys(calData).length ? '365+ days' : '—') : `${lastHard} ${lastHard === 1 ? 'day' : 'days'}`, arrow: lastHard >= 7 || (lastHard < 0 && Object.keys(calData).length) ? '▲' : '', good: lastHard >= 7 || (lastHard < 0 && Object.keys(calData).length) ? true : null });
-      // Only after a good day (today once marked, otherwise yesterday), and only the good news
-      const lastDay = st(today) || st(addDays(today, -1));
-      const goodNews = rows.filter(r => r.sym === 'GOOD DAYS IN A ROW' ? run >= 1 : r.sym === 'VS LAST MONTH' ? r.val === 'BETTER' : r.sym === 'SINCE THE LAST HARD DAY' ? lastHard !== 0 && r.val !== '—' : r.good === true);
-      goodNews.forEach(r => { r.good = true; if(r.sym === 'GOOD DAYS IN A ROW') r.arrow = run >= best ? '▲ BEST' : '▲'; if(r.sym === 'SINCE THE LAST HARD DAY') r.arrow = '▲'; });
-      const showIt = lastDay === 'status-green' && goodNews.length > 0;
-      el.style.display = showIt ? '' : 'none';
-      document.body.classList.toggle('ticker-on', showIt);
-      if(!showIt) return;
-      rows.length = 0; rows.push(...goodNews);
-      const one = rows.map(r => {
-        const col = r.good == null ? '#8ab8e6' : r.good ? '#4ee08f' : '#ff5c6c';
-        return `<span class="tt-item" style="--tt-c:${col}"><span class="tt-sym">${r.sym}</span><span class="tt-val">${r.val}</span>${r.arrow ? `<span class="tt-ch">${r.arrow}</span>` : ''}</span>`;
-      }).join('');
-      const roll = el.querySelector('.tt-roll');
-      if(roll.innerHTML === one + one) return; // unchanged: don't restart the scroll
-      roll.innerHTML = one + one; // twice, so the loop is seamless
-      const chars = roll.textContent.length / 2;
-      roll.style.setProperty('--tt-dur', Math.max(18, Math.round(chars / 6)) + 's'); // about 6 letters a second, easy to read
-    }
-    window.addEventListener('load', () => { try { renderTicker(); } catch(e) { console.error(e); } }); // after start-up, so every number is ready
-    setInterval(() => { if(!document.hidden) renderTicker(); }, 15000); // picks up a day you've just coloured
-    document.addEventListener('visibilitychange', () => { if(!document.hidden) renderTicker(); });
 
     // ---------- ANXIETY LOG (16 Dec 2026): aq_anxiety = { 'Y-M-D': [timestamps] }, one tap each time it hits ----------
     let anxietyLog = {};
@@ -9159,7 +8294,6 @@
       renderAnxCount();
       try { renderYou(); } catch(e) {}
       showToast(`Anxiety logged · ${n} today`);
-      if(typeof renderTicker === 'function') renderTicker();
     }
     window.addEventListener('load', () => { try { renderAnxCount(); } catch(e) {} });
 
@@ -9475,88 +8609,7 @@
       feelDraft = { areas: [], words: [] }; feelOpen = false; feelWordsOpen = false;
       renderFeel(); showToast('Saved');
     }
-    // ---------- MORNINGS: one tap when your partner wakes up, then a calm guide to glance at while you cook ----------
-    const MORNING_CUES = [
-      'Feet on the floor. Feel your weight in them.',
-      'Breathe in while the kettle fills. Breathe out longer.',
-      'Drop your shoulders. Unclench your jaw.',
-      'One thing at a time. Just this pan, just this cup.',
-      'A long breath out every time you stir.',
-      'Let the first song play all the way through.',
-      'Slow hands. Nothing here needs rushing.',
-      'Notice one smell, one sound, one warm thing.',
-      `${P.Their} mood is ${P.theirs}. Your calm is yours.`,
-      'You have done this before. You know the steps.',
-      'If it turns, one calm line. Then back to the cooking.',
-      'Breathe in for four. Out for six. Again.'
-    ];
-    const MORNING_LINES = ["I'm making breakfast. Let's talk after.", "I hear you. Food's nearly ready.", "I'm not going to argue this morning.",
-      "Okay. I'll finish this first.", "Let's start again after coffee.", "I want this morning to be nice for both of us.", "I'll listen once we've eaten."];
-    let mornings = {};
-    try { mornings = JSON.parse(localStorage.getItem('aq_mornings') || '{}') || {}; } catch(e) { mornings = {}; }
-    const saveMornings = () => localStorage.setItem('aq_mornings', JSON.stringify(mornings));
-    const isMorning = () => { const h = new Date().getHours(); return h >= 5 && h < 13; };
-    let morningCue = 0, morningTimer = null, morningWake = null;
-    function morningKeepAwake(on) { // keep the screen on while the guide is open
-      try {
-        if(on && 'wakeLock' in navigator && !morningWake) navigator.wakeLock.request('screen').then(w => { morningWake = w; w.addEventListener('release', () => { morningWake = null; }); }).catch(() => {});
-        if(!on && morningWake) { morningWake.release(); morningWake = null; }
-      } catch(e) {}
-    }
-    function renderMorning() {
-      const card = document.getElementById('today-morning'), el = document.getElementById('today-morning-body'); if(!card || !el) return;
-      const k = dayKey(new Date()), m = mornings[k] || {}, active = m.up && !m.end && Date.now() - m.up < 2 * 3600000;
-      card.style.display = active || (m.end && Date.now() - m.end < 3 * 3600000) ? '' : 'none'; // the sun button in the header starts it
-      updateSunButton();
-      clearInterval(morningTimer); morningTimer = null;
-      if(card.style.display === 'none') { morningKeepAwake(false); return; }
-      if(m.end) { // finished: how did it go?
-        morningKeepAwake(false);
-        if(m.how == null) {
-          el.innerHTML = `<div class="ev-q" style="margin-top:0;">How was the morning?</div><div class="ev-chips">${[[0, 'Easy'], [1, 'Tense'], [2, 'Hard']].map(([v, l]) => `<button type="button" onclick="morningHow(${v})">${l}</button>`).join('')}</div>
-            <div class="today-sub" style="margin-top:8px;">Optional. <button class="link-btn" onclick="morningHow(null)">Skip</button></div>`;
-        } else el.innerHTML = `<div class="today-sub">${m.how === 0 ? 'An easy morning.' : m.how === 1 ? 'A tense morning.' : m.how === 2 ? 'A hard morning.' : 'Morning done.'} Well done for getting through it.</div>`;
-        return;
-      }
-      if(!active) {
-        el.innerHTML = `<div class="today-sub" style="margin-bottom:10px;">Tap when ${P.they} ${P.is === 'are' ? 'wake' : 'wakes'} up. You get a calm guide to glance at while you make the inka and cook.</div>
-          <button class="btn-action" type="button" style="margin-top:0;" onclick="morningUp()">${P.Theyre} up</button>`;
-        return;
-      }
-      const line = MORNING_LINES[jadeDayNum() % MORNING_LINES.length];
-      el.innerHTML = `<div class="mg-breath" aria-hidden="true">breathe</div>
-        <div class="mg-cue" id="mg-cue" onclick="morningNextCue()">${escapeHtml(MORNING_CUES[morningCue % MORNING_CUES.length])}</div>
-        <div class="mg-step">Changes every 30 seconds · tap for the next one</div>
-        <div class="mg-line"><small>Your line, if it turns</small>"${escapeHtml(line)}"</div>
-        <button class="btn-action btn-secondary" type="button" onclick="morningDone()">Morning's done</button>`;
-      morningKeepAwake(true);
-      morningTimer = setInterval(() => { if(!document.hidden) morningNextCue(); }, 30000);
-    }
-    // The sun button shows from 5 am to 2 pm (and while the guide is open), then hides
-    function updateSunButton() {
-      const b = document.querySelector('.header-sun'); if(!b) return;
-      const m = mornings[dayKey(new Date())] || {}, active = !!(m.up && !m.end && Date.now() - m.up < 2 * 3600000), h = new Date().getHours();
-      b.classList.toggle('on', active);
-      b.style.display = active || (h >= 5 && h < 14) ? '' : 'none';
-    }
-    setInterval(updateSunButton, 60000);
-    function morningNextCue() { morningCue++; const c = document.getElementById('mg-cue'); if(c) c.textContent = MORNING_CUES[morningCue % MORNING_CUES.length]; }
-    function morningUpFromHeader() {
-      switchTab('today');
-      const m = mornings[dayKey(new Date())] || {};
-      if(!(m.up && !m.end && Date.now() - m.up < 2 * 3600000)) morningUp(); else renderMorning();
-      setTimeout(() => { const c = document.getElementById('today-morning'); if(c) c.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }, 80);
-    }
-    function morningUp() { const k = dayKey(new Date()); mornings[k] = { up: Date.now() }; saveMornings(); morningCue = 0; renderMorning(); }
-    function morningDone() { const m = mornings[dayKey(new Date())]; if(m) { m.end = Date.now(); saveMornings(); } renderMorning(); }
-    function morningHow(v) {
-      const m = mornings[dayKey(new Date())]; if(!m) return;
-      if(v == null) m.how = -1; else m.how = v; // -1: skipped
-      saveMornings(); renderMorning();
-    }
-    document.addEventListener('visibilitychange', () => { if(!document.hidden && document.body.dataset.tab === 'today') renderMorning(); });
-
-    function renderAboutYou() { try { renderTodayThink(); } catch(e) { console.warn(e); } renderYou(); renderGoals(); renderMorning(); renderFeel(); }
+    function renderAboutYou() { try { renderTodayThink(); } catch(e) { console.warn(e); } renderYou(); renderGoals(); renderFeel(); }
     setInterval(() => { if(document.body.dataset.tab === 'today' && document.getElementById('today-evening').style.display !== (isEvening() ? '' : 'none')) renderEvening(); }, 60000);
 
     function renderToday() {
@@ -9645,21 +8698,14 @@
         picks.forEach(m => { tally[m.mood] = (tally[m.mood] || 0) + 1; });
         const top = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
         const tools = days.reduce((a, d) => a + ((practice[dayKey(d)] || {}).tools || 0), 0);
-        const drills = simDays().filter(x => days.some(d => dayKey(d) === x)).length;
         const ta = (key, ph) => `<textarea class="wk-ta" placeholder="${ph}" oninput="weeklyDraft.${key} = this.value">${escapeHtml(weeklyDraft[key] || '')}</textarea>`;
         html += `<div class="card" data-slot="week"><h2 class="card-label">Your week</h2>
           <div class="wk-dots">${dots}</div>
-          <div class="today-sub" style="margin-bottom:10px;">${picks.length} ${pl(picks.length, 'check-in')}${top ? `, mostly ${MOODS[top[0]].name.toLowerCase()}` : ''} · ${tools} calm ${pl(tools, 'tool')} · ${drills} ${pl(drills, 'drill')}</div>
+          <div class="today-sub" style="margin-bottom:10px;">${picks.length} ${pl(picks.length, 'check-in')}${top ? `, mostly ${MOODS[top[0]].name.toLowerCase()}` : ''} · ${tools} calm ${pl(tools, 'tool')}</div>
           <div class="today-q">What went okay?</div>${ta('ok', 'Even small things count')}
           <div class="today-q">What was hard?</div>${ta('hard', 'Just the facts is enough')}
           <div class="today-q">What do you need next week?</div>${ta('need', 'Sleep, a quiet evening, a friend…')}
           <button class="btn-action" onclick="weeklySave()">Save my week</button></div>`;
-      }
-      // Today's drill, until it's done
-      if(typeof SIM_SCENARIOS !== 'undefined' && !drillDoneToday()) {
-        const dr = todaysDrill(), streak = simStreak();
-        html += `<button class="today-pin" data-slot="drill" onclick="openDrill()"><span class="calm-ic">${pxIcon('star')}</span>
-          <span><b>Today's drill: ${escapeHtml(dr.title)}</b><small>2 minutes · ${streak ? `${streak} ${pl(streak, 'day')} in a row` : 'start a streak'}</small></span><span class="go" aria-hidden="true">›</span></button>`;
       }
       el.innerHTML = html;
       decorateCardHeads();
@@ -9667,7 +8713,7 @@
     }
     // ---------- TODAY, SIMPLIFIED: only what fits the moment ----------
     // the cycle card always shows · hard day: "For you right now" (tools) and after-yesterday care · late evening: a good memory
-    // otherwise: one bigger card (care, your week or a memory) plus today's drill row
+    // otherwise: one bigger card (care, your week or a memory)
     function todayMode() {
       const st = calData[dayKey(new Date())];
       if(hardYesterday() || st === 'status-red' || st === 'status-black' || ['angry', 'anxious', 'numb', 'sad'].includes(todaysOni())) return 'hard';
@@ -9689,7 +8735,6 @@
       else if(mode === 'evening') add(avail('memory'));
       else {
         add(['care', 'week', 'memory'].map(avail).find(Boolean)); // one bigger card
-        // (today's Crisis Practice drill no longer shows here: all the situations are done; it's still in Steady)
       }
       slots.forEach(([k, el]) => el.classList.toggle('slot-off', !on.has(el)));
       if(fy) fy.classList.toggle('slot-off', mode === 'evening');
@@ -9729,15 +8774,6 @@
       showToast('Your week is saved in the journal');
     }
 
-    // Check-in from Today: same as picking an oni on the start screen, and marking today on the calendar
-    function todayPick(kind) {
-      moodLog.push({ ts: Date.now(), mood: kind });
-      localStorage.setItem('aq_moods', JSON.stringify(moodLog));
-      renderMoodCalendar();
-      updateCountMeters();
-      applyOniTailoring();
-      renderToday();
-    }
     // Check-in by the hour: sleep until 5 pm; how the day went after 10 pm, or about yesterday until noon if it was missed
     let dayJust = null;
     function checkinDayAsk() {
@@ -9783,8 +8819,7 @@
     }
 
     // ---------- CALM AS TILES (normal mode): one tool open at a time ----------
-    const CALM_TILE = [['Breathing', pxIcon('circle'), 'Paced rounds'], ['Pond', pxIcon('waves'), 'Ripples settle'],
-                       ['Unbrace', pxIcon('lift'), 'When you keep bracing for a fight'], ['Practice', pxIcon('star'), 'Rehearse safe boundaries'],
+    const CALM_TILE = [['Breathing', pxIcon('circle'), 'Paced rounds'],
                        ['JADE', pxIcon('quote'), '50 a day · calm replies to insults']];
     // ---------- LAYOUT: what shows, and the order of Today's cards ----------
     let layoutCfg = { hide: [], order: [], tabs: [], calm: {} };
@@ -9794,10 +8829,10 @@
     if(!layoutCfg.quiet1) { layoutCfg.hide = [...new Set([...layoutCfg.hide, 'today-now', 'today-night', 'today-pins'])]; layoutCfg.quiet1 = true; saveLayout(); }
     // Slim layout (14 Dec 2026, from the usage report): Write, check-in, cycle and Don't JADE up front; the rest hidden once, switchable back in Settings
     if(!layoutCfg.slim1) {
-      layoutCfg.hide = [...new Set([...layoutCfg.hide, 'today-morning', 'today-now', 'today-spirit', 'today-you', 'today-goals', 'today-night', 'today-pins', 'today-coming-card', 'for-you'])];
+      layoutCfg.hide = [...new Set([...layoutCfg.hide, 'today-now', 'today-spirit', 'today-you', 'today-goals', 'today-night', 'today-pins', 'today-coming-card', 'for-you'])];
       layoutCfg.order = ['today-write', 'today-checkin-card', 'today-cycle-card', 'today-jade', 'her-quiz', 'today-evening', 'today-care', 'today-memory'];
       layoutCfg.tabs = [...new Set([...layoutCfg.tabs, 'spirit'])];
-      layoutCfg.calm = Object.assign({ 'Crisis Practice': false, 'Sky Lanterns': false, 'Statements': false }, layoutCfg.calm);
+      layoutCfg.calm = Object.assign({ 'Sky Lanterns': false, 'Statements': false }, layoutCfg.calm);
       layoutCfg.slim1 = true; saveLayout();
     }
     // How you feel (14 Dec 2026): placed once, right under the check-in
@@ -9907,14 +8942,13 @@
         LAYOUT_TABS.map(([t, l]) => row('tab', t, l, !layoutCfg.tabs.includes(t))).join('') +
         `<div class="pat-title">Look back calendars</div><div class="lay-row"><label><input type="checkbox" checked disabled>Days (always on)</label></div>` +
         CAL_VIEWS.filter(([k]) => k !== 'days').map(([k, l]) => row('cal', k, l, !(layoutCfg.cals || []).includes(k))).join('') +
-        `<div class="pat-title">More: calm tools</div>` + calmTitles.filter(t => !CALM_GONE.some(k => t.includes(k))).map(t => row('calm', t, t, !calmHidden(t))).join('') +
+        `<div class="pat-title">More: calm tools</div>` + calmTitles.map(t => row('calm', t, t, !calmHidden(t))).join('') +
         `<button class="btn-action btn-secondary" type="button" style="margin-top:10px;" onclick="layoutReset()">Reset layout</button>`;
     }
 
     // Never used in the usage report (Nov 2026): hidden from Steady, For You and Today. Their code stays, so they can come back.
     const CALM_RETIRED = []; // the unused tools (Vagus, Quiet Reset, Statements, Chaos, Leaves, Lanterns, Fog) were removed 14 Dec 2026
-    const CALM_GONE = ['Unbrace']; // removed 18 Dec 2026: never shown, not listed in Settings
-    const calmHidden = t => { if(CALM_GONE.some(k => t.includes(k))) return true; const c = (layoutCfg.calm || {})[t]; return c !== undefined ? !c : CALM_RETIRED.some(k => t.includes(k)); };
+    const calmHidden = t => { const c = (layoutCfg.calm || {})[t]; return c !== undefined ? !c : CALM_RETIRED.some(k => t.includes(k)); };
     function rebuildCalmTiles() {
       const tab = document.getElementById('tab-calm'); if(!tab) return;
       ['calm-tiles', 'calm-back'].forEach(id => { const el = document.getElementById(id); if(el) el.remove(); });
@@ -9937,8 +8971,8 @@
       const tiles = document.createElement('div');
       tiles.id = 'calm-tiles';
       tiles.className = 'calm-tiles';
-      const USE_ORDER = ['Unbrace', 'JADE', 'Practice', 'Breathing', 'Lanterns', 'Vagus', 'Quiet Reset']; // Unbrace first (new, 26 Nov 2026), then by use (usage report, 18 Nov 2026)
-      const MAIN = 4; // Unbrace, Don't JADE, Crisis Practice and Breathing up front; the rest wait under "More tools"
+      const USE_ORDER = ['JADE', 'Breathing']; // by use (usage report, 18 Nov 2026)
+      const MAIN = 4; // this many up front; the rest wait under "More tools"
       const rank = t => { const r = USE_ORDER.findIndex(k => t.includes(k)); return r < 0 ? USE_ORDER.length : r; };
       const order = titles.map((t, i) => i).filter(i => !calmHidden(titles[i])).sort((a, b) => rank(titles[a]) - rank(titles[b]) || a - b);
       calmTitles = titles;
@@ -10021,271 +9055,6 @@
       const back = document.getElementById('calm-back');
       if(back) back.innerText = '← All tools';
       if(calmFromToday) { calmFromToday = false; switchTab('today'); }
-    }
-
-    // ---------- CRISIS PRACTICE: rehearse safe boundaries while it's calm ----------
-    // ===== PERSONAL SCENARIOS (from the journal) — strip or replace with general ones before a public version =====
-    // Each: a situation, three ways to answer (the steadiest first in the data; shown shuffled), the line to say out loud,
-    // and something she could practise too, to share on a calm day.
-    const SIM_SCENARIOS = [
-      { id: 'kitchen', body: ['Put down whatever\'s in your hands and step back from the counter.', 'Turn slightly side-on, shoulders loose, hands open by your sides.', 'Walk slowly to a chair and sit. Sitting lowers the temperature for both of you.'], title: 'Something in the kitchen', sub: 'A pan or chore wasn\'t done her way',
-        setup: `The cast iron wasn't washed the way ${P.they} wanted, and the food came out wrong. ${P.Their} voice is rising and you're both standing by the counter.`,
-        choices: [
-          ['Agree with the part you can fix, then move yourself: "You\'re right, I\'ll redo it later. I\'m going to sit down for a minute."',
-           'You agree with the fixable part and step away from the counter without asking her to go anywhere. Asking her to move can feel like being managed and turns it into a contest.'],
-          ['Explain how you actually washed it and why it should be fine.', 'Even if you\'re right, defending starts a debate about who\'s right, and that usually raises the volume.'],
-          ['"Let\'s talk on the couch, there are things here that can hurt," then wait for her to follow.', 'Getting away from objects is the right instinct, but asking her to move can feel like a demand. Move yourself instead.']],
-        say: 'You\'re right, I\'ll redo it later. I\'m going to sit down for a minute.',
-        her: 'When I notice I\'m getting loud over a chore, I say "I\'m getting wound up" and take ten minutes before we talk.' },
-      { id: 'late', body: ['Stay where you are, unhurried. Don\'t rush around the room.', 'Phone in hand only to fix the ride, then put it down.', 'Soft face, voice lower and slower than hers.'], title: 'Running late', sub: 'A ride or plan went wrong, old blame comes up',
-        setup: `${P.Their} ride was declined and there's no water for coffee. ${P.They} says you did everything to ruin ${P.their} morning, and brings up the flight you missed last year.`,
-        choices: [
-          ['"That\'s really stressful. I\'ve booked another ride. We can talk about last year another time."', 'You name the feeling, fix the practical part and park the old story. No blame in either direction.'],
-          ['"That wasn\'t my fault, the app declined it."', 'Even if it\'s true, it opens a trial about fault, and the old story comes with it.'],
-          ['Apologise again and again and promise it will never happen again.', 'Over-apologising keeps the spotlight on you and can feed more blame. One calm acknowledgement is enough.']],
-        say: 'That\'s really stressful. I\'ve booked another ride. We can talk about last year another time.',
-        her: 'When something goes wrong, I say what I need right now ("I need to get there on time") instead of whose fault it is.' },
-      { id: 'texts', body: ['Put the phone face down for one minute before you reply.', 'Feet flat on the floor, drop your shoulders, unclench your jaw.', 'Send one message, then put the phone away. Don\'t watch for her reply.'], title: 'Messages at work', sub: 'Long texts about the UK, the course, money',
-        setup: `While ${P.they} ${P.is} at work, long messages arrive about not moving to the UK and the electrician course. Each reply you send brings a longer one back.`,
-        choices: [
-          ['One short, warm reply: "I hear you. It matters to me too. Let\'s talk tonight when we\'re both home." Then stop debating by text.', 'Text strips out tone. A short, warm reply that moves the talk to later stops the spiral.'],
-          ['A detailed reply listing everything you\'ve already done about it.', 'Long answers give more to argue with, and get read in the worst possible tone.'],
-          ['Promise whatever is being asked, right now, to make it stop.', 'Promises made under pressure tend to come back later as new arguments.']],
-        say: 'I hear you. It matters to me too. Let\'s talk tonight when we\'re both home.',
-        her: 'If I get upset at work, I write it in my notes and bring it up in person, not by text.' },
-      { id: 'public', body: ['Keep walking at the same pace. Don\'t stop and face off.', 'Relaxed face, eyes forward, a small nod.', 'Hands out of pockets and loose. Nothing that looks like a fight.'], title: 'Out in public', sub: 'Sharp criticism over a small mistake',
-        setup: `At the mall you take the wrong entrance, or bump a bucket near someone. ${P.They} says you never think and you lack class, loud enough for people to hear.`,
-        choices: [
-          ['"Got it." Fix the small thing, keep walking, and stay warm. Leave any talk for later.', 'Short and neutral ends it in public. Arguing with an audience usually makes the drive home worse.'],
-          ['Explain right there why it wasn\'t a big deal.', 'It turns a moment into a scene, and the scene follows you home.'],
-          ['Go silent and cold for the rest of the outing.', 'Shutting down reads as punishment and can blow up later. Stay warm, just brief.']],
-        say: 'Got it.',
-        her: 'When something small annoys me in public, I take one breath and say it once, calmly, or let it go.' },
-      { id: 'labels', body: ['Stay seated or sit down. Don\'t stand over each other.', 'Look at her face calmly, not a stare. Glance away now and then.', 'Breathe out slowly before you answer. Let a second of silence pass.'], title: 'Names and labels', sub: 'Stupid, a narcissist, not good enough',
-        setup: `${P.They} makes you take a test together, then calls you a weak narcissist, too dumb to learn photography, not like other boyfriends.`,
-        choices: [
-          ['"I\'m not going to argue about labels. I\'m happy to talk about what upset you."', 'You neither accept the label nor fight it. You steer back to the actual issue.'],
-          ['Argue point by point why the label is wrong.', 'Fighting a label keeps it in the room longer and gives it weight.'],
-          ['Agree with it to make it stop.', 'Agreeing to an insult teaches both of you that it works, and it wears you down.']],
-        say: 'I\'m not going to argue about labels. I\'m happy to talk about what upset you.',
-        her: 'When I want to call names, I try to say the feeling instead: "I feel let down."' },
-      { id: 'intimacy', body: ['Sit next to her, not facing her head-on.', 'Open posture: arms uncrossed, hands resting on your knees.', 'Speak quietly. It\'s a private topic, even at home.'], title: 'Intimacy pressure', sub: 'Blame for what the medication affects',
-        setup: `${P.They} says you used ${P.them} and that your sex life is your fault, including things your sertraline and prolactin affect.`,
-        choices: [
-          ['"Some of this is the medication, not how I feel about you. I want to talk about it, calmly, not now."', 'You state the fact without shame and set a time. Your health isn\'t a fault.'],
-          ['Get angry and blame her back.', 'Counter-blame turns a sensitive topic into a fight.'],
-          ['Apologise for something that isn\'t your fault.', 'Taking blame for side effects adds shame and doesn\'t fix anything.']],
-        say: 'Some of this is the medication, not how I feel about you. I want to talk about it, calmly, not now.',
-        her: 'If something about sex bothers me, I bring it up on a calm day and ask instead of blame.' },
-      { id: 'physical', body: ['Step back out of arm\'s reach, then one more step.', 'Hands open, low and visible. Don\'t grab, don\'t raise them.', 'Protect your face with an open forearm if you need to. Keep moving back, not toward her.', 'Once there\'s distance, sit if it\'s safe. It shows you won\'t fight back.',
-        'If stepping back doesn\'t stop it, get help. Calling the police to protect yourself is a boundary, not a betrayal.'], title: 'It gets physical', sub: 'Hair pulled, a slap', safety: true,
-        setup: `${P.They} pulls your hair and slaps you.`,
-        choices: [
-          ['Step back out of reach, hands open and low, and say once, quietly: "I\'m staying, but not close while I\'m being hit."', 'Distance protects you. Open hands and a low voice show you\'re not a threat. One short sentence is a clear line.'],
-          ['Grab her arms to make it stop.', 'Holding someone can escalate it and can look like violence from you too. Distance is safer.'],
-          ['Shout threats back while it\'s still words and pushing.', 'Shouted threats raise the heat. If you need help, get it for real and calmly, not as a threat. That\'s different, and it\'s okay.']],
-        say: 'I\'m staying, but not close while I\'m being hit.',
-        her: 'When I feel the urge to hit, I put my hands in my pockets or squeeze a cushion, and walk to another room.' },
-      { id: 'after', body: ['Stay close but sit beside her, not under or on top.', 'Hold her hand or keep a hand on her back if it feels okay.', 'Slow your breathing on purpose. Your body is still shaken, so give it a minute.'], title: 'Right after the storm', sub: 'Sudden closeness while you\'re shaken',
-        setup: `Minutes after a big fight, ${P.they} switches to flirting and wants sex. You still feel shaken.`,
-        choices: [
-          ['"I care about you. I need a bit of time first. Can we just sit together for now?"', 'You stay warm and close but go at your own pace. Closeness feels better when it isn\'t covering a wound.'],
-          ['Go along with it to keep the peace.', 'Pushing past your own shakiness can leave you feeling worse afterwards.'],
-          ['Turn away coldly.', 'Coldness can restart the fight. You can say no to one thing and yes to staying close.']],
-        say: 'I care about you. I need a bit of time first. Can we just sit together for now?',
-        her: 'After a fight, I check in first: "Are you okay? Do you want space or a hug?"' },
-      { id: 'heavy', body: ['Have food or tea ready before she arrives.', 'Lights low, TV or music soft, nothing that needs answering.', 'Sit nearby, relaxed, available but not hovering.'], title: 'After a heavy day', sub: 'EMDR, her birthday, a bad night',
-        setup: `${P.They} comes home from a heavy EMDR session, or the birthday is on ${P.their} mind again. ${P.They} looks tense and ready to snap.`,
-        choices: [
-          ['Keep the evening low-demand: food ready, quiet, "No need to talk. I\'m here if you want me."', 'You lower the load before anything starts. Fewer decisions and questions means fewer sparks.'],
-          ['Ask lots of questions about how the session went.', 'On a raw day, questions can feel like pressure.'],
-          ['Stay out of the way all evening.', 'Disappearing can feel like abandonment. Stay near, just quiet.']],
-        say: 'No need to talk. I\'m here if you want me.',
-        her: 'On heavy days, I tell you early: "Today\'s a heavy one, I need a quiet evening."' },
-      { id: 'third', title: 'Someone else gets involved', sub: 'A neighbour, a stranger, a scene outside',
-        body: ['Step in beside her, not in front of her and not between her arms.', 'Keep your hands to yourself: no grabbing, pulling or pushing her.', 'Turn your body toward the way out, so walking away together is the easy option.'],
-        setup: `A neighbour blocks the entrance on purpose. ${P.They} ${P.is} furious and moving toward him, and it could turn ugly.`,
-        choices: [
-          ['Stand beside her and say quietly: "He\'s not worth it. Let\'s go in, I\'ll deal with it later." Then start walking.', 'You protect her by offering a way out, not by moving her body. People who feel handled while they\'re flooded often turn the anger on whoever handled them.'],
-          ['Grab her from both sides and pull her away from him.', 'It comes from wanting to protect her, but being physically handled in that state can feel like being controlled. The fight often lands on you afterwards.'],
-          ['Argue with the neighbour yourself to back her up.', 'Two of you shouting makes the scene bigger and harder to leave.']],
-        say: 'He\'s not worth it. Let\'s go in, I\'ll deal with it later.',
-        her: 'When someone else makes me furious, I let you handle it and walk away with you, then vent at home in words.' },
-      { id: 'enter', title: 'Walking in, or her waking up', sub: 'The first two minutes when you don\'t know her mood',
-        body: ['Before you open the door (or before she wakes): three slow breaths, longer out than in.', 'Walk in slowly, shoulders down, a soft face.', 'Put your things down quietly and give her a minute before asking anything.'],
-        setup: `You're about to walk in the door, or ${P.they} ${P.is} just waking up. You don't know which mood you'll meet, and your stomach is already in a knot.`,
-        choices: [
-          ['Breathe first, walk in calmly, a warm short greeting: "Hey. Good to see you." Then let her lead the pace.', 'You arrive regulated, not braced for a fight. A calm, small greeting gives her nothing to push against.'],
-          ['Walk in already scanning for trouble and asking "Are you okay? Is everything fine?"', 'Anxious checking can feel like pressure or suspicion, and it hands your tension to her.'],
-          ['Stay out as long as possible, or pretend to be asleep.', 'Avoiding helps for an hour, but it builds dread for you and can read as distance to her.']],
-        say: 'Hey. Good to see you.',
-        her: 'When I wake up or get home on edge, I say "I\'m in a mood, give me ten minutes" instead of picking a fight.' },
-      { id: 'future', title: 'Face-to-face about your life', sub: 'The UK, your job, money, in person',
-        body: ['Sit down, and if she\'s standing, invite her to sit too, without pressing.', 'Lean back slightly; nod while she talks.', 'Let her finish before you speak. Count to three in your head.'],
-        setup: `${P.They} starts tearing into you in person: you won't move to the UK, you're doing nothing about the electrician job, you'll never get anywhere.`,
-        choices: [
-          ['"I can hear how much this worries you. I want a plan too. Can we sit down tomorrow and write it out together?"', 'You take the worry seriously and move the big decision to a calm time. Big life questions can\'t be settled in the middle of a fight.'],
-          ['List everything you\'ve done: the course, the calls, the documents.', 'It sounds reasonable, but in the heat it turns into a scoreboard, and she\'ll find what\'s missing.'],
-          ['Say yes to moving or quitting just to stop the fight.', 'Decisions made under pressure come back as broken promises later.']],
-        say: 'I can hear how much this worries you. I want a plan too. Can we sit down tomorrow and write it out together?',
-        her: 'When I\'m scared about the future, I say "I\'m scared about us" instead of attacking what you\'re not doing.' },
-      { id: 'health', title: 'Your health versus hers', sub: 'Sharing your struggles at a bad moment',
-        body: ['Sit beside her, turned a little toward her.', 'Focus on her first: eye contact, nodding.', 'Keep your own news for later; there\'s no rush.'],
-        setup: `${P.They} ${P.is} worried about ${P.their} own medication and side effects. You mention yours can cause problems too, and ${P.they} says you're making it about you.`,
-        choices: [
-          ['"You\'re right, this is about you right now. Tell me more." Then save your own health talk for a calm day.', 'Taking turns isn\'t a loss. When she feels heard first, she\'s far more able to hear you later.'],
-          ['Explain that your side effects are just as serious.', 'Even if it\'s true, it starts a contest over who suffers more, and nobody wins that.'],
-          ['Go quiet and decide never to mention your health again.', 'Your health matters. Pick a better moment instead of giving it up.']],
-        say: 'You\'re right, this is about you right now. Tell me more.',
-        her: 'When you share something hard about your health, I listen first before I compare it to mine.' },
-      { id: 'alarm', title: 'Your body sounds the alarm', sub: 'Knot and nausea while cooking, flashbacks',
-        body: ['Feet flat on the floor; feel your weight through your heels.', 'Name five things you can see and three things you can hear, quietly in your head.', 'Hold something cold (a glass of water, the tap) for ten seconds.'],
-        setup: `You're cooking and nothing has happened, but your stomach knots, you feel sick, and a memory of ${P.them} screaming flashes in.`,
-        choices: [
-          ['Pause for one minute and ground yourself: feet, five things you see, something cold. Then go back to cooking slowly.', 'Your body is reacting to the past, not to now. Grounding tells it you\'re safe in this moment, and the alarm settles faster.'],
-          ['Push through and ignore it.', 'It usually stays switched on longer, and the tension can leak into your voice and hands.'],
-          ['Leave the kitchen in a rush.', 'Sudden escape teaches your body the kitchen is dangerous, so the alarm gets stronger next time. Slow and steady works better.']],
-        say: 'I\'m safe right now. This is a memory, not now.',
-        her: 'When I see you tense in the kitchen, I can say "We\'re okay right now" instead of commenting on how you cook.' },
-      { id: 'backfire', title: 'A kind comment backfires', sub: '"You trigger me"',
-        body: ['Keep your face soft. Don\'t pull back as if you\'ve been hit.', 'A small nod, hands relaxed.', 'Let a second of quiet pass before you answer.'],
-        setup: `${P.They} forgot ${P.their} cosplay and you say it's a good sign, that ${P.they} ${P.is} relaxing. ${P.They} snaps that you trigger ${P.them}.`,
-        choices: [
-          ['"Okay, I didn\'t mean it that way. I\'ll leave it." Then actually let it go.', 'You clear up your intention once and drop it. Over-explaining a kind comment turns it into a debate about whether you meant well.'],
-          ['Explain carefully why it was a compliment.', 'The more you explain, the more it sounds like you\'re telling her she reacted wrongly.'],
-          ['Stop saying anything kind, so it can\'t happen again.', 'Pulling back your warmth costs you both. One misfire doesn\'t mean kindness is the problem.']],
-        say: 'Okay, I didn\'t mean it that way. I\'ll leave it.',
-        her: 'When a comment lands wrong, I ask "What did you mean?" before deciding it was an attack.' },
-      { id: 'money', title: 'Money is tight', sub: 'Overspending, the anniversary, the end of the month',
-        body: ['Bring it up sitting down, on a calm day. Never in the middle of another fight.', 'Have the numbers ready on paper or your phone, so it\'s facts, not feelings.', 'Shoulders loose, voice even. You\'re planning, not confessing.'],
-        setup: `You have 1300 lei left until the end of the month, you lost your tenant, and the anniversary is coming. ${P.They} wants plans and gifts, and you're scared to say it's tight.`,
-        choices: [
-          ['On a calm day: "Money\'s tight until the end of the month. I still want to make the anniversary special. Can we plan it together within this?"', 'You\'re honest early and make it a shared plan, not a secret you\'re carrying. Surprises about money cause bigger fights later.'],
-          ['Say nothing and quietly open another card to cover it.', 'It avoids tension now, but it grows into debt and a bigger conflict when it comes out.'],
-          ['Bring it up in the middle of an argument as proof that she spends too much.', 'Money used as ammunition in a fight never gets solved. It just becomes another wound.']],
-        say: 'Money\'s tight until the end of the month. I still want to make the anniversary special. Can we plan it together within this?',
-        her: 'When money is tight, I ask "What can we do that\'s free and still feels special?" instead of feeling let down.' },
-      { id: 'closeness', title: 'Wanting closeness', sub: 'You want intimacy but fear it starts a fight',
-        body: ['Choose a relaxed moment: after food, on a good evening, not right after tension.', 'Start with touch that asks nothing: a hand on her back, sitting close.', 'Watch her response and let her set the pace.'],
-        setup: `It's been a calmer day and you'd like to be close, maybe intimate. You hold back because last time it turned into an argument.`,
-        choices: [
-          ['Sit close, a warm touch, and say gently: "I\'ve missed being close to you." Let her answer, and accept a no without sulking.', 'You say what you want openly and softly, and a no doesn\'t become a fight. That makes it safer to ask next time.'],
-          ['Keep it all inside and hope she makes the first move.', 'Unspoken needs build up, and they come out sideways later, often as resentment.'],
-          ['Push for it, or get cold when she says no.', 'Pressure or sulking turns closeness into a battle, the very thing you\'re afraid of.']],
-        say: 'I\'ve missed being close to you.',
-        her: 'When I\'m not in the mood, I say "Not tonight, but I love you" so a no doesn\'t feel like rejection.' }
-    ];
-    // ===== /PERSONAL SCENARIOS =====
-    let simLog = {};
-    try { simLog = JSON.parse(localStorage.getItem('aq_sim_log') || '{}'); } catch(e) {}
-    const sim = { id: null, step: 0, order: [], picked: null, ready: null, reps: 0 };
-    // Daily drill: one situation a day, the least practised first, so the steps become reflexes
-    function simDays() { try { return JSON.parse(localStorage.getItem('aq_sim_days') || '[]'); } catch(e) { return []; } }
-    function simStreak() {
-      const days = new Set(simDays());
-      let n = 0, d = startOfToday();
-      if(!days.has(dayKey(d))) d = addDays(d, -1); // today not done yet doesn't break the streak
-      while(days.has(dayKey(d))) { n++; d = addDays(d, -1); }
-      return n;
-    }
-    function todaysDrill() {
-      const k = dayKey(new Date());
-      let saved; try { saved = JSON.parse(localStorage.getItem('aq_sim_drill') || 'null'); } catch(e) { saved = null; }
-      if(saved && saved.day === k && SIM_SCENARIOS.some(x => x.id === saved.id)) return SIM_SCENARIOS.find(x => x.id === saved.id);
-      const pick = [...SIM_SCENARIOS].sort((a, b) => ((simLog[a.id] || {}).n || 0) - ((simLog[b.id] || {}).n || 0) || ((simLog[a.id] || {}).last || 0) - ((simLog[b.id] || {}).last || 0))[0];
-      localStorage.setItem('aq_sim_drill', JSON.stringify({ day: k, id: pick.id }));
-      return pick;
-    }
-    const drillDoneToday = () => simDays().includes(dayKey(new Date()));
-    function openDrill() {
-      switchTab('calm');
-      const c = document.getElementById('sim-card');
-      if(c) openCalmGroup(+c.dataset.calmGroup);
-      simOpen(todaysDrill().id);
-    }
-    function renderSim() {
-      const body = document.getElementById('sim-body');
-      if(!body) return;
-      const sc = SIM_SCENARIOS.find(x => x.id === sim.id);
-      if(!sc) {
-        const dr = todaysDrill(), streak = simStreak(), done = drillDoneToday();
-        const total = Object.values(simLog).reduce((a, e) => a + (e.n || 0), 0), wk = simDays().filter(k => (startOfToday() - keyDate(k)) / DAY < 7).length;
-        body.innerHTML = `<div class="subtitle" style="text-align:left;">Practise while it's calm, so the right words are already there when it isn't. About two minutes each.</div>` +
-          (total ? `<div class="jade-real" style="margin-bottom:10px;"><span><b>Practised ${total} ${pl(total, 'time')}</b><small>${wk ? `on ${wk} of the last 7 days` : 'none in the last 7 days'} · ${Object.keys(simLog).length} of ${SIM_SCENARIOS.length} situations tried</small></span></div>` : '') +
-          `<button type="button" class="sim-drill ${done ? 'done' : ''}" onclick="simOpen('${dr.id}')"><span><small>${done ? 'Done today · practise again?' : "Today's drill"}</small><b>${escapeHtml(dr.title)}</b></span>` +
-          `<span class="sim-streak">${streak ? `${streak} ${pl(streak, 'day')} in a row` : 'Start a streak'}</span></button>` +
-          SIM_SCENARIOS.map(x => { const n = (simLog[x.id] || {}).n || 0;
-            return `<button type="button" class="sim-scen" onclick="simOpen('${x.id}')"><span><b>${escapeHtml(x.title)}</b><small>${escapeHtml(x.sub)}</small></span><span class="sim-n">${n ? n + '×' : ''}</span></button>`; }).join('');
-        return;
-      }
-      const bar = `<div class="sim-bar">${[0, 1, 2].map(i => `<i class="${i <= sim.step ? 'on' : ''}"></i>`).join('')}</div>`;
-      let html = '';
-      if(sim.step === 0) {
-        html = `<div class="sim-title">${escapeHtml(sc.title)}</div><p class="sim-p">${escapeHtml(sc.setup)}</p>` +
-          (sc.safety ? '<div class="repair-note">Your safety comes first. Step back first. If it doesn\'t stop, you\'re allowed to get help, including calling the police.</div>' : '') +
-          `<div class="today-q">What would you do?</div>` +
-          sim.order.map(i => `<button type="button" class="sim-choice ${sim.picked === i ? (i === 0 ? 'best' : 'meh') : ''}" onclick="simPick(${i})">${escapeHtml(sc.choices[i][0])}</button>`).join('') +
-          (sim.picked != null ? `<div class="sim-fb ${sim.picked === 0 ? 'good' : 'meh'}"><b>${sim.picked === 0 ? 'This one works best.' : 'Understandable, but riskier.'}</b> ${escapeHtml(sc.choices[sim.picked][1])}</div>` +
-            (sim.picked === 0 ? '<button class="btn-action" onclick="simStep(1)">Next</button>' : '<div class="subtitle" style="text-align:left;">Try another answer.</div>') : '');
-      } else if(sim.step === 1) {
-        // A small guide: body first, then one slow breath, then the words out loud
-        html = `<div class="sim-title">Do it: body first, then words</div>
-          <ol class="sim-guide">${sc.body.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
-            <li>Press your thumb and finger together and breathe out slowly, longer than in. This is your anchor: in a real moment, the press brings the calm back.</li>
-            <li><b>Then say it, out loud, slowly, in a low voice:</b></li></ol>
-          <div class="sim-say">"${escapeHtml(sc.say)}"</div>
-          <div class="subtitle" style="text-align:left;">Stand up and actually do the steps if you can. Your body remembers them better than reading.</div>
-          <div class="sim-row"><button class="btn-action" onclick="simStep(2)">I did it</button><button class="btn-action btn-secondary" id="sim-again" onclick="simGuided()">${sim.reps ? `Once more (${sim.reps}×)` : 'Guide me through it'}</button></div>`;
-      } else {
-        html = `<div class="today-q">${escapeHtml(P.Their)} side · to share on a calm day</div><div class="sim-her">${escapeHtml(sc.her)}</div>
-          <div class="today-q">How ready do you feel?</div>
-          <div class="sim-rate">${[1, 2, 3, 4, 5].map(v => `<button type="button" class="${sim.ready === v ? 'on' : ''}" onclick="sim.ready = ${v}; renderSim()">${v}</button>`).join('')}</div>
-          <button class="btn-action" onclick="simDone()" ${sim.ready ? '' : 'disabled'}>Done</button>`;
-      }
-      body.innerHTML = `<button type="button" class="link-btn" onclick="sim.id = null; renderSim()">← All situations</button>${bar}${html}`;
-    }
-    function simOpen(id) {
-      const order = [0, 1, 2];
-      for(let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-      Object.assign(sim, { id, step: 0, order, picked: null, ready: null, reps: 0 });
-      renderSim();
-    }
-    function simPick(i) { sim.picked = i; renderSim(); }
-    // A guided run: each step lights up in turn, long enough to actually do it, then the line to say
-    function simGuided() {
-      const items = [...document.querySelectorAll('#sim-body .sim-guide li')], say = document.querySelector('#sim-body .sim-say'), btn = document.getElementById('sim-again');
-      if(!items.length || simGuided.busy) return;
-      simGuided.busy = true;
-      if(btn) btn.disabled = true;
-      items.forEach(li => li.classList.remove('now', 'did'));
-      say && say.classList.remove('now');
-      let i = 0;
-      (function next() {
-        if(!document.getElementById('sim-again')) { simGuided.busy = false; return; } // left the screen
-        if(i > 0) { items[i - 1].classList.remove('now'); items[i - 1].classList.add('did'); }
-        if(i < items.length - 1) { items[i].classList.add('now'); i++; setTimeout(next, 3000); return; }
-        items[i].classList.add('now');
-        if(say) say.classList.add('now');
-        setTimeout(() => {
-          simGuided.busy = false;
-          sim.reps++;
-          const b = document.getElementById('sim-again');
-          if(b) { b.disabled = false; b.innerText = `Once more (${sim.reps}×)`; }
-        }, 3500);
-      })();
-    }
-    function simStep(n) { sim.step = n; renderSim(); const c = document.getElementById('sim-card'); if(c && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: 'start' }); }
-    function simDone() {
-      const e = simLog[sim.id] || { n: 0 };
-      simLog[sim.id] = { n: e.n + 1, last: Date.now(), ready: sim.ready };
-      localStorage.setItem('aq_sim_log', JSON.stringify(simLog));
-      const days = simDays(), k = dayKey(new Date());
-      if(!days.includes(k)) localStorage.setItem('aq_sim_days', JSON.stringify([...days, k].slice(-120)));
-      if(typeof renderTodayCare === 'function') renderTodayCare();
-      logPractice('tools', 1, 'practice');
-      sim.id = null;
-      renderSim();
-      showToast('Practice saved');
     }
 
     // ---------- DON'T JADE: fifty a day (from 1000, none repeat for 20 days). Calm one-liners to insults, instead of Justifying, Arguing, Defending or Explaining ----------
@@ -10600,139 +9369,7 @@
       if(c) c.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
 
-    // ---------- UNBRACE: for when your body keeps bracing for a fight ----------
-    // 1. Name it (affect labeling: putting the feeling into words turns down the alarm; Lieberman et al. 2007)
-    // 2. Let go (progressive muscle relaxation: tense hard, then release; bracing is literally held muscle)
-    // 3. Sigh it out (cyclic sighing: double inhale, long exhale; Balban et al. 2023, Cell Reports Medicine)
-    // 4. Check the prediction (worry outcome monitoring: most braced-for things don't happen; LaFreniere & Newman 2020)
     try { localStorage.removeItem('aq_repair_draft'); } catch(e) {} // After a Conflict was removed (26 Nov 2026)
-    const UB_AREAS = [['jaw', 'Jaw', 'Clench your teeth'], ['shoulders', 'Shoulders', 'Pull your shoulders up to your ears'], ['hands', 'Hands', 'Make tight fists'],
-                      ['stomach', 'Stomach', 'Tighten your belly'], ['chest', 'Chest', 'Breathe in deep and hold it'], ['face', 'Forehead', 'Scrunch up your face']];
-    const UB_FEARS = ['Shouting', 'Criticism', 'Blame', 'Cold silence', 'Something else'];
-    const UB_ODDS = [10, 30, 50, 70, 90];
-    const UB_STEPS = 4;
-    const ub = { step: 0, areas: new Set(), fear: null, odds: null, saved: false, pmrDone: false };
-    let ubPmr = null, ubPmrTimer = null;
-    let braceLog = [];
-    try { braceLog = JSON.parse(localStorage.getItem('aq_brace_log') || '[]'); } catch(e) {}
-    const saveBraceLog = () => localStorage.setItem('aq_brace_log', JSON.stringify(braceLog));
-    const ubAreaList = () => UB_AREAS.filter(([k]) => ub.areas.has(k)).length ? UB_AREAS.filter(([k]) => ub.areas.has(k)) : UB_AREAS.filter(([k]) => ['jaw', 'shoulders', 'hands'].includes(k));
-    function ubChip(on, label, call) { return `<button type="button" class="tag-chip ${on ? 'selected' : ''}" onclick="${call}">${escapeHtml(label)}</button>`; }
-    // Earlier predictions waiting for "what actually happened" (after 2 hours, for up to 3 days)
-    function ubOpenChecks() { const now = Date.now(); return braceLog.filter(e => !e.outcome && now - e.ts > 2 * 3600000 && now - e.ts < 3 * DAY); }
-    function renderUbCheck() {
-      const el = document.getElementById('ub-check');
-      if(!el) return;
-      const open = ubOpenChecks(), e = open[open.length - 1];
-      const done = braceLog.filter(x => x.outcome), hit = done.filter(x => x.outcome === 'yes').length, part = done.filter(x => x.outcome === 'partly').length;
-      let html = '';
-      if(e) {
-        const when = new Date(e.ts), day = dayKey(when) === dayKey(new Date()) ? '' : when.toLocaleDateString('en-GB', { weekday: 'long' }) + ' ';
-        html += `<div class="repair-note"><b>Check back.</b> ${day ? day + 'at' : 'At'} ${when.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} you braced for ${escapeHtml((e.fear || 'something').toLowerCase())}${e.odds ? ` (${e.odds}% sure)` : ''}. What happened?
-          <div class="repair-chips" style="margin-top:8px;">${ubChip(false, 'It happened', `ubOutcome(${e.ts}, 'yes')`)}${ubChip(false, 'Partly', `ubOutcome(${e.ts}, 'partly')`)}${ubChip(false, "It didn't", `ubOutcome(${e.ts}, 'no')`)}</div></div>`;
-      }
-      if(done.length >= 3) {
-        const avg = Math.round(done.filter(x => x.odds).reduce((a, x) => a + x.odds, 0) / Math.max(1, done.filter(x => x.odds).length));
-        html += `<div class="today-sub" style="margin:0 0 10px;">So far: ${hit} of ${done.length} things you braced for happened${part ? `, ${part} partly` : ''}. You expected about ${avg}%.</div>`;
-      }
-      el.innerHTML = html;
-    }
-    function ubOutcome(ts, v) {
-      const e = braceLog.find(x => x.ts === ts);
-      if(!e) return;
-      e.outcome = v; e.checked = Date.now();
-      saveBraceLog();
-      renderUbCheck();
-      showToast(v === 'no' ? 'Noted. The alarm was louder than the danger.' : 'Noted. You got through it.');
-    }
-    function ubToggle(i) { const k = UB_AREAS[i][0]; ub.areas.has(k) ? ub.areas.delete(k) : ub.areas.add(k); renderUnbrace(); }
-    function ubFear(i) { ub.fear = ub.fear === UB_FEARS[i] ? null : UB_FEARS[i]; renderUnbrace(); }
-    function ubOdds(n) { ub.odds = ub.odds === n ? null : n; renderUnbrace(); }
-    function ubPmrStop() { if(ubPmrTimer) clearInterval(ubPmrTimer); ubPmrTimer = null; ubPmr = null; }
-    function ubPmrStart() {
-      ubPmrStop();
-      const areas = ubAreaList();
-      ubPmr = { i: 0, phase: 'tense', left: 5 };
-      hapticTick();
-      ubPmrTimer = setInterval(() => {
-        if(--ubPmr.left > 0) { renderUnbrace(); return; }
-        if(ubPmr.phase === 'tense') { Object.assign(ubPmr, { phase: 'release', left: 10 }); hapticTick(); hapticTick(); }
-        else if(++ubPmr.i >= areas.length) { ubPmrStop(); ub.pmrDone = true; }
-        else { Object.assign(ubPmr, { phase: 'tense', left: 5 }); hapticTick(); }
-        renderUnbrace();
-      }, 1000);
-      renderUnbrace();
-    }
-    function ubSigh() { mbAfter = () => { if(ub.step === 2) ubGo(1); }; startMinuteBreath('sigh'); }
-    function renderUnbrace() {
-      const body = document.getElementById('ub-body');
-      if(!body) return;
-      const st = ub.step;
-      document.getElementById('ub-dots').innerHTML = Array.from({ length: UB_STEPS }, (_, i) => `<i class="${i <= st ? 'on' : ''}"></i>`).join('');
-      renderUbCheck();
-      let html = '';
-      if(st === 0) {
-        html = `<h3>1. Name it</h3>
-          <p>Bracing is your body getting ready for a fight that isn't happening right now. Naming it turns the alarm down.</p>
-          <div class="today-q">Where do you feel it?</div>
-          <div class="repair-chips">${UB_AREAS.map(([k, label], i) => ubChip(ub.areas.has(k), label, `ubToggle(${i})`)).join('')}</div>
-          <div class="today-q">Say it slowly, in your head</div>
-          <div class="repair-say">"I'm bracing. My body thinks a fight is coming. Right now, in this moment, nothing is happening."</div>`;
-      } else if(st === 1) {
-        const areas = ubAreaList();
-        if(ubPmr) {
-          const [, label, how] = areas[ubPmr.i];
-          html = `<h3>2. Let go · ${escapeHtml(label)}</h3>
-            <div class="mb-phase" style="text-align:center; margin:18px 0 6px;">${ubPmr.phase === 'tense' ? escapeHtml(how) : 'Let it all go'}</div>
-            <div class="breath-count" style="text-align:center; font-size:2rem;">${ubPmr.left}</div>
-            <p style="text-align:center;">${ubPmr.phase === 'tense' ? 'Hard, but not painful.' : 'Notice the difference between tight and loose.'}</p>`;
-        } else {
-          html = `<h3>2. Let go</h3>
-            <p>Bracing is held muscle. Tense each spot hard for 5 seconds, then let it go for 10. The release is what teaches your body it can stand down.</p>
-            <div class="today-sub" style="margin-bottom:10px;">${areas.map(a => a[1]).join(' · ')} · about ${areas.length * 15} seconds</div>
-            ${ub.pmrDone ? `<div class="repair-note">Done. Keep your ${escapeHtml(areas.map(a => a[1].toLowerCase()).join(', '))} soft as you go on.</div>` : ''}
-            <button class="btn-action ${ub.pmrDone ? 'btn-secondary' : ''}" onclick="ubPmrStart()">${ub.pmrDone ? 'Once more' : 'Start'}</button>`;
-        }
-      } else if(st === 2) {
-        html = `<h3>3. Sigh it out</h3>
-          <p>Two breaths in through the nose (the second one short, to top up), then one long, slow sigh out through the mouth. The long exhale is the brake pedal for your heart rate.</p>
-          <div class="today-sub" style="margin-bottom:10px;">In a 2023 Stanford study, 5 minutes of this a day lowered anxiety more than mindfulness meditation did. One minute already helps.</div>
-          <button class="btn-action" onclick="ubSigh()">1 minute, eyes closed</button>`;
-      } else {
-        html = ub.saved ? `<h3>Saved</h3><p>Come back here later and mark what actually happened. Over time, this shows your body how often the alarm is wrong, and it gets quieter.</p>`
-          : `<h3>4. Check the prediction</h3>
-          <p>Anxiety is a forecast. Write it down, then check it later. Most of what we brace for never comes.</p>
-          <div class="today-q">What is your body expecting?</div>
-          <div class="repair-chips">${UB_FEARS.map((f, i) => ubChip(ub.fear === f, f, `ubFear(${i})`)).join('')}</div>
-          <div class="today-q">How likely is it, honestly?</div>
-          <div class="repair-chips">${UB_ODDS.map(n => ubChip(ub.odds === n, n + '%', `ubOdds(${n})`)).join('')}</div>
-          <button class="btn-action" style="margin-top:14px;" onclick="ubSave()" ${ub.fear && ub.odds ? '' : 'disabled'}>Save and check later</button>`;
-      }
-      body.innerHTML = `<div class="repair-step">${html}</div>`;
-      document.getElementById('ub-back').style.visibility = st === 0 || ubPmr ? 'hidden' : '';
-      const next = document.getElementById('ub-next');
-      next.style.display = (st === UB_STEPS - 1 && !ub.saved) || ubPmr ? 'none' : '';
-      next.innerText = st === UB_STEPS - 1 ? 'Start over' : st === 1 && !ub.pmrDone ? 'Skip' : st === 2 ? 'Skip' : 'Next';
-    }
-    function ubGo(d) {
-      ubPmrStop();
-      if(ub.step === 0 && d > 0) usageEvent('ubStart');
-      if(ub.step === UB_STEPS - 1 && d > 0) Object.assign(ub, { step: 0, areas: new Set(), fear: null, odds: null, saved: false, pmrDone: false });
-      else ub.step = Math.max(0, Math.min(UB_STEPS - 1, ub.step + d));
-      renderUnbrace();
-      const card = document.getElementById('unbrace-card');
-      if(card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
-    }
-    function ubSave() {
-      if(!ub.fear || !ub.odds) return;
-      braceLog.push({ ts: Date.now(), areas: [...ub.areas], fear: ub.fear, odds: ub.odds, outcome: null });
-      if(braceLog.length > 500) braceLog = braceLog.slice(-500);
-      saveBraceLog();
-      logPractice('tools', 1, 'unbrace');
-      ub.saved = true;
-      renderUnbrace();
-    }
-    document.addEventListener('visibilitychange', () => { if(document.hidden && ubPmr) { ubPmrStop(); renderUnbrace(); } });
 
     // ---------- INSIGHTS AS CARDS: titles only, tap to open ----------
     function setupInsightCards() {
@@ -10896,16 +9533,6 @@
       const lastHard = daysBack(120).findIndex(d => isHard(st(d)));
       if(lastHard >= 7) out.push(['good', `<b>${lastHard} days since the last hard day.</b>`, 2 + lastHard / 10]);
 
-      // 7. Crises getting shorter or longer (last 3 against the 3 before)
-      if(crises.length >= 4) {
-        const mins = c => (c.end - c.start) / 60000, avg = l => l.reduce((a, c) => a + mins(c), 0) / l.length;
-        const recent = crises.slice(-3), before = crises.slice(-6, -3);
-        const a = avg(recent), b = avg(before);
-        if(b > 0 && Math.abs(a - b) / b >= 0.25 && Math.abs(a - b) >= 3)
-          out.push(a < b ? ['good', `<b>Crises are getting shorter:</b> about ${Math.round(b)} min → ${Math.round(a)} min.`, 2.5]
-                         : ['watch', `<b>Recent crises lasted longer:</b> about ${Math.round(b)} min → ${Math.round(a)} min.`, 2.5]);
-      }
-
       // 9. Sleep and hard days: how often a poor night is followed by a tense or hard day, against a good night
       const sleepDays = Object.entries(sleepLog).filter(([k]) => calData[k]);
       if(sleepDays.length >= 10) {
@@ -10919,14 +9546,6 @@
         }
       }
 
-      // 8. How you've mostly checked in this month
-      const picks = moodLog.filter(m => m.ts >= T - 30 * DAY && MOODS[m.mood]);
-      if(picks.length >= 8) {
-        const tally = {};
-        picks.forEach(m => { tally[m.mood] = (tally[m.mood] || 0) + 1; });
-        const [mood, n] = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
-        out.push([['happy', 'calm'].includes(mood) ? 'good' : 'info', `<b>You checked in ${MOODS[mood].name.toLowerCase()} most often</b> this month (${n} of ${picks.length}).`, 1.2]);
-      }
       return out.sort((a, b) => b[2] - a[2]).slice(0, 4);
     }
     // Each finding as a highlight card: an icon and topic, the sentence, and a small chart where one helps
@@ -10937,9 +9556,7 @@
       [/Steady tools help/, 'helps', 'What helps', '<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15M5 19l7-7"/>'],
       [/good days in a row/, 'run', 'Good run', '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'],
       [/since the last hard day/, 'since', 'Calm stretch', '<path d="M5 12l4 4 10-10"/>'],
-      [/[Cc]rises/, 'crisis', 'Crises', '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'],
-      [/Rough nights|Sleep isn't/, 'sleep', 'Sleep', '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],
-      [/checked in/, 'checkin', 'Check-ins', '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c2 2 5 2 7 0M9 9.5h.01M15 9.5h.01"/>']
+      [/Rough nights|Sleep isn't/, 'sleep', 'Sleep', '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>']
     ];
     const HL_COLOUR = { good: 'var(--color-green)', watch: '#f2c46b', info: 'var(--theme-primary)' };
     function hlChart(topic) {
@@ -10960,7 +9577,7 @@
       const f = glanceFindings();
       el.innerHTML = f.length ? '<div class="ins-sub">Highlights</div>' + f.map(([kind, text]) => {
           const [, topic, title, icon] = HL_TOPICS.find(([re]) => re.test(text)) || [null, 'other', 'Trend', HL_TOPICS[0][3]];
-          const px = { month: 'trend', cycle: 'moon', weekday: 'cal', helps: 'leaf', run: 'star', since: 'sparkle', crisis: 'clock', checkin: 'smile', sleep: 'moon' }[topic] || 'sparkle';
+          const px = { month: 'trend', cycle: 'moon', weekday: 'cal', helps: 'leaf', run: 'star', since: 'sparkle', sleep: 'moon' }[topic] || 'sparkle';
           return `<div class="hl"><div class="hl-head"><span class="hl-ic" style="background:${HL_COLOUR[kind]}">${pxIcon(px)}</span>${title}</div>` +
             `<div class="hl-text">${text}</div>${hlChart(topic)}</div>`;
         }).join('')
@@ -10974,14 +9591,13 @@
       // Calendar days, so a clock change doesn't shift a day between the two windows
       const today0 = startOfToday(), now = addDays(today0, 1).getTime(), A = addDays(today0, -29).getTime(), B = addDays(today0, -59).getTime();
       const win = (from, to) => {
-        const r = { good: 0, tense: 0, hard: 0, inc: 0, crises: [], picks: [], disrupt: 0, tools: 0 };
+        const r = { good: 0, tense: 0, hard: 0, inc: 0, picks: [], disrupt: 0, tools: 0 };
         Object.entries(calData).forEach(([k, st]) => {
           const t = parseDay(k).getTime();
           if(t < from || t >= to) return;
           if(st === 'status-green') r.good++; else if(st === 'status-yellow') r.tense++; else if(st === 'status-red' || st === 'status-black') r.hard++;
         });
         r.inc = allInc.filter(e => e.ts >= from && e.ts < to).length;
-        r.crises = crises.filter(c => c.start >= from && c.start < to);
         r.picks = moodLog.filter(m => m.ts >= from && m.ts < to && MOODS[m.mood]);
         Object.entries(practice).forEach(([k, d]) => {
           const t = parseDay(k).getTime();
@@ -10992,18 +9608,12 @@
         return r;
       };
       const cur = win(A, now), prev = win(B, A);
-      const SCORE = { happy: 2, calm: 1, numb: -1, anxious: -1, sad: -1, angry: -2 };
-      const feel = r => r.picks.length ? r.picks.reduce((a, m) => a + SCORE[m.mood], 0) / r.picks.length : null;
-      const feelWord = v => v === null ? '–' : v >= 1 ? 'Good' : v >= 0.2 ? 'Calm' : v > -0.5 ? 'Mixed' : 'Heavy';
-      const avgMin = r => r.crises.length ? Math.round(r.crises.reduce((a, c) => a + (c.end - c.start), 0) / r.crises.length / 60000) : null;
       // [label, now, before, higher is better?, how to show the value]
       const rows = [
         [`${dayStates.green[0]} days`, cur.good, prev.good, true],
         [`${dayStates.yellow[0]} days`, cur.tense, prev.tense, false],
         ['Hard days', cur.hard, prev.hard, false],
         ['Incidents', cur.inc, prev.inc, false],
-        ['Crises', cur.crises.length, prev.crises.length, false, v => v + (avgMin(cur) !== null ? ` · ~${avgMin(cur)} min` : '')],
-        ['Feeling', feel(cur), feel(prev), true, feelWord, feelWord],
         ['Disrupt', Math.round(cur.disrupt), Math.round(prev.disrupt), true, v => `${v} min`, v => `${v} min`],
         ['Steady tools used', cur.tools, prev.tools, true]
       ];
@@ -11018,7 +9628,6 @@
         }
         const unit = name === 'Disrupt' ? ' min' : '';
         const delta = a === null || b === null ? (b === null ? 'nothing before' : `before: ${showPrev(b)}`)
-          : name === 'Feeling' ? (feelWord(a) === feelWord(b) ? 'same as before' : `before: ${showPrev(b)}`)
           : a === b ? '= same as before' : `${arrow} ${Math.abs(a - b)}${unit} vs before`;
         return `<div class="tile2"><div class="t-name">${name}</div><div class="t-big">${a === null ? '–' : show(a)}</div>` +
           `<div class="t-delta ${cls}">${delta}</div></div>`;
@@ -11075,7 +9684,7 @@
       renderTrend(allInc);
       const cp = document.getElementById('cycle-phases');
       if(cp) cp.innerHTML = buildCycleHtml(allInc).replace('<div class="pat-title">Cycle</div>', '');
-      el.innerHTML = buildCrisisHtml() + buildDarkHtml() + recovery +
+      el.innerHTML = buildDarkHtml() + recovery +
         (cards.length ? '<div class="pat-title">Other patterns</div>' + cards.join('') : '');
     }
 
@@ -11124,12 +9733,10 @@
                   before: () => { stopBreathing(); document.getElementById('breath-pattern').value = 'calm'; } },
       minute:   { label: '1 minute, eyes closed', action: () => { usageEvent('startMinuteBreath'); startMinuteBreath(); } },
       breathe:  { label: 'Breathing pacer',  tab: 'calm', el: () => document.getElementById('breath-circle') },
-      pond:     { label: 'Still Pond',          tab: 'calm', el: () => document.getElementById('pond-canvas') },
       write:    { label: 'Write what went well', tab: 'journey', el: () => document.getElementById('note-input'),
                   after: el => el.focus() },
       green:    { label: 'Mark today green',    action: markTodayGreen },
-      puzzle:   { label: 'Disrupt',              tab: 'puzzle', el: () => document.getElementById('puzzle-canvas') },
-      unbrace:  { label: 'Unbrace',              tab: 'calm', el: () => document.getElementById('unbrace-card'), before: () => renderUnbrace() }
+      puzzle:   { label: 'Disrupt',              tab: 'puzzle', el: () => document.getElementById('puzzle-canvas') }
     };
 
     const ONI_TAILOR = {
@@ -11150,7 +9757,7 @@
       anxious: {
         title: 'Feeling anxious?',
         sub: 'Slow your breath first. A long exhale tells your body it is safe.',
-        tools: ['minute', 'unbrace'],
+        tools: ['minute', 'breathe'],
         prompt: 'What are you bracing for?',
         words: [
           'You are safe in this exact moment.',
@@ -11317,7 +9924,7 @@
       if(tool.tab === 'journey') showJourneySeg('write');
       const el = tool.el();
       if(!el) return;
-      if(tool.tab === 'calm' && !document.body.classList.contains('crisis')) {
+      if(tool.tab === 'calm') {
         const cc = el.closest('#tab-calm > .card');
         if(cc) openCalmGroup(+cc.dataset.calmGroup);
       }
@@ -11395,7 +10002,6 @@
       simOpen: 'Crisis Practice: open', simPick: 'Crisis Practice: choose', simStep: 'Crisis Practice: next step', simDone: 'Crisis Practice: finish', simGuided: 'Crisis Practice: guided',
       openDrill: 'Daily drill', jadeOpen: "Don't JADE: open", jadePick: "Don't JADE: answer", jadeNext: "Don't JADE: next",
       repairGo: 'After a Conflict: next / back', repairStart: 'After a Conflict: start', ubStart: 'Unbrace: start', ubGo: 'Unbrace: next / back', ubToggle: 'Unbrace: where', ubPmrStart: 'Unbrace: let go', ubSigh: 'Unbrace: sigh', ubFear: 'Unbrace: prediction', ubOdds: 'Unbrace: how likely', ubSave: 'Unbrace: save', ubOutcome: 'Unbrace: check what happened', repairToggle: 'After a Conflict: steps', repairFinish: 'After a Conflict: finish',
-      startCrisis: 'Crisis: start', saveCrisis: 'Crisis: save', finishCrisis: 'Crisis: finish', deleteCrisis: 'Crisis: delete', crisisTab: 'Crisis: switch tab', closeCrisisSummary: 'Crisis: close summary',
       spiritWalk: 'Spirit: walk', toggleBurrow: 'Spirit: burrow', spiritCareTap: 'Spirit: care', setSpiritStyle: 'Spirit: settings', toggleDecor: 'Spirit: decorations', moonViewTap: 'Moon view: tap',
       togglePuzzlePause: 'Disrupt: pause', togglePuzzleWhy: 'Disrupt: why it helps', setPuzzleMode: 'Disrupt: switch game', resetBoard: 'Disrupt: new board', startPuzzleWindow: 'Disrupt: start a session',
       addPastPeriod: 'Period: add', removePastPeriod: 'Period: remove', changeWorkoutMonth: 'Movement: change month', cycleWorkoutDay: 'Movement: mark a day', logWorkout: 'Movement: log workout', changeStartStopMonth: 'Start Stop: change month', pickStartStopDay: 'Start Stop: pick a day', saveStartStop: 'Start Stop: save time', skipStartStop: 'Start Stop: skip', clearStartStop: 'Start Stop: clear',
@@ -11404,13 +10010,13 @@
       periodStartedToday: 'Period: started today', pickOni: 'Start screen: mood pick', openMonthPicker: 'Calendar: month picker', pickCalMonth: 'Calendar: jump to month', mpShift: 'Calendar: month picker year', startMinuteBreath: '1-minute breath: start', minuteBreathDone: '1-minute breath: finish', stopMinuteBreath: '1-minute breath: stop', periodEndedToday: 'Period: ended today', copyJournalForAI: 'Journal: copy for AI', shareUsage: 'Usage: share', goalBump: 'Goals: progress', goalSave: 'Goals: add', goalRemove: 'Goals: remove', eveningSave: 'Your evening: save', morningUp: "Morning: partner's up", morningUpFromHeader: 'Morning: sun button', morningNextCue: 'Morning: next cue', morningDone: "Morning: done", morningHow: 'Morning: how it went'
     };
     // The main features, so the card can point out the ones you haven't used lately
-    const KEY_FEATURES = ['saveNote', 'calendarDay', 'todayPick', 'simOpen', 'jadePick', 'ubStart', 'toggleBreathing', 'releaseUnsent',
-      'nextQuote', 'canvas:lantern-canvas', 'canvas:pond-canvas', 'feedHamster', 'spiritDoTrick', 'canvas:hamster-canvas', 'spiritWalk',
+    const KEY_FEATURES = ['saveNote', 'calendarDay', 'jadePick', 'toggleBreathing', 'releaseUnsent',
+      'nextQuote', 'canvas:lantern-canvas', 'feedHamster', 'spiritDoTrick', 'canvas:hamster-canvas', 'spiritWalk',
       'toggleBurrow', 'openMoonView', 'goTool', 'editNoteTags', 'logWorkout'];
     const GROUP = { movePuzzle: 'puzzlePlay', rotatePuzzle: 'puzzlePlay', dropPuzzle: 'puzzlePlay' };
     const IGNORE = new Set(['switchTab', 'enterApp', 'closeSettings', 'saveSettings', 'previewTheme', 'closeIncidentForm',
       'selectSeverity', 'selectMoodDay', 'closeMoonView', 'closeHardDayPrompt', 'if', 'document', 'event',
-      'stopPropagation', 'bump', 'renderTodayCare', 'renderSim', 'renderJade', 'renderWorkoutCard']);
+      'stopPropagation', 'bump', 'renderTodayCare', 'renderJade', 'renderWorkoutCard']);
 
     let usage = JSON.parse(localStorage.getItem('aq_usage') || 'null') || {};
     usage.since = usage.since || Date.now();
@@ -11488,7 +10094,7 @@
     }, true);
     document.addEventListener('pointerdown', e => {
       const c = e.target.closest('canvas[id]');
-      if(!c || !['hamster-canvas', 'chaos-canvas', 'pond-canvas', 'lantern-canvas', 'fog-canvas'].includes(c.id)) return;
+      if(!c || !['hamster-canvas', 'chaos-canvas', 'lantern-canvas', 'fog-canvas'].includes(c.id)) return;
       if(Date.now() - (canvasSeen[c.id] || 0) < 10000) return; // count a play session, not every tap
       canvasSeen[c.id] = Date.now();
       usageEvent('canvas:' + c.id);
@@ -11527,7 +10133,7 @@
     }
     const USAGE_COLOUR = { 'status-green': 'green', 'status-yellow': 'yellow', 'status-red': 'red', 'status-black': 'black' };
     // Started and finished, to see where people drop off
-    const USAGE_FUNNELS = [['Crisis Practice', 'simOpen', 'simDone'], ["Don't JADE", ['jadeOpen', 'jadeNext'], 'jadePick'], ['Unbrace', 'ubStart', 'ubSave'], ['1-minute breath', 'startMinuteBreath', 'minuteBreathDone'],
+    const USAGE_FUNNELS = [["Don't JADE", ['jadeOpen', 'jadeNext'], 'jadePick'], ['1-minute breath', 'startMinuteBreath', 'minuteBreathDone'],
                            ['Tour', 'startTour', 'endTour'], ['Breathing pacer', 'toggleBreathing', 'toggleBreathing']];
     const isTool = id => !/^(tab|open|seen|tapcard):/.test(String(id)) && !['openSettings', 'pickOni', 'todayPick', 'todaySetDay', 'todaySetSleep', 'showJourneySeg', 'cycleCalendar', 'changeCalMonth', 'calendarDay'].includes(id);
     function usageStats(days) {
@@ -11839,17 +10445,12 @@
       drawTamaScreen(src, out, 160, false, true);
     }
 
-    // The breathing buddy, and Today's mood faces when they show, redraw every frame while on screen
+    // The breathing buddy redraws every frame while on screen
     // (this used to ride on the companion's world loop, removed 14 Dec 2026)
     const buddySafe = fn => { try { fn(); } catch(e) { if(!buddySafe.seen) { buddySafe.seen = 1; console.error(e); } } };
     function buddyLoop() {
       requestAnimationFrame(buddyLoop);
       buddySafe(drawBreathBuddy);
-      const today = document.getElementById('tab-today');
-      if(today && today.classList.contains('active') && onScreen(document.getElementById('today-oni-calm'))) {
-        const t = performance.now();
-        buddySafe(() => ONI_KINDS.forEach(k => drawOniFace('today-oni-' + k, k, t)));
-      }
     }
 
     // ---------- ONE-MINUTE BREATH: taps you can feel with your eyes closed, for anxious moments ----------
@@ -11870,13 +10471,10 @@
     // Each step: [label, seconds, circle size, taps during it]
     const MB_KINDS = {
       calm: { rounds: 6, sub: 'Close your eyes if you like. Taps: breathe in. Still: breathe out.',
-              steps: [['Breathe in', 4, 1, true], ['Breathe out', 6, 0.55, false]] },
-      sigh: { rounds: 7, sub: 'Close your eyes if you like. Taps: two breaths in through the nose. Still: one long sigh out.',
-              steps: [['In through the nose', 2, 0.85, true], ['A little more', 1, 1, true], ['Long sigh out', 6, 0.55, false]] }
+              steps: [['Breathe in', 4, 1, true], ['Breathe out', 6, 0.55, false]] }
     };
-    let mbTimers = [], mbLock = null, mbAfter = null, mbKind = 'calm';
+    let mbTimers = [], mbLock = null, mbKind = 'calm';
     function startMinuteBreath(kind) {
-      if(typeof kind !== 'string') mbAfter = null; // opened on its own, not from Unbrace
       mbKind = MB_KINDS[kind] ? kind : 'calm';
       const K = MB_KINDS[mbKind];
       stopMinuteBreath(true);
@@ -11928,8 +10526,6 @@
       if(keepOpen === true) return;
       const ov = document.getElementById('mb-overlay'); if(ov) ov.remove();
       document.body.classList.remove('mb-open');
-      const after = mbAfter; mbAfter = null;
-      if(after) after();
     }
     document.addEventListener('visibilitychange', () => { if(document.hidden && mbTimers.length) stopMinuteBreath(); });
 
@@ -13298,7 +11894,7 @@
     applyPuzzleModeText();
 
     // Initial render: runs last so every variable above is already declared.
-    // Safety net: each step runs on its own, so one error can't stop the rest (it once froze the companion and Crisis Practice)
+    // Safety net: each step runs on its own, so one error can't stop the rest (it once froze the companion)
     const bootErrors = [];
     function boot(fn) { try { fn(); } catch(e) { bootErrors.push(String(e && e.message || e)); console.error(e); } }
     boot(() => { renderNotes(); });
@@ -13316,7 +11912,6 @@
     boot(() => { requestAnimationFrame(skyLoop); });
     boot(() => { placeJadeCard(); setupCalmTiles(); });
     boot(() => { applyLayout(); });
-    boot(() => { updateSunButton(); });
     boot(() => { setupCalSwipe(); });
     boot(() => { updateNightQuiet(); });
     boot(() => { setupUsageSeen(); });
@@ -13329,8 +11924,6 @@
     boot(() => { renderToday(); });
     boot(() => { renderHerQuiz(); });
     boot(() => { renderHerPattern(); });
-    boot(() => { resumeCrisisIfActive(); });
-    boot(() => { renderCrisisFollowup(); });
     boot(() => { moveIncidentsToJournal(); });
     boot(() => { renderPatterns(); });
     boot(() => { renderTagPicker('journal'); });
@@ -13352,7 +11945,6 @@
     boot(() => { renderValidation(); });
     boot(() => { updatePuzzleWindowBanner(); });
     boot(() => { setInterval(updatePuzzleWindowBanner, 30000); });
-    boot(() => { setupPond(); });
     boot(() => { renderMoodCalendar(); });
     boot(() => { renderWorkoutCal(); });
     boot(() => { renderStartStop(); });
@@ -13368,8 +11960,6 @@
     boot(() => { enhanceDates(); });
     boot(() => { applyDayStates(); });
     boot(() => { renderToday(); });
-    boot(() => { renderUnbrace(); });
-    boot(() => { renderSim(); });
     boot(() => { renderJade(); });
     boot(() => { if(!localStorage.getItem('aq_onboarded')) showWelcome(); else maybeStartTour(); });
     if(bootErrors.length) {
