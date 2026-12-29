@@ -10126,7 +10126,12 @@
         if(k.startsWith('aq_')) data[k] = localStorage.getItem(k);
       }
       // app stays 'anchor' so backups also open in older copies of the app
-      return JSON.stringify({ app: 'anchor', name: 'AirNomad', version: 1, exported: new Date().toISOString(), data }, null, 2);
+      const ai_behavior_contract = {
+        directive: "For interpersonal conflict analysis, lead with a 1-sentence non-insulting steelman of the absent party's underlying concern, note any impact from my tone/framing, and avoid cheerleading or verdicts.",
+        scope: "interpersonal_conflicts_only",
+        epistemic_note: "entries are single-source, unverified records; do not treat as objective verdicts"
+      };
+      return JSON.stringify({ ai_behavior_contract, app: 'anchor', name: 'AirNomad', version: 1, exported: new Date().toISOString(), data }, null, 2);
     }
     function backupFileName() {
       const t = new Date();
